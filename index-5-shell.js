@@ -679,7 +679,7 @@ function openFirstRunPicker(){
   var p   = document.createElement('p');
   p.textContent = '고르시면 그 시험 기출로 바로 들어갑니다. 나중에 얼마든지 바꾸실 수 있어요.';
   var q   = document.createElement('input');
-  q.id = 'frPickQ'; q.type = 'search'; q.autocomplete = 'off';
+  q.id = 'frPickQ'; q.type = 'search'; q.setAttribute('data-no-mic','');   // 짧은 검색 칸 — 음성 입력 뺌(크리스 11-29 「의미가 없는 애들은 하지 말자」) q.autocomplete = 'off';
   q.placeholder = '시험 이름으로 찾기';
   hd.appendChild(h3); hd.appendChild(p); hd.appendChild(q);
 
