@@ -289,7 +289,7 @@ function cmRenderDetail(p){
     +'</div>';
   var cmt=(p.board==='notice')?'':
     '<div id="cmComments"></div>'
-    +'<div class="cm-cmt-input"><input id="cmCmtInput" maxlength="1000" placeholder="댓글을 입력하세요"><button onclick="cmAddComment()">등록</button></div>';
+    +'<div class="cm-cmt-input"><input id="cmCmtInput" maxlength="1000" placeholder="댓글을 입력하세요"><button type="button" class="send-ico" aria-label="보내기" onclick="cmAddComment()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></button></div>';
   return '<div class="cm-dtitle">'+badge+cmEsc(p.title||'')+'</div>'
     +'<div class="cm-dmeta"><span class="nick">'+cmEsc(p.authorNick||'익명')+'</span><span>\u00b7</span><span>'+cmTimeAgo(p.createdAt)+'</span><span>\u00b7</span><span>👁️ '+cmN(p.viewCount)+'</span></div>'
     +'<div class="cm-dtext">'+cmEsc(p.body||'').replace(/\n/g,'<br>')+'</div>'+imgs+votes+cmRefundBtn(p)+cmt;

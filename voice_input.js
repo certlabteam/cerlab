@@ -13,21 +13,27 @@
   var 마이크 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var css = ''
     + '.vi-wrap{position:relative;display:block}'
-    + '.vi-wrap>textarea,.vi-wrap>input{padding-right:52px!important;width:100%;box-sizing:border-box}'
-    + '.vi-mic{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted,#68798b);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;-webkit-tap-highlight-color:transparent}'
-    + '.vi-wrap>input+.vi-mic{top:50%;bottom:auto;transform:translateY(-50%)}'
-    + '.vi-mic:hover{background:var(--soft,#eef4fb);color:var(--brand,#174b82)}'
+    + '.vi-wrap.vi-has>textarea,.vi-wrap.vi-has>input{padding-right:52px!important}'
+    + '.vi-wrap>textarea,.vi-wrap>input{width:100%;box-sizing:border-box;display:block;vertical-align:top}'   // 11-29 inline-block 이면 칸 밑에 글줄 빈틈(6px)이 생겨 옆 단추와 줄이 어긋남
+    + ''
+    // 11-29 크리스 「마이크 버튼 테두리랑 음영 넣지 말고 마이크 아이콘만」 — 화면의 button 규칙(.reply-write button 등)이 덮지 못하게 !important
+    + '.vi-wrap .vi-mic{position:absolute!important;right:4px;bottom:4px;width:44px!important;height:44px!important;min-height:0!important;min-width:0!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:var(--muted,#68798b)!important;display:grid!important;place-items:center;cursor:pointer;padding:0!important;margin:0!important;flex:none!important;-webkit-tap-highlight-color:transparent}'
+    + '.vi-wrap>input+.vi-mic{top:50%!important;bottom:auto!important;transform:translateY(-50%)}'
+    + '.vi-wrap .vi-mic:hover{color:var(--brand,#174b82)!important}'
     + '.vi-mic:focus-visible{outline:2px solid var(--brand2,#1469c8);outline-offset:2px}'
     + '.vi-mic svg{width:22px;height:22px}'
-    + '.vi-mic.on{background:#e2554a;color:#fff}'
-    + '.vi-mic.on::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid #e2554a;animation:vi-ring 1.2s ease-out infinite}'
-    + '@keyframes vi-ring{from{opacity:.7;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}'
-    + '@media (prefers-reduced-motion:reduce){.vi-mic.on::after{animation:none;opacity:.5}}'
-    + '.vi-state{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:600;color:#e2554a;line-height:1.4}'
+    + '.vi-wrap .vi-mic.on{color:#e2554a!important}'
+    + '.vi-wrap .vi-mic.on::after{content:"";position:absolute;inset:6px;border-radius:999px;background:#e2554a;opacity:.12;animation:vi-ring 1.2s ease-out infinite}'
+    + '@keyframes vi-ring{from{opacity:.25;transform:scale(.8)}to{opacity:0;transform:scale(1.3)}}'
+    + '@media (prefers-reduced-motion:reduce){.vi-wrap .vi-mic.on::after{animation:none;opacity:.15}}'
+    // 11-29 크리스 「음성 입력 받는 중에 이렇게 깨지네」 — 칸 아래에 끼워 넣으면 줄(flex)이 밀려서, 표시·안내는 칸 바로 위에 떠 있게
+    + '.vi-state,.vi-warn,.vi-hint{position:absolute;left:0;bottom:calc(100% + 6px);z-index:30;box-sizing:border-box;margin:0}'
+    + '.vi-state{display:flex;align-items:center;gap:8px;max-width:100%;padding:6px 12px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e2e9f1);box-shadow:0 2px 8px rgba(15,23,42,.08);font-size:13px;font-weight:600;color:#e2554a;line-height:1.4;white-space:nowrap}'
     + '.vi-state i{flex:none;width:8px;height:8px;border-radius:50%;background:#e2554a}'
+    + '.vi-state b{font-weight:600;flex:none}'
     + '.vi-state span{color:var(--muted,#68798b);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}'
-    + '.vi-warn{margin-top:6px;background:#fff3cd;color:#8a6116;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}'
-    + '.vi-hint{margin-top:6px;font-size:13px;color:var(--muted,#68798b);line-height:1.4}';
+    + '.vi-warn{right:0;min-width:240px;background:#fff3cd;color:#8a6116;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;box-shadow:0 2px 8px rgba(15,23,42,.08)}'
+    + '.vi-hint{right:0;min-width:200px;padding:6px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#e2e9f1);box-shadow:0 2px 8px rgba(15,23,42,.08);font-size:13px;color:var(--muted,#68798b);line-height:1.4}';
   var 스타일 = document.createElement('style'); 스타일.textContent = css; document.head.appendChild(스타일);
 
   function 대상인가(칸) {
@@ -48,7 +54,7 @@
     x.단추.classList.remove('on'); x.단추.setAttribute('aria-label', '말로 쓰기');
     if (x.표시) x.표시.remove();
   }
-  function 아래붙이기(감싸개, 노드) { 감싸개.parentNode.insertBefore(노드, 감싸개.nextSibling); }
+  function 아래붙이기(감싸개, 노드) { 감싸개.appendChild(노드); }   // 이름은 옛것 — 이제 감싸개 안, 칸 위에 떠 있다
   function 넣기(칸, 글) {
     글 = (글 || '').trim(); if (!글) return;
     var 값 = 칸.value, 시작 = 칸.selectionStart == null ? 값.length : 칸.selectionStart, 끝 = 칸.selectionEnd == null ? 시작 : 칸.selectionEnd;
@@ -65,7 +71,7 @@
     칸.dispatchEvent(new Event('input', { bubbles: true }));
   }
   function 안내(감싸개, 종류, 글) {
-    var 옛 = 감싸개.parentNode.querySelector(':scope > .vi-warn, :scope > .vi-hint');
+    var 옛 = 감싸개.querySelector(':scope > .vi-warn, :scope > .vi-hint');
     if (옛) 옛.remove();
     var d = document.createElement('div'); d.className = 종류; d.setAttribute('role', 종류 === 'vi-warn' ? 'alert' : 'note'); d.textContent = 글;
     아래붙이기(감싸개, d);
@@ -77,7 +83,7 @@
     if (지금) { var 같은 = 지금.단추 === 단추; 끝내기(); if (같은) return; }
     var 인식 = new 인식틀(); 인식.lang = 'ko-KR'; 인식.interimResults = true; 인식.continuous = false; 인식.maxAlternatives = 1;
     var 표시 = document.createElement('div'); 표시.className = 'vi-state'; 표시.setAttribute('aria-live', 'polite');
-    표시.innerHTML = '<i></i>듣고 있어요 · 말을 멈추거나 다시 누르면 끝나요<span></span>';
+    표시.innerHTML = '<i></i><b>듣고 있어요</b><span>· 다시 누르면 끝나요</span>';
     아래붙이기(감싸개, 표시);
     단추.classList.add('on'); 단추.setAttribute('aria-label', '그만 듣기');
     지금 = { 인식: 인식, 칸: 칸, 단추: 단추, 표시: 표시 };
@@ -87,7 +93,7 @@
       for (var i = e.resultIndex; i < e.results.length; i++) {
         if (e.results[i].isFinal) 확정 += e.results[i][0].transcript; else 미리 += e.results[i][0].transcript;
       }
-      표시.querySelector('span').textContent = 미리 ? ' ' + 미리 : '';
+      표시.querySelector('span').textContent = 미리 ? '· ' + 미리 : '· 다시 누르면 끝나요';
       if (확정) { 넣기(칸, 확정); 넣음 = true; }
     };
     인식.onerror = function (e) {
@@ -105,15 +111,6 @@
   function 붙이기(칸) {
     if (!대상인가(칸)) return;
     칸.dataset.vi = '1';
-    if (!됨) {
-      칸.addEventListener('focus', function () {
-        if (안된안내함) return; 안된안내함 = true;
-        var d = document.createElement('div'); d.className = 'vi-hint'; d.textContent = '말로 쓰려면 키보드의 마이크 단추를 눌러 주세요.';
-        칸.parentNode.insertBefore(d, 칸.nextSibling);
-        칸.addEventListener('blur', function () { d.remove(); }, { once: true });
-      }, { once: true });
-      return;
-    }
     var 감싸개 = document.createElement('span'); 감싸개.className = 'vi-wrap';
     var cs = getComputedStyle(칸);
     // 감싸개는 늘 한 줄(block) — 입력칸 기본 display 가 inline-block 이라 그걸 따라 하면 숨은 칸이 좁아진다(11-29 게시판 제목·내용)
@@ -127,10 +124,24 @@
     if (칸.style.marginTop === '' && cs.marginTop !== '0px') { 감싸개.style.marginTop = cs.marginTop; 칸.style.marginTop = '0'; }
     if (칸.style.marginBottom === '' && cs.marginBottom !== '0px') { 감싸개.style.marginBottom = cs.marginBottom; 칸.style.marginBottom = '0'; }
     부모.insertBefore(감싸개, 칸); 감싸개.appendChild(칸);
+    if (!됨) {   // 음성 인식 없는 브라우저 — 단추 없이, 처음 누를 때 칸 위에 한 줄 안내
+      칸.addEventListener('focus', function () {
+        if (안된안내함) return; 안된안내함 = true;
+        var d = document.createElement('div'); d.className = 'vi-hint'; d.textContent = '말로 쓰려면 키보드의 마이크 단추를 눌러 주세요.';
+        감싸개.appendChild(d); 칸.addEventListener('blur', function () { d.remove(); }, { once: true });
+      }, { once: true });
+      return;
+    }
+    감싸개.classList.add('vi-has');
     var 단추 = document.createElement('button'); 단추.type = 'button'; 단추.className = 'vi-mic'; 단추.setAttribute('aria-label', '말로 쓰기'); 단추.innerHTML = 마이크;
     단추.addEventListener('pointerdown', function (e) { e.preventDefault(); });   // 칸의 커서 자리를 잃지 않게
     단추.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 시작(칸, 단추, 감싸개); });
     감싸개.appendChild(단추);
+    // 11-29 한 줄 textarea(메시지 칸)는 처음 보일 때 높이로 마이크를 가운데에 — 여러 줄로 늘면 아래에 남는다
+    if (칸.tagName === 'TEXTAREA' && (칸.rows || 2) <= 1 && window.ResizeObserver) {
+      var 잼 = new ResizeObserver(function () { var h = 칸.offsetHeight; if (!h) return; 단추.style.setProperty('bottom', Math.max(0, Math.round((h - 44) / 2)) + 'px', 'important'); 잼.disconnect(); });
+      잼.observe(칸);
+    }
   }
   function 훑기(뿌리) {
     if (!뿌리 || !뿌리.querySelectorAll) return;

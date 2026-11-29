@@ -1723,6 +1723,11 @@ html.fs1 .lp-chips,html.fs2 .lp-chips{grid-template-columns:repeat(2,1fr)}   /* 
 :is(.sr-banner-go,.oxl-banner-go,.cert-switch,.anal-rediag,.install-btn,.btn-logout,.ref-acc-btn,.rate-prev,.subj-add,#lpWrap .chip,#mcqView .sub-btn,#mcqView .scard-arrow,#subjMount .scard-arrow,#subjMount .mq-report,.exp-foldbar button,.ref-link-box button,.soon-wrap .back)::after{content:"";position:absolute;top:-8px;bottom:-8px;left:0;right:0}
 :is(#mcqView .scard-arrow,#subjMount .scard-arrow){width:28px!important;flex:0 0 28px!important;padding:0!important}
 .pwa-banner-go,.cm-cmt-input button{border-radius:6px!important;box-shadow:none!important;background-image:none!important}
+/* [2026-11-29] 댓글 보내기 — 공용 양식(종이비행기·칸 밖 오른쪽·1px 테두리·둥글기 12·바탕 없음·칸 높이 정사각형 · 크리스 「이 양식 다른 데도 다 쓰도록」) */
+.cm-cmt-input .send-ico{flex:none;width:44px;align-self:stretch;padding:0!important;border:1px solid #B5D4F4!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;color:#185FA5!important;display:grid;place-items:center;cursor:pointer}
+.cm-cmt-input .send-ico:focus-visible{outline:2px solid #185FA5;outline-offset:2px}
+.cm-cmt-input input:focus{border-color:#185FA5}
+.cm-cmt-input input{min-height:44px;box-sizing:border-box}   /* 보내기 단추가 칸 높이 정사각형(44)이 되게 */
 @media(max-width:359px){#eventBadge{width:28px!important;padding:0!important;flex:0 0 28px}.event-badge .eb-l1{font-size:0!important}.event-badge .cl-emoji-dot{margin-right:0}}
 
 /* 폰 실측: 작은 화면에서 잘린 시험 이름과 짧은 누름 영역만 보정한다. */
