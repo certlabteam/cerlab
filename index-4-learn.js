@@ -1489,7 +1489,7 @@ function renderSaExam(root, q, qs, pct, examName, examSet){
     var mark=showExp?(ok?'<span class="sa-ok">\u2713</span>':'<span class="sa-no">\u2717</span>'):'';
     var ansShow=showExp?'<div class="sa-ans">\uC815\uB2F5: '+rm(String(b.ans||''),q)+'</div>':'';
     return '<div class="sa-row"><span class="sa-lab">'+b.label+'</span>'+
-      '<input class="'+cls+'" type="text"'+im+dis+' value="'+v.replace(/"/g,'&quot;')+'" oninput="saInput(\''+qid+'\',\''+b.label+'\',this.value)" placeholder="\uB2F5 \uC785\uB825">'+
+      '<input class="'+cls+'" data-no-mic type="text"'+im+dis+' value=""'+v.replace(/"/g,'&quot;')+'" oninput="saInput(\''+qid+'\',\''+b.label+'\',this.value)" placeholder="\uB2F5 \uC785\uB825">'+
       mark+ansShow+'</div>';
   }).join('');
   var expHTML='';
