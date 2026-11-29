@@ -123,6 +123,8 @@ function itvEnsureCSS(){
 
 /* ---- 공통 helper ---- */
 function _itvEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+/* 연표 연도: 음수는 「기원전 N」 (크리스 11-30 — 「-2000」으로 보였다) */
+function _itvYr(y){ if(y==null||y==='') return ''; var n=Number(y); if(!isFinite(n)||n>=0) return String(y); var m=Math.abs(n); return m>=10000?('약 '+(m/10000)+'만 년 전'):('기원전 '+m); }
 function _itvWon(x){ return '\u20A9'+Math.round(x).toLocaleString(); }
 function _itvNum(x){ return (x>=0?'+':'\u2212')+Math.abs(x).toLocaleString(undefined,{maximumFractionDigits:0}); }
 /* T1 계산 */
@@ -296,7 +298,7 @@ function setActiveT2(instId, P, i, doScroll){
     var dot=d.querySelector('#'+instId+'_d'+j); if(dot) dot.classList.toggle('on', j===i);
     var ev=d.querySelector('#'+instId+'_ev'+j); if(ev) ev.classList.toggle('on', j===i);
   }
-  var n=P.nodes[i], cur=d.querySelector('#'+instId+'_cur'); if(cur) cur.textContent=n.year+' \u00B7 '+(n.title||'');
+  var n=P.nodes[i], cur=d.querySelector('#'+instId+'_cur'); if(cur) cur.textContent=_itvYr(n.year)+' \u00B7 '+(n.title||'');
   var sc=d.querySelector('#'+instId+'_scroll'), cd=d.querySelector('#'+instId+'_d'+i);
   if(sc&&cd){ var x=parseFloat(cd.style.left)||0; sc.scrollLeft=Math.max(0, x - sc.clientWidth/2); }
   if(doScroll){ var t=d.querySelector('#'+instId+'_ev'+i), lst=d.querySelector('.itv-tl-list'); if(t&&lst){ var dl=t.getBoundingClientRect().top-lst.getBoundingClientRect().top; lst.scrollTo({top:lst.scrollTop+dl-6,behavior:'smooth'}); } else if(t&&t.scrollIntoView){ t.scrollIntoView({behavior:'smooth',block:'nearest'}); } }
@@ -305,7 +307,7 @@ function itvTlWire(instId){
   var P=window._itvReg[instId]; if(!P||P.wired) return; P.wired=true;
   var box0=document.getElementById(instId); var tgt=(box0&&box0.querySelector('.itv-tl-list'))||window;
   (function(){ var scr=box0&&box0.querySelector('#'+instId+'_scroll'), cur=box0&&box0.querySelector('#'+instId+'_cur'); if(!scr||!cur)return;
-    function _lab(k){ var n=P.nodes[k]; return n?(n.year+' \u00B7 '+(n.title||'')):''; }
+    function _lab(k){ var n=P.nodes[k]; return n?(_itvYr(n.year)+' \u00B7 '+(n.title||'')):''; }
     function _act(){ for(var j=0;j<P.nodes.length;j++){ var dt=box0.querySelector('#'+instId+'_d'+j); if(dt&&dt.classList.contains('on'))return j; } return 0; }
     scr.addEventListener('mouseover',function(e){ var d=e.target.closest?e.target.closest('.itv-tl-dot'):null; if(!d)return; var m=d.id.lastIndexOf('_d'); if(m<0)return; cur.textContent=_lab(parseInt(d.id.slice(m+2),10)); });
     scr.addEventListener('mouseout',function(e){ var d=e.target.closest?e.target.closest('.itv-tl-dot'):null; if(!d)return; cur.textContent=_lab(_act()); });
@@ -329,19 +331,19 @@ _itvTemplates.T2_timeline=function(it, instId){
   nodes.forEach(function(n){ var b=byPhase[n.phase]; if(!b){n._x=0;return;} var j=b.list.indexOf(n),k=b.list.length; n._x=b.pi*bandPx+(j+1)/(k+1)*bandPx; });
   window._itvReg[instId]={template:'T2_timeline', nodes:nodes, phases:phases, defaultVal:0, wired:false};
   var ti=(it.title||it.name)?'<div class="itv-ti">'+_itvEsc(it.title||it.name)+'</div>':'';
-  var eraLab='<div class="itv-tl-era">'+_itvEsc(era.label||'')+' '+_itvEsc(String(era.from||''))+'\u2013'+_itvEsc(String(era.to||''))+'</div>';
+  var eraLab='<div class="itv-tl-era">'+_itvEsc(era.label||'')+' '+_itvEsc(_itvYr(era.from))+' \u2013 '+_itvEsc(_itvYr(era.to))+'</div>';
   var bands=''; phases.forEach(function(ph,pi){
     bands+='<div class="itv-tl-band'+(pi%2?' alt':'')+'" style="left:'+(pi*bandPx)+'px;width:'+bandPx+'px"></div>';
     bands+='<div class="itv-tl-plab" style="left:'+((pi+0.5)*bandPx)+'px">'+_itvEsc(ph)+'</div>';
   });
-  var dots=''; nodes.forEach(function(n,i){ var lab=_itvEsc(n.year+' \u00B7 '+(n.title||'')); dots+='<div class="itv-tl-dot" id="'+instId+'_d'+i+'" style="left:'+n._x+'px" title="'+lab+'" onclick="itvUpdate(\''+instId+'\','+i+')">'+'</div>'; });
+  var dots=''; nodes.forEach(function(n,i){ var lab=_itvEsc(_itvYr(n.year)+' \u00B7 '+(n.title||'')); dots+='<div class="itv-tl-dot" id="'+instId+'_d'+i+'" style="left:'+n._x+'px" title="'+lab+'" onclick="itvUpdate(\''+instId+'\','+i+')">'+'</div>'; });
   var track='<div class="itv-tl-scroll" id="'+instId+'_scroll"><div class="itv-tl-track" style="width:'+totalW+'px;height:48px"><div class="itv-tl-line"></div>'+bands+dots+'</div></div>';
-  var top='<div class="itv-tl-top">'+eraLab+track+'<div class="itv-tl-cur" id="'+instId+'_cur">'+_itvEsc(nodes.length?(nodes[0].year+' \u00B7 '+(nodes[0].title||'')):'')+'</div></div>';
+  var top='<div class="itv-tl-top">'+eraLab+track+'<div class="itv-tl-cur" id="'+instId+'_cur">'+_itvEsc(nodes.length?(_itvYr(nodes[0].year)+' \u00B7 '+(nodes[0].title||'')):'')+'</div></div>';
   var hint='<p class="itv-hint" style="text-align:center">위 점을 누르면 아래 그 사건으로 이동합니다.</p>';
   var list=nodes.map(function(n,i){
     var tags=[]; if(n.cpt)tags.push('개념카드'); if(n.tbl)tags.push('표'); if(n.grp)tags.push('그래프');
     return '<div class="itv-ev" id="'+instId+'_ev'+i+'">'
-      +'<div class="evy"><b>'+_itvEsc(String(n.year))+'</b> \u00B7 '+_itvEsc(n.phase||'')+'</div>'
+      +'<div class="evy"><b>'+_itvEsc(_itvYr(n.year))+'</b> \u00B7 '+_itvEsc(n.phase||'')+'</div>'
       +'<div class="evt">'+_itvEsc(n.title||'')+'</div>'
       +'<div class="evs">'+_itvEsc(n.story||'')+'</div>'
       +(n.key?'<div class="evk">핵심: '+_itvEsc(n.key)+'</div>':'')
