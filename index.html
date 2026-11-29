@@ -503,8 +503,8 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
   <div class="cm-wbody">
     <div class="cm-field"><label>게시판</label><select id="cmwBoard" onchange="cmwToggleCert()"></select></div>
     <div class="cm-field" id="cmwCertField"><label>시험 종류</label><select id="cmwCert"></select></div>
-    <div class="cm-field"><label>닉네임</label><input id="cmwNick" data-no-mic maxlength="20" placeholder="게시판에서 쓸 닉네임"><div class="cm-note">한 번 정하면 바꿀 수 없어요. 신중히 입력해 주세요.</div></div>
-    <div class="cm-field"><label>제목</label><input id="cmwTitle" data-no-mic maxlength="100" placeholder="제목"></div>
+    <div class="cm-field"><label>닉네임</label><input id="cmwNick" maxlength="20" placeholder="게시판에서 쓸 닉네임"><div class="cm-note">한 번 정하면 바꿀 수 없어요. 신중히 입력해 주세요.</div></div>
+    <div class="cm-field"><label>제목</label><input id="cmwTitle" maxlength="100" placeholder="제목"></div>
     <div class="cm-field"><label>내용</label><textarea id="cmwBody" maxlength="5000" placeholder="준비 기간 · 공부법 · 시험장 후기 등을 적어주세요."></textarea></div>
     <div class="cm-field"><label>사진 (최대 5장)</label>
       <div class="cm-imgrow" id="cmImgRow"></div>
@@ -553,7 +553,7 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
     <div id="aiBuyBal" style="font-size:12px;color:#6D28D9;font-weight:700;margin:6px 0 2px"></div>
     <div id="aiBuyPacks" style="display:flex;flex-direction:column;gap:8px;margin:12px 0 6px"></div>
     <div style="text-align:left;margin:8px 0 6px;font-size:14px;font-weight:700;color:#2C2C2A">입금자 이름 <span style="font-weight:500;color:#9A8E7E">· 입금 확인용</span></div>
-    <input id="aiBuyName" data-no-mic placeholder="입금하실 이름을 입력하세요" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #E8E8E8;font-size:14px;outline:none;margin-bottom:10px;font-family:inherit">
+    <input id="aiBuyName" placeholder="입금하실 이름을 입력하세요" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #E8E8E8;font-size:14px;outline:none;margin-bottom:10px;font-family:inherit">
     <div style="font-size:12px;color:#8A7D6E;line-height:1.5;margin-bottom:12px">‘충전 신청’을 누르면 입금 안내가 떠요. <b>관리자가 입금을 확인한 뒤 승인</b>하면 잔액에 반영되고, 충전분마다 반영된 날부터 365일 동안 쓸 수 있어요(2026년 9월 23일 이후 구매분). 입금이 확인되지 않으면 신청이 취소될 수 있어요.</div>
     <button class="psucc-ok" id="aiBuyBtn" onclick="submitAiBuy()">충전 신청</button>
   </div>
@@ -873,7 +873,7 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
     </details>
     <div id="mileUseBox"></div>
     <!-- ★ 입금자 이름은 계좌이체용이라 같이 숨긴다. 카드 결제는 안 쓴다. -->
-    <input id="depositorName" data-no-mic hidden placeholder="입금자 이름을 입력하세요" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #E8E8E8;font-size:14px;outline:none;margin-bottom:10px;font-family:inherit">
+    <input id="depositorName" hidden placeholder="입금자 이름을 입력하세요" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #E8E8E8;font-size:14px;outline:none;margin-bottom:10px;font-family:inherit">
     <!-- [2026-10-12] 카드 결제(토스페이먼츠)만 받는다. 일구미 q_certlagi5t · 카드사 여덟 승인. -->
     <button class="btn-payment" id="btnCardPay" onclick="startCardPayment()"
        style="background:#185FA5"><img src="icons/card.png" alt="" class="ic-img ic-in"> 카드로 결제</button>
@@ -900,8 +900,8 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
      엔진의 itv 구역을 통째로 덮어쓰는 상위호환 모듈이라 반드시 index-2-engine.js 뒤에 온다. -->
 <script defer src="itv-render.js?v=a0b7f8f5"></script>
 <script defer src="index-3-mcq.js?v=2c4e67aa"></script>
-<script defer src="index-4-learn.js?v=984754a3"></script>
-<script defer src="index-5-shell.js?v=5dcd2845"></script>
+<script defer src="index-4-learn.js?v=3756faeb"></script>
+<script defer src="index-5-shell.js?v=df2bd62f"></script>
 <script defer src="basics-story-data.js?v=3855836e"></script>
 <script defer src="basics-spike.js?v=e3b0286c"></script>
 <script defer src="tour.js?v=65c818bb"></script>
