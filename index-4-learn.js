@@ -504,6 +504,14 @@ function renderMath(text, allowBareFraction){
   //   그래서 라벨을 화살표 위 가운데로 맞춘 패딩이 통째로 사라져 첫 줄만 왼쪽으로 밀렸다(기존 68건 중 7건).
   //   여는/닫는 태그 옆의 줄바꿈 하나만 걷어내고 들여쓰기는 그대로 둔다.
   s = s.replace(/\[dia\][ \t]*\r?\n?([\s\S]*?)\r?\n?[ \t]*\[\/dia\]/g, function(_m, inner){ var body=String(inner).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\r?\n/g,"<br>"); return _st('<pre class="cc-dia">'+body+'</pre>'); });
+  /* [2026-11-29] 주고받기 관계도 [rel] — 사람은 네모 상자, 화살표는 길이 같게, 오가는 것은 화살표 한가운데(크리스 「화살표 길이는 내용이 적더라도 많더라도 균일하게」 「화살표 중간 정도에」).
+     줄: 「乙 > 甲 : 토지」(→) · 「乙 < 甲 : 대금」(←) · 「乙 ..> 甲 : 등기(아직)」(점선 →) · 「↓ 그래서」(이음) · 「= 결과」(붉게). 같은 두 사람이 이어지면 상자 한 쌍 사이에 화살표를 겹친다. 글자로 그리던 [dia] 는 폰 글꼴마다 길이가 들쭉날쭉했다. */
+  s = s.replace(/\[rel\][ \t]*\r?\n?([\s\S]*?)\r?\n?[ \t]*\[\/rel\]/g, function(_m, inner){ var e=function(t){ return String(t).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }; var out=[], g=null;
+    var flush=function(){ if(!g) return; out.push('<div class="cc-rel-g"><div class="cc-rel-p">'+e(g.a)+'</div><div class="cc-rel-as">'+g.r.map(function(r){ return '<div class="cc-rel-a '+r.k+'"><i></i><span>'+e(r.t)+'</span></div>'; }).join('')+'</div><div class="cc-rel-p">'+e(g.b)+'</div></div>'); g=null; };
+    String(inner).split(/\r?\n/).forEach(function(l){ l=l.trim(); if(!l) return; var m=l.match(/^(.+?)\s*(\.\.>|<|>)\s*(.+?)\s*[:：]\s*(.+)$/);
+      if(m){ var k=m[2]==='<'?'bw':(m[2]==='..>'?'fw dash':'fw'); if(!g||g.a!==m[1]||g.b!==m[3]){ flush(); g={a:m[1],b:m[3],r:[]}; } g.r.push({k:k,t:m[4]}); return; }
+      flush(); if(/^↓/.test(l)) out.push('<div class="cc-rel-c">'+e(l)+'</div>'); else if(/^=/.test(l)) out.push('<div class="cc-rel-r">'+e(l.slice(1))+'</div>'); else out.push('<div class="cc-rel-t">'+e(l)+'</div>'); });
+    flush(); return _st('<div class="cc-rel">'+out.join('')+'</div>'); });
   /* [2026-10-17] 루트 √(…)·√숫자 → 괄호 안을 덮는 가로줄 — 글자 「√(3²+3²)」 그대로 나와 깨져 보였다(크리스 「루트 깨졌다」). 안쪽은 아래 변환(첨자 등)을 그대로 탄다. */
   s = s.replace(/√\(((?:[^()]|\([^()]*\))*)\)/g, function(_m, inner){ return _st('<span class="sqrt"><span class="sq-r">√</span><span class="sq-b">')+inner+_st('</span></span>'); }).replace(/√([0-9]+(?:\.[0-9]+)?)/g, function(_m, n){ return _st('<span class="sqrt"><span class="sq-r">√</span><span class="sq-b">')+n+_st('</span></span>'); });
   s = s.replace(/\[u\]/g, function(){ return _st('<span class="ul">'); }).replace(/\[\/u\]/g, function(){ return _st('</span>'); });   // 밑줄 — 짝·순서도 안에서도 쓰게 먼저 바꾼다

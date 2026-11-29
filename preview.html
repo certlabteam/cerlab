@@ -5,8 +5,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check-compat.js"></script>
-<script src="qc-core.js?v=c55b47cc"></script>
-<script src="qc-gate-patch.js?v=00a469c6"></script>
+<script src="qc-core.js?v=8d45d165"></script>
+<script src="qc-gate-patch.js?v=1f357398"></script>
 <script>
 /* ============================================================
    CertLab 주관식(서술형) 학습·자동채점 모듈 — index.html 별도 로드(calcrender·itvrender와 동일 패턴)
@@ -728,6 +728,22 @@ select{font-size:13px;padding:6px 10px;border:1px solid #CBD5E1;border-radius:8p
 .errx{color:#C0392B;font-size:12.5px;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:8px 10px;margin-bottom:10px;white-space:pre-wrap}
 .note{font-size:11.5px;color:#94A3B8;margin-top:10px;line-height:1.6}
 #mcqView{font-size:14px}
+/* [2026-11-29] 주고받기 관계도 [rel] — 네모 상자 + 같은 길이 화살표, 오가는 것은 화살표 한가운데 */
+.cc-rel{margin:8px 0 6px;padding:10px;background:#fff;border:1px solid #F1D9A8;border-radius:8px;display:flex;flex-direction:column;gap:6px}
+.cc-rel-g{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:6px;align-items:stretch}
+.cc-rel-p{display:grid;place-items:center;padding:6px 4px;border:1px solid #B5D4F4;border-radius:8px;background:#E6F1FB;color:#0C447C;font-size:14px;font-weight:800;line-height:1.3;text-align:center;word-break:keep-all;min-width:0}
+.cc-rel-as{display:flex;flex-direction:column;justify-content:space-around;gap:4px;min-width:0}
+.cc-rel-a{position:relative;display:flex;align-items:center;justify-content:center;min-height:28px;min-width:0}
+.cc-rel-a i{position:absolute;left:0;right:0;top:50%;margin-top:-1px;border-top:2px solid #185FA5}
+.cc-rel-a.dash i{border-top-style:dashed;opacity:.7}
+.cc-rel-a.fw i:after,.cc-rel-a.bw i:before{content:'';position:absolute;top:-7px;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cc-rel-a.fw i:after{right:-2px;border-left:9px solid #185FA5}
+.cc-rel-a.bw i:before{left:-2px;border-right:9px solid #185FA5}
+.cc-rel-a span{position:relative;max-width:78%;padding:0 6px;background:#fff;font-size:12px;font-weight:700;line-height:1.3;color:#1E293B;text-align:center;word-break:keep-all;overflow-wrap:break-word}
+.cc-rel-c{font-size:12px;color:#64748B;padding-left:24px}
+.cc-rel-t{font-size:14px;line-height:1.6}
+.cc-rel-r{border-top:1px dashed #F1D9A8;padding-top:8px;font-size:14px;font-weight:800;color:#C0392B;line-height:1.6}
+
 </style>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -1982,6 +1998,14 @@ function renderMath(text, allowBareFraction){
   s = s.replace(/<svg[\s\S]*?<\/svg>/gi, _st);
   // dia relation-diagram -> fixed-width <pre class="cc-dia"> (arrow alignment). stashed whole.
   s = s.replace(/\[dia\]\s*([\s\S]*?)\s*\[\/dia\]/g, function(_m, inner){ var body=String(inner).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\r?\n/g,"<br>"); return _st('<pre class="cc-dia">'+body+'</pre>'); });
+  /* [2026-11-29] 주고받기 관계도 [rel] — 사람은 네모 상자, 화살표는 길이 같게, 오가는 것은 화살표 한가운데(크리스 「화살표 길이는 내용이 적더라도 많더라도 균일하게」 「화살표 중간 정도에」).
+     줄: 「乙 > 甲 : 토지」(→) · 「乙 < 甲 : 대금」(←) · 「乙 ..> 甲 : 등기(아직)」(점선 →) · 「↓ 그래서」(이음) · 「= 결과」(붉게). 같은 두 사람이 이어지면 상자 한 쌍 사이에 화살표를 겹친다. 글자로 그리던 [dia] 는 폰 글꼴마다 길이가 들쭉날쭉했다. */
+  s = s.replace(/\[rel\][ \t]*\r?\n?([\s\S]*?)\r?\n?[ \t]*\[\/rel\]/g, function(_m, inner){ var e=function(t){ return String(t).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }; var out=[], g=null;
+    var flush=function(){ if(!g) return; out.push('<div class="cc-rel-g"><div class="cc-rel-p">'+e(g.a)+'</div><div class="cc-rel-as">'+g.r.map(function(r){ return '<div class="cc-rel-a '+r.k+'"><i></i><span>'+e(r.t)+'</span></div>'; }).join('')+'</div><div class="cc-rel-p">'+e(g.b)+'</div></div>'); g=null; };
+    String(inner).split(/\r?\n/).forEach(function(l){ l=l.trim(); if(!l) return; var m=l.match(/^(.+?)\s*(\.\.>|<|>)\s*(.+?)\s*[:：]\s*(.+)$/);
+      if(m){ var k=m[2]==='<'?'bw':(m[2]==='..>'?'fw dash':'fw'); if(!g||g.a!==m[1]||g.b!==m[3]){ flush(); g={a:m[1],b:m[3],r:[]}; } g.r.push({k:k,t:m[4]}); return; }
+      flush(); if(/^↓/.test(l)) out.push('<div class="cc-rel-c">'+e(l)+'</div>'); else if(/^=/.test(l)) out.push('<div class="cc-rel-r">'+e(l.slice(1))+'</div>'); else out.push('<div class="cc-rel-t">'+e(l)+'</div>'); });
+    flush(); return _st('<div class="cc-rel">'+out.join('')+'</div>'); });
   /* [2026-10-17] 루트 √(…)·√숫자 → 괄호 안을 덮는 가로줄 — 글자 「√(3²+3²)」 그대로 나와 깨져 보였다(크리스 「루트 깨졌다」). 안쪽은 아래 변환(첨자 등)을 그대로 탄다. */
   s = s.replace(/√\(((?:[^()]|\([^()]*\))*)\)/g, function(_m, inner){ return _st('<span class="sqrt"><span class="sq-r">√</span><span class="sq-b">')+inner+_st('</span></span>'); }).replace(/√([0-9]+(?:\.[0-9]+)?)/g, function(_m, n){ return _st('<span class="sqrt"><span class="sq-r">√</span><span class="sq-b">')+n+_st('</span></span>'); });
   s = s.replace(/\[u\]/g, function(){ return _st('<span class="ul">'); }).replace(/\[\/u\]/g, function(){ return _st('</span>'); });   // 밑줄 — 짝·순서도 안에서도 쓰게 먼저 바꾼다

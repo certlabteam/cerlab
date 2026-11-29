@@ -31,7 +31,7 @@ function _qgLines(s){ var t=String(s||'').trim(); if(!t)return 0; var n=0; t.spl
 //  · 원문자 ①②…(뒤에 번/순/째 오면 제외) 서로 다른 것 2개+
 //  · 아라비아 "1. "과 "2. "가 같은 줄에 함께(연번 시작 확인 — 소수·조문 오탐 방지)
 function _qgCrammedSteps(t){
-  var lines=String(t||'').replace(/\[dia\][\s\S]*?\[\/dia\]/g,'').replace(/\[eq\][\s\S]*?\[\/eq\]/g,'').replace(/<br\s*\/?>/gi,'\n').split(/\n/); /* [FIX 2026-07-16] [dia] 도식 내 ①→② 표기·삽화는 단계 나열 아님 */
+  var lines=String(t||'').replace(/\[(?:dia|rel)\][\s\S]*?\[\/(?:dia|rel)\]/g,'').replace(/\[eq\][\s\S]*?\[\/eq\]/g,'').replace(/<br\s*\/?>/gi,'\n').split(/\n/); /* [FIX 2026-07-16] [dia] 도식 내 ①→② 표기·삽화는 단계 나열 아님 */
   for(var li=0; li<lines.length; li++){
     var L=lines[li]; if(!L.trim()) continue;
     var mk=(L.match(/[\u2460-\u2473](?![\ubc88\uc21c\uc9f8\uac00-\ud7a3])/g)||[]); /* [FIX 2026-07-16] ③의·②보다 등 그래프곡선 참조(원문자+한글 직결)는 단계 아님 — 제외 */ var u={}; mk.forEach(function(m){u[m]=1;});
@@ -184,7 +184,7 @@ function _qcViolations(q){
   /* 모든 문항 공통 — 해설은 일목요연하게 1~2문장, 예시는 해설보다 길게(크리스 「해설 짧게 예시 길게는 모든거 공통이야」 「해설은 일목요연하게 예는 그거보고 이해안가는 사람을 위한 상세할 설명이거든」 「갑을병정 사례도 그래서 드는거고 머리속에 그리라고」).
      빼는 것: noEx(예시가 필요 없는 문항 — 이때는 해설을 자세히) · 계산형(풀이가 예시 몫) · 영어 선지(예시가 단어 풀이 한 줄 꼴). */
   if(!isSAq && !exp.noEx && !_isCalcQ(q) && (_qcOn('gichul','O_LONG_WITH_EX')||_qcOn('gichul','EX_FEW_SENT'))){
-    var _sn=function(t){ return String(t||'').replace(/\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\./g,'날짜').replace(/(\d)\.(?=\s*\d)/g,'$1').replace(/\(정답\)/g,'').replace(/\[dia\][\s\S]*?\[\/dia\]/g,'').replace(/<[^>]+>/g,'').split(/[.。](?:\s|$)/).filter(function(x){return x.trim().length>3;}).length; };
+    var _sn=function(t){ return String(t||'').replace(/\d{4}\.\s*\d{1,2}\.\s*\d{1,2}\./g,'날짜').replace(/(\d)\.(?=\s*\d)/g,'$1').replace(/\(정답\)/g,'').replace(/\[(?:dia|rel)\][\s\S]*?\[\/(?:dia|rel)\]/g,'').replace(/<[^>]+>/g,'').split(/[.。](?:\s|$)/).filter(function(x){return x.trim().length>3;}).length; };
     var _eng=function(w){ return /^[A-Za-z][A-Za-z\s'\-,.]{1,40}$/.test(String(w||'').trim()); };
     o.forEach(function(t,i){ if(!String(ex[i]||'').trim()||_eng(opts[i]))return; if(_qcOn('gichul','O_LONG_WITH_EX') && _sn(t)!==2) v.push({kind:'warn',field:'o',idx:i,code:'O_LONG_WITH_EX',msg:'해설이 '+_sn(t)+'문장 — 2문장으로(무엇인지 · 판정). 1문장은 짧고, 더 자세한 것은 예시로(크리스 「해설은 2문장 하자 1문장은 또 짧아」)',text:String(t)}); });
     ex.forEach(function(t,i){ t=String(t||'').trim(); if(!t||_eng(opts[i])||!_qcOn('gichul','EX_FEW_SENT'))return; /* [2026-10-19] 간단 계산형 예시(식 = 값)는 짧아도 된다 — 크리스 「계산쪽은 간단 계산형으로 예시표시」 */ if(/[0-9][^=]{0,40}[×÷\*\/+\-][^=]{0,40}=\s*[^0-9=]{0,24}[0-9]/.test(t.replace(/<[^>]+>/g,'')))return; var _L=function(x){return String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,'').length;}; if(_L(t)<_L(o[i])) v.push({kind:'warn',field:'ex',idx:i,code:'EX_FEW_SENT',msg:'예시('+_L(t)+'자)가 해설('+_L(o[i])+'자)보다 짧음 — 해설은 일목요연하게, 예시는 해설만 보고 모르는 사람이 머릿속에 그릴 수 있게 甲乙丙 사례로 자세히',text:t}); /* [2026-10-17] 문장 수도 해설(2문장) 이상 — 크리스 「예시는 해설보다 길어야지 해설은 2문장 예시는 그이상」. 표·화살표·면적·그래프 칸만으로 된 예시는 빼고 센다 */ var _pl=t.replace(/\[(tbl|span|pair|area|grp|dia)\][^]*?\[\/\1\]/g,''); if(_pl===t && _sn(t)<2) v.push({kind:'warn',field:'ex',idx:i,code:'EX_FEW_SENT',msg:'예시가 '+_sn(t)+'문장 — 해설(2문장)보다 많이, 장면을 차례로(크리스 「해설은 2문장 예시는 그이상」)',text:t}); });
@@ -429,7 +429,7 @@ function _qcViolations(q){
          짧을수록 빠져나가는 구조였다 → isScene 과 무관하게 재고 block 처리.
          [dia] 관계도는 본문이 아니므로 떼고 센다. */
       if(!_qCalc && _qcOn('gichul','EX_STUB')){
-        var _sb=String(t).replace(/\[dia\][\s\S]*?\[\/dia\]/g,'').replace(/\[eq\][\s\S]*?\[\/eq\]/g,'').replace(/<[^>]+>/g,'').trim();
+        var _sb=String(t).replace(/\[(?:dia|rel)\][\s\S]*?\[\/(?:dia|rel)\]/g,'').replace(/\[eq\][\s\S]*?\[\/eq\]/g,'').replace(/<[^>]+>/g,'').trim();
         var _SL=_sb.length;
         /* 끝의 괄호 보충설명·마침표를 떼고 평서형 '…다' 로 끝나는지 본다.
            토막은 '불가분성.' '현명 필요.' '계약=합치.' 처럼 체언으로 끝나고,
@@ -443,7 +443,7 @@ function _qcViolations(q){
     });
     var _fex=[]; ex.forEach(function(t,i){ if(t&&String(t).trim()) _fex.push([i,t]); });
     for(var a=0;a<_fex.length;a++) for(var b=a+1;b<_fex.length;b++){ if(!_qCalc && _qcOn('gichul','EX_EX_ECHO') && _qgSim(_fex[a][1],_fex[b][1])>=_qcN('gichul','EX_EX_ECHO','minSim',0.5)) v.push({kind:'warn',field:'ex',idx:_fex[b][0],code:'EX_EX_ECHO',msg:'\uc608\uc2dc '+_fex[a][0]+'\ubc88\uacfc \uc8fc\uc5b4\u00b7\uc0c1\ud669\uc774 \ubc18\ubcf5 \u2192 \uc11c\ub85c \ub2e4\ub978 \uc7a5\uba74\uc73c\ub85c',text:_fex[b][1]}); }
-    ex.forEach(function(t,i){ if(_qcOn('gichul','EX_MULTILINE') && String(t||'').replace(/\[dia\][\s\S]*?\[\/dia\]/g,'').split(/\n/).filter(function(l){return l.trim();}).length>=2) v.push({kind:'warn',field:'ex',idx:i,code:'EX_MULTILINE',msg:'예시/풀이(ex) 한 원소에 여러 줄 \u2014 줄은 배열 원소로 쪼갬(안 그러면 화면서 한 줄로 붙음)',text:t}); });
+    ex.forEach(function(t,i){ if(_qcOn('gichul','EX_MULTILINE') && String(t||'').replace(/\[(?:dia|rel)\][\s\S]*?\[\/(?:dia|rel)\]/g,'').split(/\n/).filter(function(l){return l.trim();}).length>=2) v.push({kind:'warn',field:'ex',idx:i,code:'EX_MULTILINE',msg:'예시/풀이(ex) 한 원소에 여러 줄 \u2014 줄은 배열 원소로 쪼갬(안 그러면 화면서 한 줄로 붙음)',text:t}); });
     if(_qcOn('gichul','EX_STEPS_CRAMMED') && _isCalcQ(q)){ ex.forEach(function(t,i){ var _cl=_qgCrammedSteps(t); if(_cl) v.push({kind:'warn',field:'ex',idx:i,code:'EX_STEPS_CRAMMED',msg:'\ud55c ex \uc6d0\uc18c\uc5d0 \uacc4\uc0b0 \ub2e8\uacc4(\u2460\u2461\u2462/1.2.3.) \uc5ec\ub7ec \uac1c \ubb49\uce68 \u2192 \ub2e8\uacc4=\ubc30\uc5f4 \uc6d0\uc18c \ud558\ub098\ub85c \ucabc\uac2c \u00a7367',text:_cl}); }); }
     if(_qcOn('gichul','EX_STEPS_NOBR') && !_isCalcQ(q)){ ex.forEach(function(t,i){ var _cl=_qgCrammedSteps(t); if(_cl) v.push({kind:'warn',field:'ex',idx:i,code:'EX_STEPS_NOBR',msg:'예시(ex)에 단계(1.2.3./①②③) 나열이 한 덩어리로 붙음(화면에도 그대로 붙어 보임) → 계산 단계면 원문자 ①②③로, 일반 예시면 이어지는 문장·장면으로 재작성',text:_cl}); }); }
     var _exArrLen=ex.length;
