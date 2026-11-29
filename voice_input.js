@@ -13,18 +13,16 @@
   var 마이크 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var css = ''
     + '.vi-wrap{position:relative;display:block}'
-    + '.vi-wrap>textarea,.vi-wrap>input{padding-right:52px!important;width:100%;box-sizing:border-box;display:block;vertical-align:top}'   // 11-29 inline-block 이면 칸 밑에 글줄 빈틈(6px)이 생겨 옆 단추와 줄이 어긋남
-    + ''
-    // 11-29 크리스 「마이크 버튼 테두리랑 음영 넣지 말고 마이크 아이콘만」 — 화면의 button 규칙(.reply-write button 등)이 덮지 못하게 !important
-    + '.vi-wrap .vi-mic{position:absolute!important;right:4px;bottom:4px;width:44px!important;height:44px!important;min-height:0!important;min-width:0!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:var(--muted,#68798b)!important;display:grid!important;place-items:center;cursor:pointer;padding:0!important;margin:0!important;flex:none!important;-webkit-tap-highlight-color:transparent}'
-    + '.vi-wrap>input+.vi-mic{top:50%!important;bottom:auto!important;transform:translateY(-50%)}'
-    + '.vi-wrap .vi-mic:hover{color:var(--brand,#174b82)!important}'
+    + '.vi-wrap>textarea,.vi-wrap>input{padding-right:52px!important;width:100%;box-sizing:border-box}'
+    + '.vi-mic{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted,#68798b);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;-webkit-tap-highlight-color:transparent}'
+    + '.vi-wrap>input+.vi-mic{top:50%;bottom:auto;transform:translateY(-50%)}'
+    + '.vi-mic:hover{background:var(--soft,#eef4fb);color:var(--brand,#174b82)}'
     + '.vi-mic:focus-visible{outline:2px solid var(--brand2,#1469c8);outline-offset:2px}'
     + '.vi-mic svg{width:22px;height:22px}'
-    + '.vi-wrap .vi-mic.on{color:#e2554a!important}'
-    + '.vi-wrap .vi-mic.on::after{content:"";position:absolute;inset:6px;border-radius:999px;background:#e2554a;opacity:.12;animation:vi-ring 1.2s ease-out infinite}'
-    + '@keyframes vi-ring{from{opacity:.25;transform:scale(.8)}to{opacity:0;transform:scale(1.3)}}'
-    + '@media (prefers-reduced-motion:reduce){.vi-wrap .vi-mic.on::after{animation:none;opacity:.15}}'
+    + '.vi-mic.on{background:#e2554a;color:#fff}'
+    + '.vi-mic.on::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid #e2554a;animation:vi-ring 1.2s ease-out infinite}'
+    + '@keyframes vi-ring{from{opacity:.7;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}'
+    + '@media (prefers-reduced-motion:reduce){.vi-mic.on::after{animation:none;opacity:.5}}'
     + '.vi-state{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:600;color:#e2554a;line-height:1.4}'
     + '.vi-state i{flex:none;width:8px;height:8px;border-radius:50%;background:#e2554a}'
     + '.vi-state span{color:var(--muted,#68798b);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}'
@@ -133,11 +131,6 @@
     단추.addEventListener('pointerdown', function (e) { e.preventDefault(); });   // 칸의 커서 자리를 잃지 않게
     단추.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 시작(칸, 단추, 감싸개); });
     감싸개.appendChild(단추);
-    // 11-29 한 줄 textarea(메시지 칸)는 처음 보일 때 높이로 마이크를 가운데에 — 여러 줄로 늘면 아래에 남는다
-    if (칸.tagName === 'TEXTAREA' && (칸.rows || 2) <= 1 && window.ResizeObserver) {
-      var 잼 = new ResizeObserver(function () { var h = 칸.offsetHeight; if (!h) return; 단추.style.setProperty('bottom', Math.max(0, Math.round((h - 44) / 2)) + 'px', 'important'); 잼.disconnect(); });
-      잼.observe(칸);
-    }
   }
   function 훑기(뿌리) {
     if (!뿌리 || !뿌리.querySelectorAll) return;
