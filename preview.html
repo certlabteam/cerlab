@@ -3830,7 +3830,7 @@ if(new URLSearchParams(location.search).get('qc')!=='1'){   // 검수 모드(?qc
   function _isArrow(s){ return /^\s*[↓→]\s*$/.test(String(s).replace(/<[^>]+>/g,'')); }
   function _isSubhead(rendered){
     var plain=String(rendered).replace(/<[^>]+>/g,'').trim();
-    return /^\s*([①-⑳]|\d+\s*[.)])/.test(plain) && plain.length<22 && !/[=÷×]/.test(plain);
+    return /^\s*([①-⑳]|\d+\s*[.)])/.test(plain) && plain.length<(/^\s*[①-⑳]/.test(plain)?40:22) && !/[=÷×]/.test(plain);
   }
   // 풀이 단계 렌더 — '풀이)' 라벨 없음(섹션 타이틀이 대신함). 박스 없이 줄만.
   function _renderInner(arr, q, rm){
