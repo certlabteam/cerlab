@@ -686,11 +686,11 @@ function _noteWithTr(q){
 /* [2026-11-27] 해석 뒤 「▶ 구문: … ▶ 정답 근거: …」를 제목 붙은 칸으로 나눈다 — 같은 제목이 여럿이면 1·2 번호(크리스 「해설 보기가 너무 어렵다」 customs2026_trade_001) */
 /* [2026-11-30] 지문 문장 풀이: 문장 · 끊어 읽기(덩어리마다 한 줄) · 단어(낱말마다 한 줄) · 뜻 을 이름 붙여 나눈다(크리스 「단어랑 끊어읽기 구분하고 · 너무 붙어 있잖아」 customs2026_trade_020) */
 function _trLines(b,q){
-  return String(b).split('\n').map(function(l){ l=l.trim(); if(!l) return '';
+  var _L=String(b).split('\n'), _ko=''; _L=_L.filter(function(l){ var mm=l.trim().match(/^·\s*뜻\s*[:：]\s*([\s\S]*)$/); if(mm){ _ko=mm[1]; return false; } return true; });   /* 영어 문장 바로 밑에 우리말 문장을 짝으로(크리스 「영어랑 대칭으로 나와야지」) */
+  return _L.map(function(l){ l=l.trim(); if(!l) return '';
     var m;
-    if(/^["“]/.test(l)) return '<div class="tr-sent">'+rm(l,q)+'</div>';
+    if(/^["“]/.test(l)) return '<div class="tr-pair"><div class="tr-sent">'+rm(l,q)+'</div>'+(_ko?'<div class="tr-sent-ko">'+rm(_ko,q)+'</div>':'')+'</div>';
     if((m=l.match(/^·\s*끊어\s*읽기\s*[:：]\s*([\s\S]*)$/))) return '<div class="ex-h tr-lab">끊어 읽기</div><div class="tr-chunks">'+m[1].split(/\s+\/\s+/).map(function(x){ return '<div>'+rm(x,q)+'</div>'; }).join('')+'</div>';
-    if((m=l.match(/^·\s*뜻\s*[:：]\s*([\s\S]*)$/))) return '<div class="ex-h tr-lab">문장 해석</div><div class="tr-chunks"><div>'+rm(m[1],q)+'</div></div>';
     if((m=l.match(/^·\s*([\s\S]*=[\s\S]*)$/))) return '<div class="ex-h tr-lab">단어</div><div class="tr-chunks">'+m[1].split(/\s*,\s*(?=[A-Za-z])/).map(function(x){ return '<div>'+rm(x,q)+'</div>'; }).join('')+'</div>';
     return '<div>'+expNoteHTML(l,q)+'</div>'; }).join('');
 }
