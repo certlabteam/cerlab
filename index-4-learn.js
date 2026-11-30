@@ -757,7 +757,21 @@ function _tpRegionRe(region){
   }
   return new RegExp(out);
 }
-function tpPrepQ(q){ try{ if(!q||!q.id||!TP_MAP[q.id]) return q&&q.q; var m=TP_MAP[q.id], str=(q.q==null?"":String(q.q));
+/* [2026-11-30] 발문에 「칸 | 칸 | 칸」 줄로 적힌 표를 표로 그린다 — q(불변)는 그대로, 화면만. 같은 칸 수(2칸 이상) 줄이 둘 이상 이어지면 첫 줄을 머리로.
+   크리스 「문제의 용기 l 이게 뭐야?」 patent2026_science_020 — 「[A⁻]」의 [ 에서 자료가 잘려 머리줄 「용기 |」만 발문에 남고 표가 글자 그대로 나왔다. */
+function _tpAutoPipe(qt){ try{
+  var L=String(qt==null?'':qt).split('\n'), best=null, i=0;
+  var cells=function(x){ return /\s\|\s/.test(x)? x.split('|').map(function(c){ return c.trim(); }) : null; };
+  while(i<L.length){ var c=cells(L[i]); if(!c||c.length<2){ i++; continue; }
+    var j=i+1; while(j<L.length){ var d=cells(L[j]); if(!d||d.length!==c.length) break; j++; }
+    if(j-i>=2){ best=[i,j]; break; } i=j; }
+  if(!best) return null;
+  var e=function(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  var rows=L.slice(best[0],best[1]), hd=cells(rows[0]);
+  var html='<table class="qtbl"><thead><tr>'+hd.map(function(h){ return '<th>'+e(h)+'</th>'; }).join('')+'</tr></thead><tbody>'+rows.slice(1).map(function(r){ return '<tr>'+cells(r).map(function(c){ return '<td>'+e(c)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>';
+  return {region:rows.join('\n'), html:html};
+}catch(e){ return null; } }
+function tpPrepQ(q){ try{ if(q&&q.id&&!TP_MAP[q.id]){ var _ap=_tpAutoPipe(q.q); if(_ap) TP_MAP[q.id]=_ap; } if(!q||!q.id||!TP_MAP[q.id]) return q&&q.q; var m=TP_MAP[q.id], str=(q.q==null?"":String(q.q));
     if(!m.region) return str;
     if(str.indexOf(m.region)>=0) return _tpDropBr(str.replace(m.region,_TP_SENT));
     var re=_tpRegionRe(m.region); if(re.test(str)) return _tpDropBr(str.replace(re,_TP_SENT));
