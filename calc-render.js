@@ -21,7 +21,7 @@
   function _isArrow(s){ return /^\s*[↓→]\s*$/.test(String(s).replace(/<[^>]+>/g,'')); }
   function _isSubhead(rendered){
     var plain=String(rendered).replace(/<[^>]+>/g,'').trim();
-    return /^\s*([①-⑳]|\d+\s*[.)])/.test(plain) && plain.length<(/^\s*[①-⑳]/.test(plain)?40:22) && !/[=÷×]/.test(plain);   /* [2026-11-30] ① 단계 제목은 40자까지 굵게 — 관세사 회계 「① 20×2년 말 손상 전 장부금액을 구한다」가 22자를 넘어 보통 글로 나왔다 */
+    return /^\s*([①-⑳]|\d+\s*[.)])/.test(plain) && plain.length<40 && !/[=÷]|\s×\s|\d×\d+\s*[=원]/.test(plain);   /* [2026-11-30] ① 단계 제목은 40자까지 굵게 — 관세사 회계 「① 20×2년 말 손상 전 장부금액을 구한다」가 22자를 넘어 보통 글로 나왔다 */
   }
   // 풀이 단계 렌더 — '풀이)' 라벨 없음(섹션 타이틀이 대신함). 박스 없이 줄만.
   function _renderInner(arr, q, rm){
