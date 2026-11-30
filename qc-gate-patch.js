@@ -318,7 +318,7 @@
                     코어의 CALC_NO_APPROACH·CALC_NO_TIP 는 기본 OFF 라 침묵하고 있었다.  */
   var _CALC7 = ['approach','principle','exSum','ex','s','tip','recall'];
   function _qgFilled(v){ if(!v) return false; return Object.prototype.toString.call(v)==='[object Array]' ? v.filter(Boolean).length>0 : String(v).trim().length>0; }
-  function _qgIsCalcQ(q){ return (q&&q.calc===true) || String((q&&q.type)||'').toUpperCase()==='CALC'; }
+  function _qgIsCalcQ(q){ return (q&&q.calc===true) || String((q&&q.type)||'').toUpperCase()==='CALC' || !!(q&&q.exp&&q.exp.calcConvert===true); }   /* [2026-11-30] calcConvert 만 있고 q.calc 가 없는 문항(변리사 자연과학 79·관세사 세법 11)이 상세풀이 단계 꼴 검사를 통째로 빠져나갔다 — 크리스 「상세풀이 5단계로 했었잖아」 patent2024_science_020 */
 
   function _qcRuleDoc(q){
     var v=[]; var exp=(q&&q.exp)||{};
