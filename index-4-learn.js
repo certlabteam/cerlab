@@ -1133,6 +1133,14 @@ function _conceptCards(q){
   }
   return Array.isArray(e.c)?e.c:[];
 }
+/* [2026-11-30] 개념카드 실제 사진 — 카드에 img:{src,cap,cr} 가 있으면 정의(d) 밑에 사진·한 줄 설명·출처를 붙인다.
+   크리스 「천궁 같은 거 실제 생긴 모양을 개념에다가 보여주면 안 되나」 → 경매사 약용·화훼·양곡. 사진은 cptimg/ (위키미디어 공용 CC0·CC BY·CC BY-SA). */
+function _ccImg(it){
+  var m=it&&it.img; if(!m||!m.src) return '';
+  var src=String(m.src); if(!/^cptimg\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/.test(src)) return '';
+  var es=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  return '<figure class="cc-img"><img src="'+src+'" loading="lazy" alt="'+es(m.cap||it.t||'')+'"><figcaption>'+es(m.cap||'')+(m.cr?'<span class="cc-img-cr">'+es(m.cr)+'</span>':'')+'</figcaption></figure>';
+}
 function _hasConcept(e){ return !!(e && ((Array.isArray(e.cpt)&&e.cpt.length) || (Array.isArray(e.c)&&e.c.length))); }
 // 개념(exp.cpt)이 묶은 하위 마스터 참조(mn/tbl/grp) 수집 — "개념=마스터의 마스터" 체인
 /* [2026-10-19] 분류형 조합(진술을 두 갈래로 나눠 묶는 문항)은 진술마다 「옳음/옳지 않음」이 아니라 갈래 이름을 단다 — ㄱ 통화량이 저량인데 「옳음」으로 떠 헷갈렸다(크리스 「새로운유형이다 이건 해설을 유량이다 저량이다 라고 표현되어야해 옳다 옳지 않다가 아니라」 intro25_7).
@@ -1214,7 +1222,7 @@ function conceptCardHTML(q){
     const cs=_conceptCards(q);
     if(!cs.length){ body+='<div class="lsum">이 문제의 개념 설명이 아직 준비 중입니다. 바로 문제를 풀어볼까요?</div>'; }
     cs.forEach((c,i)=>{
-      var sec='<div class="lsec"><div class="lsec-t"><span class="lico">'+(i+1)+'</span>'+rm(c.t||'',q)+'</div><div class="lsec-d">'+rm(c.d||'',q)+'</div>';
+      var sec='<div class="lsec"><div class="lsec-t"><span class="lico">'+(i+1)+'</span>'+rm(c.t||'',q)+'</div><div class="lsec-d">'+rm(c.d||'',q)+'</div>'+_ccImg(c);
       if(c.cx && String(c.cx).trim()) sec+='<div class="cc-ex">'+rm(String(c.cx).trim(),q)+'</div>';
       else if(mqCert==='bodybuilding' && c.exd && String(c.exd).trim()) sec+='<div class="cc-exd"><img class="mq-ico" src="icons/bulb.png" loading="lazy" alt=""> '+rm(String(c.exd).trim(),q)+'</div>';
       if(c.ex && String(c.ex).trim()) sec+='<div class="cc-ex">'+rm(String(c.ex).trim(),q)+'</div>';
@@ -1510,7 +1518,7 @@ function renderSaExam(root, q, qs, pct, examName, examSet){
       body+=tipBlockHTML(q);   // SA: 개념설명 앞 → ⚡ 시험 포인트
       body+='<div class="concept-box"><div class="concept-ti">\uAC1C\uB150\uC124\uBA85</div>'+_cc.map(function(it){
         if(!it||!it.t) return '';
-        var row='<div class="concept-row"><div style="font-weight:500;color:#0C447C;margin-bottom:6px">'+rm(it.t,q)+'</div>'+(it.d?'<div>'+rm(it.d,q)+'</div>':'')+'</div>';
+        var row='<div class="concept-row"><div style="font-weight:500;color:#0C447C;margin-bottom:6px">'+rm(it.t,q)+'</div>'+(it.d?'<div>'+rm(it.d,q)+'</div>':'')+_ccImg(it)+'</div>';
         if(it.cx && String(it.cx).trim()) row+='<div class="cc-ex">'+rm(String(it.cx).trim(),q)+'</div>';
         if(it.ex && String(it.ex).trim()) row+='<div class="cc-ex">'+rm(String(it.ex).trim(),q)+'</div>';
         return row;
@@ -1724,7 +1732,7 @@ function mqCptOpen(q, ci){
   var hit=_mqCptHit(q, ci); if(!hit) return;
   var fq={id:q.id, exp:{cpt:hit.ref?[hit.ref]:[]}};
   var rows=hit.cards.map(function(it,i){ if(!it||!it.t) return '';
-    var r='<div class="concept-row'+(i===hit.at?' mq-cpt-hit':'')+'"><div class="mq-cpt-name">'+rm(it.t,q)+'</div>'+(it.d?'<div>'+rm(it.d,q)+'</div>':'')+'</div>';
+    var r='<div class="concept-row'+(i===hit.at?' mq-cpt-hit':'')+'"><div class="mq-cpt-name">'+rm(it.t,q)+'</div>'+(it.d?'<div>'+rm(it.d,q)+'</div>':'')+_ccImg(it)+'</div>';
     if(it.cx && String(it.cx).trim()) r+='<div class="cc-ex">'+rm(String(it.cx).trim(),q)+'</div>';
     if(it.ex && String(it.ex).trim()) r+='<div class="cc-ex">'+rm(String(it.ex).trim(),q)+'</div>';
     return r; }).join('');
@@ -2018,7 +2026,7 @@ function renderMcqExam(root){
       body+='<div class="concept-box"><div class="concept-ti">개념</div>'+_cc.map(function(it,ci){
         if(!it||!it.t) return '';
         var _aiOff=(typeof AI_OFF!=='undefined' && AI_OFF);
-        var row='<div class="concept-row"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px"><span class="mq-cpt-t" data-ci="'+ci+'" style="font-weight:500;color:#0C447C">'+rm(it.t,q)+'</span>'+(_aiOff?'':'<button class="ai-copy" onclick="aiAskInsert(\''+q.id+'\','+ci+')" style="flex:none;margin:0;font-size:12px;padding:2px 8px;border:1px solid #C7DBF2;background:#EAF2FB;color:#0C447C;border-radius:6px;cursor:pointer;white-space:nowrap">📋 복사</button>')+'</div>'+(it.d?'<div>'+rm(it.d,q)+'</div>':'')+'</div>';
+        var row='<div class="concept-row"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px"><span class="mq-cpt-t" data-ci="'+ci+'" style="font-weight:500;color:#0C447C">'+rm(it.t,q)+'</span>'+(_aiOff?'':'<button class="ai-copy" onclick="aiAskInsert(\''+q.id+'\','+ci+')" style="flex:none;margin:0;font-size:12px;padding:2px 8px;border:1px solid #C7DBF2;background:#EAF2FB;color:#0C447C;border-radius:6px;cursor:pointer;white-space:nowrap">📋 복사</button>')+'</div>'+(it.d?'<div>'+rm(it.d,q)+'</div>':'')+_ccImg(it)+'</div>';
         // cx 있으면 파란 예시박스. 💡(exd)는 생체(보디빌딩)에서만 표시, 나머지 과목 폐지
         if(it.cx && String(it.cx).trim()) row+='<div class="cc-ex">'+rm(String(it.cx).trim(),q)+'</div>';
         else if(mqCert==='bodybuilding' && it.exd && String(it.exd).trim()) row+='<div class="cc-exd"><img class="mq-ico" src="icons/bulb.png" loading="lazy" alt=""> '+rm(String(it.exd).trim(),q)+'</div>';

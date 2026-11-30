@@ -859,7 +859,7 @@ async function cptmScopeInit(){
 function cptmRenderConcept(c){
   var cards=Array.isArray(c.cards)?c.cards:[];
   var rows=cards.map(function(it){ it=it||{};
-    var row='<div class="concept-row"><div style="font-weight:500;color:#0C447C;margin-bottom:6px">'+cptmEsc(it.t||'')+'</div>'+(it.d?'<div>'+tblmCell(it.d,true)+'</div>':'')+'</div>';
+    var row='<div class="concept-row"><div style="font-weight:500;color:#0C447C;margin-bottom:6px">'+cptmEsc(it.t||'')+'</div>'+(it.d?'<div>'+tblmCell(it.d,true)+'</div>':'')+((it.img&&it.img.src)?'<div style="margin-top:8px"><img src="'+cptmEsc(it.img.src)+'" style="display:block;width:100%;max-width:240px;border-radius:8px;border:1px solid #E2E8F0" alt=""><div style="font-size:12px;color:#64748B;margin-top:4px">'+cptmEsc(it.img.cap||'')+(it.img.cr?' · '+cptmEsc(it.img.cr):'')+'</div></div>':'')+'</div>';
     if(it.cx&&String(it.cx).trim()) row+='<div class="cc-ex">'+tblmCell(String(it.cx).trim(),true)+'</div>';
     return row;
   }).join('');
