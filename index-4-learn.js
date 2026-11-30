@@ -690,7 +690,7 @@ function _trLines(b,q){
     var m;
     if(/^["“]/.test(l)) return '<div class="tr-sent">'+rm(l,q)+'</div>';
     if((m=l.match(/^·\s*끊어\s*읽기\s*[:：]\s*([\s\S]*)$/))) return '<div class="ex-h tr-lab">끊어 읽기</div><div class="tr-chunks">'+m[1].split(/\s+\/\s+/).map(function(x){ return '<div>'+rm(x,q)+'</div>'; }).join('')+'</div>';
-    if((m=l.match(/^·\s*뜻\s*[:：]\s*([\s\S]*)$/))) return '<div class="ex-h tr-lab">뜻</div><div class="tr-chunks"><div>'+rm(m[1],q)+'</div></div>';
+    if((m=l.match(/^·\s*뜻\s*[:：]\s*([\s\S]*)$/))) return '<div class="ex-h tr-lab">문장 해석</div><div class="tr-chunks"><div>'+rm(m[1],q)+'</div></div>';
     if((m=l.match(/^·\s*([\s\S]*=[\s\S]*)$/))) return '<div class="ex-h tr-lab">단어</div><div class="tr-chunks">'+m[1].split(/\s*,\s*(?=[A-Za-z])/).map(function(x){ return '<div>'+rm(x,q)+'</div>'; }).join('')+'</div>';
     return '<div>'+expNoteHTML(l,q)+'</div>'; }).join('');
 }
