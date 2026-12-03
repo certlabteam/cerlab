@@ -1926,7 +1926,7 @@ function renderMcqExam(root){
         var ansTag = '';   // [2026-10-17] 진술 옆엔 옳음/옳지 않음만 — 정답은 선지에 붙는 말(크리스 「진술 ㄱ ㄴ ㄷ 하나씩 우측에 정답은 안맞아」)
         var _stT=String(s.t||'').replace(/\s*\[[^\[\]\n]+\/[^\[\]\n]+\]\s*$/,'').replace(/\s*\/\s*$/,''); var _h3=_comboHdr3(q); if(_h3) _stT=_stT.replace(new RegExp('\\s+'+_h3[0]+'\\s+'+_h3[1]+'\\s*$'),'');   /* [2026-11-13] ③ 마지막 진술에 붙은 표 머리 「스키마 인스턴스」를 뗀다 */   /* [2026-10-19] 원문 진술 구분자 「/」가 진술 끝에 붙어 「… / 옳음」으로 보였다(호텔관리사 h21_12) */   // [2026-10-19] 마지막 진술(ㅂ)에 발문 끝 머리표 「[유량변수 / 저량변수]」가 붙어 나왔다
         var q1='<div class="eo-q">'+s.k+'. '+rm(_stT,q)+verdictTag+ansTag+'</div>';
-        var a1= sv.rest ? ('<div class="eo-a">'+rm(sv.rest,q)+'</div>') : '';
+        var a1= sv.rest ? ('<div class="eo-a">'+expNoteHTML(sv.rest,q)+'</div>') : '';   /* [2026-12-04] 조합형 진술 해설도 줄바꿈을 살린다 — 직독직해 뒤 「바뀐 곳」이 앞줄에 붙었다(크리스 「바뀐 곳은 개행해서 새로 시작해야지」 customs2026_trade_004) */
         var exTxt = (exArr[i]&&String(exArr[i]).trim()) ? '<div class="eo-ex"><span class="eo-ex-ti">예)</span>'+rm(_exTrim(exArr[i]),q)+'</div>' : '';
         return '<div class="eo">'+q1+a1+exTxt+'</div>';
       }).join('')+'</div>';
