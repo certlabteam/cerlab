@@ -336,7 +336,7 @@
         return [who, x['글'], face, who===left?0:1]; });   // 대화 한 묶음에서 甲은 늘 왼쪽, 甲이 없으면 먼저 말한 사람이 왼쪽·상대는 오른쪽(크리스 11-24)
       var last=(i===all.length-1);
       return { tag:e['화']+'화 · '+e['개념'], t:e['제목'], prev:e['지난이야기']||'', scene:sc,
-        learn:[e['개념'], e['개념상자']], next:last?e['다음화']:('다음 화 — '+e['다음화']), quiz:e['문제']||[], fig:(FIG[key]&&FIG[key][e['화']])||'' };
+        learn:[e['개념'], e['개념상자']], mn:e['암기']||[], next:last?e['다음화']:('다음 화 — '+e['다음화']), quiz:e['문제']||[], fig:(FIG[key]&&FIG[key][e['화']])||'' };
     }); }
   var D={
     econ:{ name:'경제학원론', kind:'빵집 甲 이야기', cards:cardsOf('econ') },
@@ -369,6 +369,7 @@
       +'<div class="bs-scene">'+c.scene.map(function(x){ return Array.isArray(x)?'<div class="bs-say'+(x[3]?' r':'')+'">\u0001'+(names.push('<span class="bs-face">'+faceHTML(x[2], x[0].charAt(0))+'<i>'+rubyAll(x[0])+'</i></span>')-1)+'\u0002<div><span class="bs-bub">'+esc(x[1])+'</span></div></div>':'<p>'+esc(x)+'</p>'; }).join('')+'</div>'
       +(c.fig?'<div class="bs-figwrap">'+c.fig+'</div>':'')
       +(c.learn?'<div class="bs-learn"><strong>'+esc(learnLbl||'이번 화 개념')+' · '+esc(c.learn[0])+'</strong><br>'+esc(c.learn[1])+'</div>':'')
+      +(c.mn&&c.mn.length?c.mn.map(function(m,i){ return '<div class="mn-box">'+(i===0?'<div class="mn-ti">암기코드</div>':'')+'<div class="mn-code">'+m.code+'</div>'+(m.desc?'<div class="mn-desc">'+m.desc+'</div>':'')+'</div>'; }).join(''):'')   // 암기코드 — 해설과 같은 모양(제목 한 번, 위아래로). 원고 글이라 그대로 넣는다(크리스 12-03 법규 10화 결격사유 여섯)
       +(c.next?'<div class="bs-next">'+esc(c.next)+'</div>':'');
   }
   /* 선행학습 = 그 문제를 풀기 위한 학습 — 「기초」라는 이름 없이, 원래 개념 카드 뒤에 이 문제에만 쓰는 것만 붙인다(개념 카드와 같은 말은 빼고) */
