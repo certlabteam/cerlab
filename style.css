@@ -1954,7 +1954,7 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 #mcqView .bs-tag{display:inline-block;font-size:12px;font-weight:700;color:#185FA5;background:#E6F1FB;border-radius:999px;padding:2px 10px}
 #mcqView .ltitle.bs-st{margin:8px 0 4px}
 #mcqView .bs-prev{font-size:14px;color:#64748B;margin:0 0 8px}
-#mcqView .bs-scene p{margin:6px 0;font-size:14px;line-height:1.7;color:#334155}
+#mcqView .bs-scene p{margin:6px 0;font-size:14px;line-height:1.7;color:#334155;white-space:pre-line}
 #mcqView .bs-say{display:flex;gap:8px;margin:12px 0;align-items:flex-start}
 #mcqView .bs-say>b{flex:none;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:#E6F1FB;font-size:24px;line-height:1}
 #mcqView .bs-say>div{min-width:0;max-width:80%}
