@@ -1318,8 +1318,6 @@ function _isPosQ(q){ return !!(q && /주어진\s*문장이\s*들어갈/.test(q.q
 function _posOpt(q,o){ if(!_isPosQ(q)) return ''; var m=String(o||'').match(/^\s*\(\s*([①-⑳])\s*\)\s*([\s\S]*?)\s*(?:\(\s*[①-⑳]\s*\)\s*)?$/); if(!m) return '';
   var w=m[2].replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean); return '( '+m[1]+' ) 자리 · '+w.slice(0,6).join(' ')+(w.length>6?' …':'')+' 앞'; }
 function _jrGiven(q,t){ t=String(t==null?'':t); if(!_isPosQ(q)) return t; var p=t.indexOf('\n\n'); if(p<0) return t; return '<주어진 문장>\n'+t.slice(0,p).trim()+'\n<지문>\n'+t.slice(p).trim(); }
-/* [2026-12-05 크리스 「통일시키는 게 좋겠지?」] 선지 번호 칸·해설 선지 머리도 시험지처럼 ①②③ */
-function _circ(n){ n=+n; return (n>=1&&n<=20)?String.fromCharCode(0x245F+n):String(n)+'.'; }
 function _jrPlain(s){ return String(s||'').replace(/<[^>]+>|\[\/?m\]/g,'').replace(/^\s*[\u2460-\u2473]\s*/,'').replace(/\s+/g,' ').trim(); }
 function _jrShort(en){ return _jrPlain(en).length<=40; }
 function _optJd(q,i){
@@ -1874,7 +1872,7 @@ function renderMcqExam(root){
     const oimg=(q.optImg && q.optImg[i])?'<div class="oimg">'+imgInner(q.optImg[i])+'</div>':'';
     const oxBtns=(optOX && o && !showExp)?'<span class="opt-ox" data-oxk="o'+i+'" onclick="event.stopPropagation()"><button type="button" class="jox jox-o" onclick="event.stopPropagation();joxToggle(this)">O</button><button type="button" class="jox jox-x" onclick="event.stopPropagation();joxToggle(this)">X</button></span>':'';
     const otxt=o?('<div class="otxt">'+(_posOpt(q,o)||_opt3(_optTbl(_jaryoDots(rm(o,q))),q))+oxBtns+'</div>'):'';   // [2026-07-20] 보기 ○→· 일관 적용
-    return '<div class="'+cls+(oimg?' opt-img':'')+'" onclick="mqPick(\''+q.id+'\','+n+')"><div class="onum">'+_circ(n)+'</div>'+otxt+oimg+'</div>';
+    return '<div class="'+cls+(oimg?' opt-img':'')+'" onclick="mqPick(\''+q.id+'\','+n+')"><div class="onum">'+n+'</div>'+otxt+oimg+'</div>';
   }).join('');
   let expHTML='';
   /* [2026-08-25] 해설이 한 줄도 없는 문항 — 빈 학습 노트를 띄우지 않고 사정을 밝힌다.
@@ -2037,7 +2035,7 @@ function renderMcqExam(root){
         var _hasT = q.opts && q.opts[i];
         var _hasI = q.optImg && q.optImg[i];
         var _ob = _hasT ? rm(q.opts[i],q) : (_hasI ? '<span class="eo-oimg">'+imgInner(q.optImg[i])+'</span>' : '');
-        var optTxt = (_hasT || _hasI) ? '<div class="eo-q'+((_hasI && !_hasT)?' eo-q-img':'')+'">'+_circ(i+1)+' '+_ob+verdictTag+ansTag+'</div>' : '';
+        var optTxt = (_hasT || _hasI) ? '<div class="eo-q'+((_hasI && !_hasT)?' eo-q-img':'')+'">'+(i+1)+'. '+_ob+verdictTag+ansTag+'</div>' : '';
         var expTxt= sv.rest ? ('<div class="eo-a">'+rmML(sv.rest,q)+'</div>') : '';
         var exTxt = (exArr[i]&&String(exArr[i]).trim()) ? '<div class="eo-ex"><span class="eo-ex-ti">예)</span>'+rm(_exTrim(exArr[i]),q)+'</div>' : '';
         return '<div class="eo">'+optTxt+expTxt+_optJd(q,i)+exTxt+'</div>';
