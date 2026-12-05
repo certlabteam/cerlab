@@ -1313,6 +1313,7 @@ function _optJd(q,i){
   var on=_jrPlain(o); if(!/\s/.test(on)) return '';
   var hits=[]; jr.forEach(function(r){ var e=_jrPlain(r&&r.en); if(!e || (e.length<6 && e!==on)) return; var p=on.indexOf(e); if(p>=0) hits.push({p:p,r:r}); });
   if(!hits.length) return ''; hits.sort(function(a,b){ return a.p-b.p; });
+  if(hits.every(function(h){ return _jrShort(h.r.en); })) return '';   // [2026-12-05 크리스 「이렇게 간단한 건 상세 해설 넣을 필요 없지」] 선지가 짧은 용어·구뿐이면 상세해설 칸을 안 붙인다(sv22_78)
   /* [2026-12-05 크리스 메뉴 「상세해설 칸에 따로」] 해설(한 줄 이유) 밑 상세해설 칸에 문장마다 직독직해 → 번역. 짧은 문장은 번역만 */
   var out=hits.map(function(h){ var r=h.r, sh=_jrShort(r.en); return '<div class="eo-jd-st">'+((!sh&&r.jd)?'<div class="jt-jd">'+rm(r.jd,q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('');
   return out?'<div class="eo-ex eo-jd">'+out+'</div>':'';
