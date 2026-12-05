@@ -1332,6 +1332,10 @@ function _posLink(q,i){
   var ko=function(r){ return r?rm(cut(r.ko),q):''; }, gk=ko(g); if(!gk) return '';
   return '<div class="eo-ex eo-jd"><div class="jt-ko">'+ko(prev)+' <span class="jt-gv">( 주어진 문장 ) '+gk+'</span>'+(next&&ko(next)?' ( '+(i+1)+' ) '+ko(next):'')+'</div></div>';
 }
+/* [12-05 크리스 「이런 순서 찾는 문제들은 정답 하나만 보여줬었잖아」] 순서 배열 문항은 시험 가리지 않고 해설에서 정답 선지만 — 선지가 모두 「(A) – (C) – (B)」「ㄴ → ㄱ → ㄹ」처럼 기호 나열이면 */
+function _isSeqQ(q){ if(!q||!/순서|차례|순으로|나열/.test(q.q||'')) return false; var o=q.opts||[]; if(o.length<2) return false;
+  var re=/^[\s(（]*[A-Eㄱ-ㅎ㉠-㉩가-마][)）]?\s*(?:[-–—→>]\s*[\s(（]*[A-Eㄱ-ㅎ㉠-㉩가-마][)）]?\s*){1,}$/;
+  return o.every(function(x){ return re.test(String(x||'').replace(/<[^>]+>/g,'').trim()); }); }
 function _optJd(q,i){
   var jr=q.exp&&q.exp.jr, o=q.opts&&q.opts[i]; if(!Array.isArray(jr)||!jr.length||!o) return '';
   var on=_jrPlain(o); if(!/\s/.test(on)) return '';
@@ -2052,7 +2056,7 @@ function renderMcqExam(root){
         if(!t) return '';
         var isAns=ansN.includes(i+1);
         if(fbCombo && !isAns && oArr.length !== (q.opts||[]).length) return '';   // 폴백: 콤보 파싱 실패 → 정답 보기만. 단 o 칸 수 = 보기 수면 보기별로 쓴 해설이라 다 보인다 [2026-09-26]
-        if((_isPosQ(q) || /이어질\s*글의\s*순서/.test(q.q||'')) && !isAns) return '';   // [12-05 크리스 「영어 문제도 이런 건 정답 하나만」] 순서 배열 문항도 정답 선지만   // [2026-12-05 크리스 「이런 문제는 정답 하나만 설명하자. 옳지 않으면 다 빼자」] 위치 문항은 정답 선지만
+        if((_isPosQ(q) || _isSeqQ(q)) && !isAns) return '';   // [12-05 크리스 「영어 문제도 이런 건 정답 하나만」] 순서 배열 문항도 정답 선지만   // [2026-12-05 크리스 「이런 문제는 정답 하나만 설명하자. 옳지 않으면 다 빼자」] 위치 문항은 정답 선지만
         var ex=stripRepeatedOpt(t, q.opts&&q.opts[i]);
         var sv=splitVerdict(ex);
         var verdictTag = sv.v ? ' <span class="eo-verdict '+sv.vc+'">'+verdictLabel(sv.v)+'</span>' : '';
