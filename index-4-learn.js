@@ -1333,6 +1333,8 @@ function _posLink(q,i){
 function _optJd(q,i){
   var jr=q.exp&&q.exp.jr, o=q.opts&&q.opts[i]; if(!Array.isArray(jr)||!jr.length||!o) return '';
   var on=_jrPlain(o); if(!/\s/.test(on)) return '';
+  var jn=_jrPlain(q.jaryo||''), oc=on.replace(/^\(\s*[①-⑳]\s*\)\s*/,'').replace(/\s*\(\s*[①-⑳]\s*\)\s*$/,'');   // [2026-12-05 크리스 「직독직해에 있으니까 해설, 상세 해설에서는 직독직해 내용은 빼자」] 선지가 지문 속 문장이면 직독직해 창에 이미 있으니 상세해설 칸에 다시 넣지 않는다
+  if(oc.length>=6 && jn.replace(/[①-⑳()\s]/g,'').indexOf(oc.replace(/[①-⑳()\s]/g,''))>=0) return '';
   var hits=[]; jr.forEach(function(r){ var e=_jrPlain(r&&r.en); if(!e || (e.length<6 && e!==on)) return; var p=on.indexOf(e); if(p>=0) hits.push({p:p,r:r}); });
   if(!hits.length) return ''; hits.sort(function(a,b){ return a.p-b.p; });
   if(hits.every(function(h){ return _jrShort(h.r.en); })) return '';   // [2026-12-05 크리스 「이렇게 간단한 건 상세 해설 넣을 필요 없지」] 선지가 짧은 용어·구뿐이면 상세해설 칸을 안 붙인다(sv22_78)
