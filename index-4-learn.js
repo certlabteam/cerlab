@@ -584,6 +584,7 @@ function renderMath(text, allowBareFraction){
      word-break:keep-all 이라 「전기차충전ㆍ소규모전력중개ㆍ재생에너지전기공급을」이 한 낱말로 묶여 통째로 다음 줄로 넘어가 앞줄이 비었다. */
   s = s.replace(/([ㆍ·・])(?!\s)/g, '$1<wbr>');
   /* [2026-10-17] ㉠~㉻ 를 표시 칸으로 — 지문에선 색 칩, 해설에선 누르면 지문의 같은 표시로 올라간다(크리스 「㉠·㉡ 표시를 눈에 띄게」). */
+  s = s.replace(/\[m\]([\s\S]*?)\[\/m\]/g, '<span class="mw">$1</span>');   // [2026-12-05] ㉠이 가리킨 단어 [m]…[/m] 를 ㉠과 같은 색으로(크리스 「선택한 거 색깔 넣으라니까」)
   s = s.replace(/([㉠-㉻])/g, '<span class="mk" data-mk="$1">$1</span>');
   for(var _k=0; _k<3 && /\u0007\d+\u0008/.test(s); _k++) s = s.replace(/\u0007(\d+)\u0008/g, function(m,i){ return _stash[+i]||''; });   // 짝·순서도 안에 밑줄이 들어 있으면 두 겹 — 다 풀릴 때까지
   s = s.replace(/\u0004/g, '/');
@@ -1870,7 +1871,7 @@ function renderMcqExam(root){
     var _isCalc = (q.calc===true) ? (oFilled>=1) : (q.calc===false || (q.exp&&q.exp.oneExp===true)) ? false :   /* [2026-10-20] 해설 하나 꼴(exp.oneExp, 단순 기간 문항)은 계산형 화면으로 보내지 않는다 */ (q.type==='CALC' ? (oFilled>=1) : (oFilled===1));   // calc 축 우선 → 없으면 type=CALC → 없으면 oFilled 폴백(하위호환)
     if(q.exp && q.exp.s && !(q.exp.exSum&&q.exp.exSum.length)) body+=_noteWithTr(q);
     /* [2026-12-05] 지문 문장마다 직독직해·해석(exp.jr=[{en,jd,ko}]) — 해설에는 숨겨 두고, 정답을 본 뒤 「지문」 창이 이걸 꺼내 보여 준다(크리스 「지문 버튼 눌러서 전체 뜨게 한 거에 전체 지문 직독직해·해석」 customs2026_trade_004) */
-    if(q.exp && Array.isArray(q.exp.jr) && q.exp.jr.length) body+='<div class="jr-tr" hidden>'+q.exp.jr.map(function(r){ r=r||{}; return '<div class="jt-st">'+(r.en?'<div class="jt-en">'+rm(r.en,q)+'</div>':'')+(r.jd?'<div class="jt-jd"><span class="jt-lab">직독직해</span>'+rm(r.jd,q)+'</div>':'')+(r.ko?'<div class="jt-ko"><span class="jt-lab jt-g">해석</span>'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('')+'</div>';
+    if(q.exp && Array.isArray(q.exp.jr) && q.exp.jr.length) body+='<div class="jr-tr" hidden>'+q.exp.jr.map(function(r){ r=r||{}; return '<div class="jt-st">'+(r.en?'<div class="jt-en">'+rm(r.en,q)+'</div>':'')+(r.jd?'<div class="jt-jd"><span class="jt-lab">직독직해</span>'+rm(r.jd,q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('')+'</div>';
     var isCombo=isComboQuestion(q.opts, q);
     var stmts = isCombo ? parseJaryoStmts(q.q, q.jaryo) : [];
     /* [2026-10-22] 한국사처럼 〈보기〉 ㄱ~ㄹ 이 문제 그림 안에만 있어 글에서 진술을 못 찾으면, 진술마다 쓴 해설(comboByStmt)은 선지에 나온 자모 차례로 머리를 삼아 그린다(크리스 「ㄱㄴㄷㄹ 하나씩 해설해줘야지」 ksh76_34) */

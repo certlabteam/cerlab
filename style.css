@@ -1420,13 +1420,15 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .eo-ex .eo-ex-ti{display:none!important}
 .jr-fab{display:inline-flex;align-items:center;gap:6px}
 .jr-fab .jr-ic{flex:none;color:#1D9E75}
+.mw{color:#B45309;font-weight:700}
+.jaryo .mw{color:inherit;font-weight:inherit}
 .jr-fab,.jr-sheet-hd,.jr-trv .jt-lab{font-weight:400!important}   /* [2026-12-05] 지문·직독직해 글자는 굵게 안 함(크리스) */
 .jr-trv .mk{color:#B45309;font-weight:800}
 .jr-trv .jt-st{padding:12px 0;border-bottom:1px dashed #E2E8F0}
 .jr-trv .jt-st:first-child{padding-top:2px}.jr-trv .jt-st:last-child{border-bottom:0}
-.jr-trv .jt-jd{margin-top:8px;font-size:.92em;line-height:1.75;color:#5C5C58}
+.jr-trv .jt-jd{margin-top:8px;line-height:1.75;color:#5C5C58}
 .jr-trv .jt-ko{margin-top:8px;line-height:1.7;color:#0F172A;background:#F1F7F4;border-radius:12px;padding:8px 10px}
-.jr-trv .jt-lab{display:inline-block;font-size:12px;font-weight:800;color:#64748B;margin-right:6px}
+.jr-trv .jt-lab{display:inline;font-size:inherit;font-weight:400;color:#64748B;margin-right:6px}
 .jr-trv .jt-lab.jt-g{color:#1D9E75}
 
 /* [2026-10-17] 밑줄 [u] */
