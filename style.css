@@ -2082,3 +2082,5 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 #mcqView .exp-opts .eo-jd .jt-ko{margin-top:2px}
 /* [2026-12-05 크리스 「밑줄이 아니라 그 주황색」 → 「문제·지문은 건드리지 말고 해설·상세해설·직독직해 쪽」] 문제·지문의 밑줄은 그대로, 직독직해 문장(.jt-st)·해설(.exp-opts)의 밑줄만 주황 글자색으로 */
 .jt-st u,#mcqView .exp-opts u{color:#B45309;text-decoration:none}
+/* [2026-12-05 크리스 「통일시키는 게 좋겠지?」] 선지 번호가 ①②③ 이 되어 뒤 마침표는 뺀다 */
+#mcqView .opt .onum::after{content:none}
