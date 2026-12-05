@@ -1412,7 +1412,9 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .jr-sheet-bd{overflow:auto;padding:12px 16px 20px}
 .jr-sheet-bd .jaryo{margin:0}
 /* [2026-12-05] 정답 본 뒤 지문 창 — 문장마다 원문·직독직해·해석, 창은 화면 절반 */
-.jr-sheet.tr .jr-sheet-pn{height:50vh;max-height:50vh}
+.jr-sheet.tr{pointer-events:none}   /* [2026-12-05] 직독직해 창은 뒤를 어둡게 덮지 않는다 — 열어 둔 채 뒤 해설을 밀어 읽는다(크리스) */
+.jr-sheet.tr .jr-sheet-bg{display:none}
+.jr-sheet.tr .jr-sheet-pn{pointer-events:auto;height:40vh;max-height:40vh}
 .jr-trv{white-space:normal}
 /* [2026-12-05] 노란 상자 앞 「예)」 글자는 모든 곳에서 뺀다 — 예시가 아니라 자세한 설명일 때가 많다(크리스 「색깔만 바꿔서 영역으로 표시만」) */
 .eo-ex .eo-ex-ti{display:none!important}
@@ -1420,7 +1422,7 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .jr-trv .jt-st{padding:12px 0;border-bottom:1px dashed #E2E8F0}
 .jr-trv .jt-st:first-child{padding-top:2px}.jr-trv .jt-st:last-child{border-bottom:0}
 .jr-trv .jt-jd{margin-top:8px;font-size:.92em;line-height:1.75;color:#5C5C58}
-.jr-trv .jt-ko{margin-top:8px;line-height:1.7;color:#0F172A;background:#F1F7F4;border-radius:10px;padding:8px 10px}
+.jr-trv .jt-ko{margin-top:8px;line-height:1.7;color:#0F172A;background:#F1F7F4;border-radius:12px;padding:8px 10px}
 .jr-trv .jt-lab{display:inline-block;font-size:12px;font-weight:800;color:#64748B;margin-right:6px}
 .jr-trv .jt-lab.jt-g{color:#1D9E75}
 
