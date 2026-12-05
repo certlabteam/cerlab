@@ -1327,8 +1327,9 @@ function _posLink(q,i){
   jr.forEach(function(r,j){ if(k<0 && mk.test((r&&r.en)||'')) k=j; });
   var g=jr[0], prev=(k>1)?jr[k-1]:(k<0?jr[jr.length-1]:null), next=(k>0)?jr[k]:null; if(!g||!prev) return '';
   var cut=function(t){ return String(t||'').replace(/^\s*\(\s*[①-⑳]\s*\)\s*/,''); };
-  var row=function(lab,r,hi){ var en=cut(r.en), ko=cut(r.ko); return '<div class="eo-jd-st"><div class="jt-jd">'+lab+' '+(hi?'<u>'+rm(en,q)+'</u>':rm(en,q))+'</div>'+(ko?'<div class="jt-ko">'+(hi?'<u>'+rm(ko,q)+'</u>':rm(ko,q))+'</div>':'')+'</div>'; };
-  return '<div class="eo-ex eo-jd"><div class="jt-jd">주어진 문장을 ( '+(i+1)+' ) 자리에 넣으면</div>'+row('지문에서 ( '+(i+1)+' ) 바로 앞 문장',prev,false)+row('-> ( '+(i+1)+' ) 자리에 주어진 문장',g,false)   /* [크리스 「왜 또 주황색으로 다 표시를 했어요」] 주황은 밑줄 단어만 — 문장 통째로 칠하지 않는다 */+(next?row('-> 지문에서 ( '+(i+1)+' ) 바로 뒤 문장',next,false):'')   /* [크리스 「이게 어디서 갑자기 튀어나온 문제야?」] 어느 문장인지 지문 자리로 밝힌다 */+'</div>';
+  /* [2026-12-05 크리스 「해설은 직독직해 있으니까 상세 해설 좀 심플하게」] 영어는 직독직해 창에 있으니 여기선 번역만 한 줄씩 — 앞 -> 주어진 문장 -> 뒤 */
+  var row=function(lab,r){ var ko=cut(r.ko); return ko?'<div class="jt-ko">'+lab+' '+rm(ko,q)+'</div>':''; };
+  return '<div class="eo-ex eo-jd">'+row('앞:',prev)+row('-> 주어진 문장:',g)+(next?row('-> 뒤:',next):'')+'</div>';
 }
 function _optJd(q,i){
   var jr=q.exp&&q.exp.jr, o=q.opts&&q.opts[i]; if(!Array.isArray(jr)||!jr.length||!o) return '';
