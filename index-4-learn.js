@@ -1306,6 +1306,12 @@ function _eqFit(root){ try{ (root||document).querySelectorAll('.cc-eq').forEach(
    _optJd: 해설(한 줄 이유) 밑 상세해설 칸에, exp.jr 가운데 그 선지 안에 든 문장의 직독직해를 차례대로 붙인다. 단어 하나짜리 선지는 안 붙인다. */
 /* [2026-12-05 크리스 「1 2 3 개행」] 지문 글 중간에 ①②③ 표시가 둘 이상 있으면 그 앞에서 줄을 바꾼다(adm23_s2_17 흐름 어색 문항) */
 function _jrNumBreak(t){ t=String(t==null?'':t); return (t.match(/[①-⑳]/g)||[]).length>=2 ? t.replace(/[ \t]+([①-⑳])/g,'\n$1') : t; }
+/* [2026-12-05 크리스 「직독직해한 부분에도 주황색」「1이 아니라 ①」 메뉴 「① 그대로」] 직독직해 문장은 ①②③을 1. 2. 3.으로 바꾸지 않고, 영어 문장에서 밑줄(<u>) 친 단어는 끊어 읽기 줄에서도 같은 단어를 <u>로 감싸 주황으로 */
+function _jrRm(s,q){ return rm(String(s==null?'':s).replace(/[①-⑳]/g,function(c){ return ''+String.fromCharCode(c.charCodeAt(0)-0x2460+65)+''; }),q).replace(/([A-Z])/g,function(_m,c){ return String.fromCharCode(c.charCodeAt(0)-65+0x2460); }); }
+function _jrUl(jd,en){ jd=String(jd==null?'':jd); if(/<u>/i.test(jd)) return jd; var ws=[]; String(en||'').replace(/<u>([\s\S]*?)<\/u>/gi,function(_m,w){ w=w.replace(/<[^>]+>/g,'').trim(); if(w) ws.push(w); return _m; });
+  ws.forEach(function(w){ var depth=0, i=0, esc=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), re=new RegExp('(^|[^A-Za-z])('+esc+')(?![A-Za-z])','g'), m;
+    while((m=re.exec(jd))){ var p=m.index+m[1].length, pre=jd.slice(0,p); depth=(pre.match(/\(/g)||[]).length-(pre.match(/\)/g)||[]).length; if(depth<=0){ jd=jd.slice(0,p)+'<u>'+m[2]+'</u>'+jd.slice(p+m[2].length); break; } } });
+  return jd; }
 function _jrPlain(s){ return String(s||'').replace(/<[^>]+>|\[\/?m\]/g,'').replace(/^\s*[\u2460-\u2473]\s*/,'').replace(/\s+/g,' ').trim(); }
 function _jrShort(en){ return _jrPlain(en).length<=40; }
 function _optJd(q,i){
@@ -1315,7 +1321,7 @@ function _optJd(q,i){
   if(!hits.length) return ''; hits.sort(function(a,b){ return a.p-b.p; });
   if(hits.every(function(h){ return _jrShort(h.r.en); })) return '';   // [2026-12-05 크리스 「이렇게 간단한 건 상세 해설 넣을 필요 없지」] 선지가 짧은 용어·구뿐이면 상세해설 칸을 안 붙인다(sv22_78)
   /* [2026-12-05 크리스 메뉴 「상세해설 칸에 따로」] 해설(한 줄 이유) 밑 상세해설 칸에 문장마다 직독직해 → 번역. 짧은 문장은 번역만 */
-  var out=hits.map(function(h){ var r=h.r, sh=_jrShort(r.en); return '<div class="eo-jd-st">'+((!sh&&r.jd)?'<div class="jt-jd">'+rm(r.jd,q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('');
+  var out=hits.map(function(h){ var r=h.r, sh=_jrShort(r.en); return '<div class="eo-jd-st">'+((!sh&&r.jd)?'<div class="jt-jd">'+_jrRm(_jrUl(r.jd,r.en),q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('');
   return out?'<div class="eo-ex eo-jd">'+out+'</div>':'';
 }
 function _jrDialog(h){ /* [2026-12-05 크리스 「A, B 이거 대화야? A 한 줄, B 한 줄」] A:·B: 처럼 한 글자 대문자 이름도 말하는 사람으로 본다(adm24_s2_10) */
@@ -1888,7 +1894,7 @@ function renderMcqExam(root){
     var _isCalc = (q.calc===true) ? (oFilled>=1) : (q.calc===false || (q.exp&&q.exp.oneExp===true)) ? false :   /* [2026-10-20] 해설 하나 꼴(exp.oneExp, 단순 기간 문항)은 계산형 화면으로 보내지 않는다 */ (q.type==='CALC' ? (oFilled>=1) : (oFilled===1));   // calc 축 우선 → 없으면 type=CALC → 없으면 oFilled 폴백(하위호환)
     if(q.exp && q.exp.s && !(q.exp.exSum&&q.exp.exSum.length)) body+=_noteWithTr(q);
     /* [2026-12-05] 지문 문장마다 직독직해·해석(exp.jr=[{en,jd,ko}]) — 해설에는 숨겨 두고, 정답을 본 뒤 「지문」 창이 이걸 꺼내 보여 준다(크리스 「지문 버튼 눌러서 전체 뜨게 한 거에 전체 지문 직독직해·해석」 customs2026_trade_004) */
-    if(q.exp && Array.isArray(q.exp.jr) && q.exp.jr.length) body+='<div class="jr-tr" hidden>'+q.exp.jr.map(function(r){ r=r||{}; return '<div class="jt-st">'+(r.en?'<div class="jt-en">'+rm(r.en,q)+'</div>':'')+((r.jd&&!_jrShort(r.en))?'<div class="jt-jd">'+rm(r.jd,q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('')+'</div>';
+    if(q.exp && Array.isArray(q.exp.jr) && q.exp.jr.length) body+='<div class="jr-tr" hidden>'+q.exp.jr.map(function(r){ r=r||{}; return '<div class="jt-st">'+(r.en?'<div class="jt-en">'+_jrRm(r.en,q)+'</div>':'')+((r.jd&&!_jrShort(r.en))?'<div class="jt-jd">'+_jrRm(_jrUl(r.jd,r.en),q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('')+'</div>';
     var isCombo=isComboQuestion(q.opts, q);
     var stmts = isCombo ? parseJaryoStmts(q.q, q.jaryo) : [];
     /* [2026-10-22] 한국사처럼 〈보기〉 ㄱ~ㄹ 이 문제 그림 안에만 있어 글에서 진술을 못 찾으면, 진술마다 쓴 해설(comboByStmt)은 선지에 나온 자모 차례로 머리를 삼아 그린다(크리스 「ㄱㄴㄷㄹ 하나씩 해설해줘야지」 ksh76_34) */
