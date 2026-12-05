@@ -555,8 +555,8 @@ function renderMath(text, allowBareFraction){
   // (00c) 태그 밖 수학 부등호 < > → 엔티티(오파싱 방지)
   s = s.replace(/</g,'&lt;').replace(/>/g,'&gt;');
   /* [2026-10-19] 「정답은 ④.」 의 원번호는 「4번」으로 — 「4. 」로 바꾸면 뒤 마침표와 겹쳐 「4..」가 되고 번호 목록처럼 줄이 끊겼다(크리스 「정답은 4번 이렇게 끝내면 되는데 4.. 왜 이렇게하지?」 intro25_37) */
-  // s = s.replace(/(정답(?:은|는|:)?\s*[^\s\u2460-\u2473]{0,24}?)([\u2460-\u2473])/g, function(_m, pre, c){ return pre+(c.charCodeAt(0)-9311)+'번'; });   ← [2026-12-05 크리스 메뉴 「모든 시험 ①로」 「해당 시험의 시험지 따라가려고」] 원번호는 바꾸지 않고 시험지처럼 ①②③ 그대로 둔다
-  // s = s.replace(/[\u2460-\u2473]\s*/g, function(m){ return (m.charCodeAt(0)-9311)+'. '; });   // ①②③ 원번호 → 1. 2. 3. (답답함 완화)   ← [2026-12-05 크리스 메뉴 「모든 시험 ①로」 「해당 시험의 시험지 따라가려고」] 원번호는 바꾸지 않고 시험지처럼 ①②③ 그대로 둔다
+  /* [2026-12-05 저녁 크리스 「원래대로 돌리자」 「원안에 숫자 안돼」 메뉴 「지문까지 전부 빼기」] 낮의 ①②③ 그대로를 되돌려 다시 1. 2. 3.·「3번」으로 */ s = s.replace(/(정답(?:은|는|:)?\s*[^\s\u2460-\u2473]{0,24}?)([\u2460-\u2473])/g, function(_m, pre, c){ return pre+(c.charCodeAt(0)-9311)+'번'; });
+  s = s.replace(/[\u2460-\u2473]\s*/g, function(m){ return (m.charCodeAt(0)-9311)+'. '; });   // ①②③ 원번호 → 1. 2. 3. (답답함 완화)
   // (1) 괄호 분수 (a/b) 숫자/숫자 [전 과목]
   s = s.replace(/\((\d+)\/(\d+)\)/g, '\u0001$1\u0002$2\u0003');
   if(allowBareFraction){
@@ -1306,8 +1306,8 @@ function _eqFit(root){ try{ (root||document).querySelectorAll('.cc-eq').forEach(
    _optJd: 해설(한 줄 이유) 밑 상세해설 칸에, exp.jr 가운데 그 선지 안에 든 문장의 직독직해를 차례대로 붙인다. 단어 하나짜리 선지는 안 붙인다. */
 /* [2026-12-05 크리스 「1 2 3 개행」] 지문 글 중간에 ①②③ 표시가 둘 이상 있으면 그 앞에서 줄을 바꾼다(adm23_s2_17 흐름 어색 문항) */
 function _jrNumBreak(t){ t=String(t==null?'':t); return (t.match(/[①-⑳]/g)||[]).length>=2 ? t.replace(/[ \t]+(\(\s*)?([①-⑳])/g,'\n$1$2') : t; }   // [2026-12-05 크리스 「괄호가 왜 이래?」] 「( ① )」 자리 표시는 괄호째 줄 앞으로(adm25_s2_16)
-/* [2026-12-05 크리스 「직독직해한 부분에도 주황색」「1이 아니라 ①」 메뉴 「① 그대로」] 직독직해 문장은 ①②③을 1. 2. 3.으로 바꾸지 않고, 영어 문장에서 밑줄(<u>) 친 단어는 끊어 읽기 줄에서도 같은 단어를 <u>로 감싸 주황으로 */
-function _jrRm(s,q){ return rm(String(s==null?'':s).replace(/[①-⑳]/g,function(c){ return ''+String.fromCharCode(c.charCodeAt(0)-0x2460+65)+''; }),q).replace(/([A-Z])/g,function(_m,c){ return String.fromCharCode(c.charCodeAt(0)-65+0x2460); }); }
+/* [2026-12-05] 직독직해 문장의 영어 밑줄 단어는 끊어 읽기 줄에서도 <u>로 감싸 주황으로. (①②③ 그대로 두던 것은 크리스 「원안에 숫자 안돼」로 되돌림 — rm 이 1. 2. 3.으로 바꾼다) */
+function _jrRm(s,q){ return rm(s,q); }
 function _jrUl(jd,en){ jd=String(jd==null?'':jd); var ws=[]; String(en||'').replace(/<u>([\s\S]*?)<\/u>/gi,function(_m,w){ w=w.replace(/<[^>]+>/g,'').trim(); if(w) ws.push(w); return _m; });
   ws.forEach(function(w){ if(jd.indexOf('<u>'+w+'</u>')>=0) return; var depth=0, i=0, esc=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), re=new RegExp('(^|[^A-Za-z])('+esc+')(?![A-Za-z])','g'), m;
     while((m=re.exec(jd))){ var p=m.index+m[1].length, pre=jd.slice(0,p); depth=(pre.match(/\(/g)||[]).length-(pre.match(/\)/g)||[]).length; if(depth<=0){ jd=jd.slice(0,p)+'<u>'+m[2]+'</u>'+jd.slice(p+m[2].length); break; } } });
