@@ -1305,7 +1305,8 @@ function _eqFit(root){ try{ (root||document).querySelectorAll('.cc-eq').forEach(
    _jrShort: 한 줄에 들어가는 짧은 영어 문장(40자 이하)은 직독직해 줄을 빼고 해석만 둔다.
    _optJd: 해설(한 줄 이유) 밑 상세해설 칸에, exp.jr 가운데 그 선지 안에 든 문장의 직독직해를 차례대로 붙인다. 단어 하나짜리 선지는 안 붙인다. */
 /* [2026-12-05 크리스 「1 2 3 개행」] 지문 글 중간에 ①②③ 표시가 둘 이상 있으면 그 앞에서 줄을 바꾼다(adm23_s2_17 흐름 어색 문항) */
-function _jrNumBreak(t){ t=String(t==null?'':t); return (t.match(/[①-⑳]/g)||[]).length>=2 ? t.replace(/[ \t]+(\(\s*)?([①-⑳])/g,'\n$1$2') : t; }   // [2026-12-05 크리스 「괄호가 왜 이래?」] 「( ① )」 자리 표시는 괄호째 줄 앞으로(adm25_s2_16)
+function _jrNumBreak(t){ t=String(t==null?'':t); if((t.match(/[▪■•●]/g)||[]).length>=2) t=t.replace(/[ \t]+([▪■•●])\s*/g,'\n$1 ');   /* [12-05 크리스 「reduce랑 help 문장 앞에 점 있잖아. 그건 개행해야」] 글머리 점(2개 이상)은 줄 앞으로 */
+  return (t.match(/[①-⑳]/g)||[]).length>=2 ? t.replace(/[ \t]+(\(\s*)?([①-⑳])/g,'\n$1$2') : t; }   // [2026-12-05 크리스 「괄호가 왜 이래?」] 「( ① )」 자리 표시는 괄호째 줄 앞으로(adm25_s2_16)
 /* [2026-12-05] 직독직해 문장의 영어 밑줄 단어는 끊어 읽기 줄에서도 <u>로 감싸 주황으로. (①②③ 그대로 두던 것은 크리스 「원안에 숫자 안돼」로 되돌림 — rm 이 1. 2. 3.으로 바꾼다) */
 function _jrRm(s,q){ return rm(String(s==null?'':s).replace(/\(\s*([①-⑳])\s*\)/g,function(_m,c){ return '( '+(c.charCodeAt(0)-9311)+' )'; }),q); }   // 「( ① )」 자리 표시는 「( 1. )」이 되지 않게 「( 1 )」로(크리스 「괄호가 왜 이래?」 · 「원안에 숫자 안돼」)
 function _jrUl(jd,en){ jd=String(jd==null?'':jd); var ws=[]; String(en||'').replace(/<u>([\s\S]*?)<\/u>/gi,function(_m,w){ w=w.replace(/<[^>]+>/g,'').trim(); if(w) ws.push(w); return _m; });
