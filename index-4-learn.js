@@ -1303,7 +1303,7 @@ function countStemHTML(rawStem, q, withOX){
 function _eqFit(root){ try{ (root||document).querySelectorAll('.cc-eq').forEach(function(e){ e.style.fontSize=''; var px=parseFloat(getComputedStyle(e).fontSize)||14; var n=0; while(e.scrollWidth>e.clientWidth+1 && px>11 && n++<10){ px-=1; e.style.fontSize=px+'px'; } }); }catch(_){} }
 /* [2026-12-05 크리스 시안 ㅌ 「한 줄짜리는 직독직해 하지 마 · 선지가 문장이면 밑에다 직독직해」]
    _jrShort: 한 줄에 들어가는 짧은 영어 문장(40자 이하)은 직독직해 줄을 빼고 해석만 둔다.
-   _optJd: 해설에서 선지 문장 바로 밑에, exp.jr 가운데 그 선지 안에 든 문장의 직독직해를 차례대로 붙인다. 단어 하나짜리 선지는 안 붙인다. */
+   _optJd: 해설(한 줄 이유) 밑 상세해설 칸에, exp.jr 가운데 그 선지 안에 든 문장의 직독직해를 차례대로 붙인다. 단어 하나짜리 선지는 안 붙인다. */
 /* [2026-12-05 크리스 「1 2 3 개행」] 지문 글 중간에 ①②③ 표시가 둘 이상 있으면 그 앞에서 줄을 바꾼다(adm23_s2_17 흐름 어색 문항) */
 function _jrNumBreak(t){ t=String(t==null?'':t); return (t.match(/[①-⑳]/g)||[]).length>=2 ? t.replace(/[ \t]+([①-⑳])/g,'\n$1') : t; }
 function _jrPlain(s){ return String(s||'').replace(/<[^>]+>|\[\/?m\]/g,'').replace(/^\s*[\u2460-\u2473]\s*/,'').replace(/\s+/g,' ').trim(); }
@@ -1313,8 +1313,9 @@ function _optJd(q,i){
   var on=_jrPlain(o); if(!/\s/.test(on)) return '';
   var hits=[]; jr.forEach(function(r){ var e=_jrPlain(r&&r.en); if(!e || (e.length<6 && e!==on)) return; var p=on.indexOf(e); if(p>=0) hits.push({p:p,r:r}); });
   if(!hits.length) return ''; hits.sort(function(a,b){ return a.p-b.p; });
-  var out=hits.map(function(h){ var r=h.r, sh=_jrShort(r.en), t=sh?(r.ko||''):(r.jd||r.ko||''); return t?'<p'+(sh?' class="eo-jd-ko"':'')+'>'+rm(t,q)+'</p>':''; }).join('');
-  return out?'<div class="eo-jd">'+out+'</div>':'';
+  /* [2026-12-05 크리스 메뉴 「상세해설 칸에 따로」] 해설(한 줄 이유) 밑 상세해설 칸에 문장마다 직독직해 → 번역. 짧은 문장은 번역만 */
+  var out=hits.map(function(h){ var r=h.r, sh=_jrShort(r.en); return '<div class="eo-jd-st">'+((!sh&&r.jd)?'<div class="jt-jd">'+rm(r.jd,q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('');
+  return out?'<div class="eo-ex eo-jd">'+out+'</div>':'';
 }
 function _jrDialog(h){ /* [2026-12-05 크리스 「A, B 이거 대화야? A 한 줄, B 한 줄」] A:·B: 처럼 한 글자 대문자 이름도 말하는 사람으로 본다(adm24_s2_10) */
   var t=String(h||''), m=t.match(/^\s*([가-힣A-Za-z]{2,8}|[A-Z])\s*[:：]/); if(!m) return t;
@@ -2024,7 +2025,7 @@ function renderMcqExam(root){
         var optTxt = (_hasT || _hasI) ? '<div class="eo-q'+((_hasI && !_hasT)?' eo-q-img':'')+'">'+(i+1)+'. '+_ob+verdictTag+ansTag+'</div>' : '';
         var expTxt= sv.rest ? ('<div class="eo-a">'+rmML(sv.rest,q)+'</div>') : '';
         var exTxt = (exArr[i]&&String(exArr[i]).trim()) ? '<div class="eo-ex"><span class="eo-ex-ti">예)</span>'+rm(_exTrim(exArr[i]),q)+'</div>' : '';
-        return '<div class="eo">'+optTxt+_optJd(q,i)+expTxt+exTxt+'</div>';
+        return '<div class="eo">'+optTxt+expTxt+_optJd(q,i)+exTxt+'</div>';
       }).join('')+'</div>';
     } else if(_isCalc){
       var concl=oArr.filter(Boolean)[0];

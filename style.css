@@ -1472,9 +1472,9 @@ html.fs2 .jr-sheet-bd{font-size:18px}
 .lp-card .lp-exp{font-size:16px;line-height:24px}
 /* [2026-10-29] 문제 화면 글자 크기(모든 객관식 · 크리스 「글씨 키우는 기능은 넣자」) — 기본은 지금 그대로, 「가+」 크게(fs1)·아주 크게(fs2) */
 #mcqView #mcqRoot.fs1 .qtext,#mcqView #mcqRoot.fs1 .opt .otxt{font-size:16px}
-#mcqView #mcqRoot.fs1 .exp .note,#mcqView #mcqRoot.fs1 .exp-opts .eo-q,#mcqView #mcqRoot.fs1 .exp-opts .eo-a,#mcqView #mcqRoot.fs1 .exp-opts .eo-jd{font-size:16px}
+#mcqView #mcqRoot.fs1 .exp .note,#mcqView #mcqRoot.fs1 .exp-opts .eo-q,#mcqView #mcqRoot.fs1 .exp-opts .eo-a{font-size:16px}
 #mcqView #mcqRoot.fs2 .qtext,#mcqView #mcqRoot.fs2 .opt .otxt{font-size:18px}
-#mcqView #mcqRoot.fs2 .exp .note,#mcqView #mcqRoot.fs2 .exp-opts .eo-q,#mcqView #mcqRoot.fs2 .exp-opts .eo-a,#mcqView #mcqRoot.fs2 .exp-opts .eo-jd{font-size:18px}
+#mcqView #mcqRoot.fs2 .exp .note,#mcqView #mcqRoot.fs2 .exp-opts .eo-q,#mcqView #mcqRoot.fs2 .exp-opts .eo-a{font-size:18px}
 .mq-fsb{margin-left:auto;flex:0 0 auto;display:inline-flex;border:1.5px solid #185FA5;border-radius:999px;overflow:hidden}
 .mq-fsb button{font:inherit;font-size:14px;font-weight:800;color:#185FA5;background:#fff;border:0;padding:4px 10px;cursor:pointer;white-space:nowrap}
 .mq-fsb button+button{border-left:1px solid #B5D4F4}
@@ -2077,6 +2077,6 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 #mcqView ruby rt{font-size:10px;line-height:1;color:#94A3B8;font-weight:400;letter-spacing:0}
 
 /* [2026-12-05] 해설 선지 문장 밑 직독직해(크리스 시안 ㅌ) */
-/* [2026-12-05 크리스 「상세 해설처럼 영역 따로 잡지 마 · 기본 해설 바로 밑에」] 상자 없이 기본 해설(.eo-a)과 같은 모양 */
-#mcqView .exp-opts .eo-jd{color:#475569;line-height:1.72;padding-left:2px;margin:4px 0 0}
-.eo-jd p{margin:0}
+/* [2026-12-05 크리스 메뉴 「상세해설 칸에 따로」] 선지 직독직해·번역은 상세해설(.eo-ex) 상자 안 — 문장 사이 점선 */
+#mcqView .exp-opts .eo-jd .eo-jd-st+.eo-jd-st{margin-top:8px;padding-top:8px;border-top:1px dashed #F1D9A8}
+#mcqView .exp-opts .eo-jd .jt-ko{margin-top:2px}
