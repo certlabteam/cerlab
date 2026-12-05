@@ -2085,3 +2085,5 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 /* [2026-12-05 크리스] 위치 문항 직독직해 — 주어진 문장 넣어 다시 읽기 머리 */
 .jt-hd{margin:20px 0 4px;padding:12px 0 0;border-top:2px solid #E2E8F0;font-size:16px;font-weight:700;color:#0F172A}
 .jt-lab{font-size:14px;color:#5C5C58;margin:0 0 4px}
+/* [2026-12-05 크리스 「주어진 문장은 전체 주황색으로」] 위치 문항 직독직해 — 정답 자리에 넣은 주어진 문장 */
+.jt-given .jt-en,.jt-given .jt-jd,.jt-given .jt-ko,.jt-given .jt-lab{color:#B45309}
