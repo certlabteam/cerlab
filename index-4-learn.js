@@ -1301,9 +1301,9 @@ function countStemHTML(rawStem, q, withOX){
    자료가 「이름:」으로 시작하고 서로 다른 이름이 둘 이상 「이름:」 꼴로 나올 때만. */
 /* [2026-11-15 크리스 「한줄로」] 수식 칸(.cc-eq)이 칸보다 넓으면 글자를 1px씩 줄여 한 줄에 맞춘다(11px 아래로는 안 줄임 — 그래도 넘치면 가로 스크롤) */
 function _eqFit(root){ try{ (root||document).querySelectorAll('.cc-eq').forEach(function(e){ e.style.fontSize=''; var px=parseFloat(getComputedStyle(e).fontSize)||14; var n=0; while(e.scrollWidth>e.clientWidth+1 && px>11 && n++<10){ px-=1; e.style.fontSize=px+'px'; } }); }catch(_){} }
-function _jrDialog(h){
-  var t=String(h||''), m=t.match(/^\s*([가-힣A-Za-z]{2,8})\s*[:：]/); if(!m) return t;
-  var names={}; (t.match(/(?:^|[\s.?!…])([가-힣A-Za-z]{2,8})\s*[:：]\s/g)||[]).forEach(function(x){ names[x.replace(/^[\s.?!…]+/,'').replace(/\s*[:：]\s*$/,'')]=1; });
+function _jrDialog(h){ /* [2026-12-05 크리스 「A, B 이거 대화야? A 한 줄, B 한 줄」] A:·B: 처럼 한 글자 대문자 이름도 말하는 사람으로 본다(adm24_s2_10) */
+  var t=String(h||''), m=t.match(/^\s*([가-힣A-Za-z]{2,8}|[A-Z])\s*[:：]/); if(!m) return t;
+  var names={}; (t.match(/(?:^|[\s.?!…])([가-힣A-Za-z]{2,8}|[A-Z])\s*[:：]\s/g)||[]).forEach(function(x){ names[x.replace(/^[\s.?!…]+/,'').replace(/\s*[:：]\s*$/,'')]=1; });
   var L=Object.keys(names).filter(function(n){ return n!=='예' && n!=='단'; }); if(L.length<2 || !names[m[1]]) return t;
   var re=new RegExp('(^|[\\s.?!…])('+L.join('|')+')\\s*[:：]\\s','g');
   return t.replace(re, function(all, pre, n, i){ return (i===0&&!pre?'':pre.replace(/\s+$/,'')+'<br>')+'<b>'+n+':</b> '; }).replace(/^<br>/,'');
