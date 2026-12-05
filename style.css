@@ -1418,6 +1418,8 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .jr-trv{white-space:normal}
 /* [2026-12-05] 노란 상자 앞 「예)」 글자는 모든 곳에서 뺀다 — 예시가 아니라 자세한 설명일 때가 많다(크리스 「색깔만 바꿔서 영역으로 표시만」) */
 .eo-ex .eo-ex-ti{display:none!important}
+.jr-fab{display:inline-flex;align-items:center;gap:6px}
+.jr-fab .jr-ic{flex:none;color:#1D9E75}
 .jr-trv .mk{color:#B45309;font-weight:800}
 .jr-trv .jt-st{padding:12px 0;border-bottom:1px dashed #E2E8F0}
 .jr-trv .jt-st:first-child{padding-top:2px}.jr-trv .jt-st:last-child{border-bottom:0}

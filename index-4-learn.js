@@ -2229,9 +2229,10 @@ function mqToggleGuess(qid){
     flash(t);
   }, true);
   var btn=null, sheet=null, io=null, cur=null;
+  var JR_BOOK='<svg class="jr-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>';
   function ensure(){
     if(btn) return;
-    btn=document.createElement('button'); btn.type='button'; btn.className='jr-fab'; btn.textContent='📄 지문'; btn.style.display='none';
+    btn=document.createElement('button'); btn.type='button'; btn.className='jr-fab'; btn.innerHTML=JR_BOOK+'<span>지문</span>'; btn.style.display='none';
     sheet=document.createElement('div'); sheet.className='jr-sheet';
     sheet.innerHTML='<div class="jr-sheet-bg"></div><div class="jr-sheet-pn"><button type="button" class="jr-sheet-hd">지문 · 눌러서 닫기 ▾</button><div class="jr-sheet-bd"></div></div>';
     document.body.appendChild(btn); document.body.appendChild(sheet);
@@ -2250,7 +2251,7 @@ function mqToggleGuess(qid){
     ensure(); sheet.classList.remove('on');
     if(!j || (j.textContent||'').length<300 || typeof IntersectionObserver==='undefined'){ btn.style.display='none'; return; }
     var _tr=ex && [].slice.call(document.querySelectorAll('.exp .jr-tr')).some(function(x){ return !x.closest('.mq-hold'); });
-    btn.textContent=_tr?'📖 직독직해':'📄 지문';   // [2026-12-05] 직독직해가 있으면 단추 이름도 「직독직해」(크리스)
+    btn.innerHTML=JR_BOOK+'<span>'+(_tr?'직독직해':'지문')+'</span>';   // [2026-12-05] 그림 글자(📖)가 폰에서 「●」로 보였다 — 직접 그린 책 아이콘 하나를 둘 다 쓴다(크리스)   // [2026-12-05] 직독직해가 있으면 단추 이름도 「직독직해」(크리스)
     sheet.querySelector('.jr-sheet-hd').textContent=(_tr?'직독직해':'지문')+' · 눌러서 닫기 ▾';
     if(ex){ btn.style.display=''; return; }   // [2026-12-05] 정답을 본 뒤에는 지문 단추를 늘 띄운다 — 해설을 읽으며 지문을 다시 열어 본다(크리스 「정답 보기 눌렀을 때 지문 버튼은 계속 둥둥 떠있게」 customs2026_trade_004)
     // 위쪽 고정 머리(문제 칸) 밑에 깔린 부분은 안 보이는 것으로 친다 — 그만큼 위를 깎고 잰다
