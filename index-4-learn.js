@@ -2235,13 +2235,15 @@ function mqToggleGuess(qid){
     if(btn) return;
     btn=document.createElement('button'); btn.type='button'; btn.className='jr-fab'; btn.innerHTML=JR_BOOK+'<span>지문</span>'; btn.style.display='none';
     sheet=document.createElement('div'); sheet.className='jr-sheet';
-    sheet.innerHTML='<div class="jr-sheet-bg"></div><div class="jr-sheet-pn"><button type="button" class="jr-sheet-hd">지문 · 눌러서 닫기 ▾</button><div class="jr-sheet-bd"></div></div>';
+    sheet.innerHTML='<div class="jr-sheet-bg"></div><div class="jr-sheet-pn"><div class="jr-sheet-hd"><button type="button" class="jr-sheet-x">지문 · 눌러서 닫기 ▾</button><span class="jr-fs mq-fsb" role="group"></span></div><div class="jr-sheet-bd"></div></div>';   // [2026-12-05] 머리 오른쪽에 글자 크기 단추 — 문제 화면과 같은 설정(크리스 「직독직해 우측에다가」)
     document.body.appendChild(btn); document.body.appendChild(sheet);
     btn.addEventListener('click', function(){ if(!cur) return;
       var tr=[].slice.call(document.querySelectorAll('.exp .jr-tr')).filter(function(x){ return !x.closest('.mq-hold'); })[0];   // [2026-12-05] 정답을 본 뒤 직독직해·해석이 있으면 그걸 보여 준다 · 창은 화면 절반(문제가 가리지 않게)
       sheet.querySelector('.jr-sheet-bd').innerHTML='<div class="jaryo'+(tr?' jr-trv':'')+'">'+(tr?tr.innerHTML:cur.innerHTML)+'</div>';
       sheet.classList.toggle('tr', !!tr); sheet.classList.add('on'); });
-    sheet.addEventListener('click', function(e){ if(e.target.closest('.jr-sheet-hd') || e.target.classList.contains('jr-sheet-bg')) sheet.classList.remove('on'); });
+    function fsDraw(){ var g=sheet.querySelector('.jr-fs'); if(g && typeof mqFsHtml==='function') g.innerHTML=mqFsHtml(mqFsGet()); }
+    sheet.addEventListener('click', function(e){ if(e.target.closest('.jr-fs')){ setTimeout(fsDraw,0); return; } if(e.target.closest('.jr-sheet-x') || e.target.classList.contains('jr-sheet-bg')) sheet.classList.remove('on'); });
+    btn.addEventListener('click', fsDraw);
   }
   var curEx=false;
   function hasExp(){ return [].slice.call(document.querySelectorAll('.exp')).some(function(x){ return !x.closest('.mq-hold'); }); }
@@ -2253,7 +2255,7 @@ function mqToggleGuess(qid){
     if(!j || (j.textContent||'').length<300 || typeof IntersectionObserver==='undefined'){ btn.style.display='none'; return; }
     var _tr=ex && [].slice.call(document.querySelectorAll('.exp .jr-tr')).some(function(x){ return !x.closest('.mq-hold'); });
     btn.innerHTML=JR_BOOK+'<span>'+(_tr?'직독직해':'지문')+'</span>';   // [2026-12-05] 그림 글자(📖)가 폰에서 「●」로 보였다 — 직접 그린 책 아이콘 하나를 둘 다 쓴다(크리스)   // [2026-12-05] 직독직해가 있으면 단추 이름도 「직독직해」(크리스)
-    sheet.querySelector('.jr-sheet-hd').textContent=(_tr?'직독직해':'지문')+' · 눌러서 닫기 ▾';
+    sheet.querySelector('.jr-sheet-x').textContent=(_tr?'직독직해':'지문')+' · 눌러서 닫기 ▾';
     if(ex){ btn.style.display=''; return; }   // [2026-12-05] 정답을 본 뒤에는 지문 단추를 늘 띄운다 — 해설을 읽으며 지문을 다시 열어 본다(크리스 「정답 보기 눌렀을 때 지문 버튼은 계속 둥둥 떠있게」 customs2026_trade_004)
     // 위쪽 고정 머리(문제 칸) 밑에 깔린 부분은 안 보이는 것으로 친다 — 그만큼 위를 깎고 잰다
     var hd=document.querySelector('.exam-sticky'), top=hd?Math.round(hd.getBoundingClientRect().height):0;
