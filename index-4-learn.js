@@ -1336,6 +1336,11 @@ function _posLink(q,i){
 function _isSeqQ(q){ if(!q||!/순서|차례|순으로|나열/.test(q.q||'')) return false; var o=q.opts||[]; if(o.length<2) return false;
   var re=/^[\s(（]*[A-Eㄱ-ㅎ㉠-㉩가-마][)）]?\s*(?:[-–—→>]\s*[\s(（]*[A-Eㄱ-ㅎ㉠-㉩가-마][)）]?\s*){1,}$/;
   return o.every(function(x){ return re.test(String(x||'').replace(/<[^>]+>/g,'').trim()); }); }
+/* [12-05 크리스 「선지 이렇게 한두 단어인 것들 해석은 해서 한 줄로 써줘」] 짧은 영어 선지(60자 이하)는 해설 선지 머리 옆에 뜻을 괄호로 — 직독직해(jr)의 같은 문장 번역을 가져온다 */
+function _optKo(q,i){ var o=q&&q.opts&&q.opts[i], jr=q&&q.exp&&q.exp.jr; if(!o||!Array.isArray(jr)) return '';
+  var on=_jrPlain(o); if(!on||on.length>60||!/[A-Za-z]/.test(on)||/[가-힣]/.test(on)) return '';
+  var hit=null; jr.forEach(function(r){ if(!hit && r && _jrPlain(r.en)===on) hit=r; }); if(!hit||!hit.ko) return '';
+  return ' <span class="eo-oko">('+rm(String(hit.ko).replace(/^\s*[①-⑳]\s*/,''),q)+')</span>'; }
 function _optJd(q,i){
   var jr=q.exp&&q.exp.jr, o=q.opts&&q.opts[i]; if(!Array.isArray(jr)||!jr.length||!o) return '';
   var on=_jrPlain(o); if(!/\s/.test(on)) return '';
@@ -2064,7 +2069,7 @@ function renderMcqExam(root){
         var _hasT = q.opts && q.opts[i];
         var _hasI = q.optImg && q.optImg[i];
         var _ob = _hasT ? rm(q.opts[i],q) : (_hasI ? '<span class="eo-oimg">'+imgInner(q.optImg[i])+'</span>' : '');
-        var optTxt = (_hasT || _hasI) ? '<div class="eo-q'+((_hasI && !_hasT)?' eo-q-img':'')+'">'+(i+1)+'. '+_ob+verdictTag+ansTag+'</div>' : '';
+        var optTxt = (_hasT || _hasI) ? '<div class="eo-q'+((_hasI && !_hasT)?' eo-q-img':'')+'">'+(i+1)+'. '+_ob+_optKo(q,i)+verdictTag+ansTag+'</div>' : '';
         var expTxt= sv.rest ? ('<div class="eo-a">'+rmML(sv.rest,q)+'</div>') : '';
         var exTxt = (exArr[i]&&String(exArr[i]).trim()) ? '<div class="eo-ex"><span class="eo-ex-ti">예)</span>'+rm(_exTrim(exArr[i]),q)+'</div>' : '';
         /* [2026-12-05 크리스 「직독직해 해석은 상세히 있으니까 문제 해설이랑 상세 해설에서는 해석 말고 문제 푸는 키포인트에 집중해」] 선지 밑 직독직해·번역 칸(_optJd)은 빼고, 상세해설은 풀이 요령(exTxt)만 — 해석은 직독직해 창에서 본다 */
