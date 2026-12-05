@@ -1312,6 +1312,12 @@ function _jrUl(jd,en){ jd=String(jd==null?'':jd); var ws=[]; String(en||'').repl
   ws.forEach(function(w){ if(jd.indexOf('<u>'+w+'</u>')>=0) return; var depth=0, i=0, esc=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), re=new RegExp('(^|[^A-Za-z])('+esc+')(?![A-Za-z])','g'), m;
     while((m=re.exec(jd))){ var p=m.index+m[1].length, pre=jd.slice(0,p); depth=(pre.match(/\(/g)||[]).length-(pre.match(/\)/g)||[]).length; if(depth<=0){ jd=jd.slice(0,p)+'<u>'+m[2]+'</u>'+jd.slice(p+m[2].length); break; } } });
   return jd; }
+/* [2026-12-05 크리스 「일 번 선지 왜 번호가 1번, 2번이 다 있어?」] 「주어진 문장이 들어갈 위치」 문항 — 선지가 「( ① ) 문장 ( ② )」처럼 지문 조각으로 들어와 있다.
+   선지는 「그 문장 앞 자리」로 짧게 보이고, 지문은 맨 앞 주어진 문장(빈 줄 앞)과 본문을 「주어진 문장」「지문」 칸으로 나눈다. 데이터 글자는 그대로 */
+function _isPosQ(q){ return !!(q && /주어진\s*문장이\s*들어갈/.test(q.q||'')); }
+function _posOpt(q,o){ if(!_isPosQ(q)) return ''; var m=String(o||'').match(/^\s*\(\s*([①-⑳])\s*\)\s*([\s\S]*?)\s*(?:\(\s*[①-⑳]\s*\)\s*)?$/); if(!m) return '';
+  var w=m[2].replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean); return '( '+m[1]+' ) 자리 · '+w.slice(0,6).join(' ')+(w.length>6?' …':'')+' 앞'; }
+function _jrGiven(q,t){ t=String(t==null?'':t); if(!_isPosQ(q)) return t; var p=t.indexOf('\n\n'); if(p<0) return t; return '<주어진 문장>\n'+t.slice(0,p).trim()+'\n<지문>\n'+t.slice(p).trim(); }
 function _jrPlain(s){ return String(s||'').replace(/<[^>]+>|\[\/?m\]/g,'').replace(/^\s*[\u2460-\u2473]\s*/,'').replace(/\s+/g,' ').trim(); }
 function _jrShort(en){ return _jrPlain(en).length<=40; }
 function _optJd(q,i){
@@ -1585,7 +1591,7 @@ function renderSaExam(root, q, qs, pct, examName, examSet){
     '<div class="mq-prog"><div class="row"><span id="mqProgNum">'+(mqIdx+1)+' / '+qs.length+' \uBB38\uD56D</span><span></span></div><div class="track prog-drag" onpointerdown="mqProgStart(event)"><div class="bar" style="width:'+pct+'%"></div></div></div>'+
     '<div class="qstem"><div class="qhead"><div class="qnum">'+(mqIdx+1)+'</div>'+tags+mqReportBtn+guessToggle+'</div><div class="qtext">'+stemHTML(rm(stem,q))+'</div></div>'+
     '</div>'+
-    '<div class="qcard">'+(jaryo?'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jr3Strip(jaryo,q))),q)).replace(/ \/ /g,'<br>')))/* [2026-10-19] 분류형 머리표 「[유량변수 / 저량변수]」는 「 / 」 줄바꿈에 갈려 두 줄로 보였다 — 「[유량변수] / [저량변수]」 한 줄로(크리스 「[유량변수]/[저량변수] 이렇게 표시되어야지 문제보기에」 intro25_7) */+'</div>':'')+imgBlock(q)+
+    '<div class="qcard">'+(jaryo?'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_jr3Strip(jaryo,q)))),q)).replace(/ \/ /g,'<br>')))/* [2026-10-19] 분류형 머리표 「[유량변수 / 저량변수]」는 「 / 」 줄바꿈에 갈려 두 줄로 보였다 — 「[유량변수] / [저량변수]」 한 줄로(크리스 「[유량변수]/[저량변수] 이렇게 표시되어야지 문제보기에」 intro25_7) */+'</div>':'')+imgBlock(q)+
     '<div class="sa-list">'+inputs+'</div>'+
     '<div class="mcq-foot"><button class="mbtn mbtn-prev" '+(mqIdx===0?'disabled':'')+' onclick="mqNav(-1)">\u25C0 \uC774\uC804</button>'+
     '<button class="mbtn mbtn-exp" onclick="mqToggleExp(\''+qid+'\')">'+(showExp?'\uC815\uB2F5 \uC228\uAE30\uAE30':'\uC815\uB2F5\u00B7\uD574\uC124')+'</button>'+
@@ -1865,7 +1871,7 @@ function renderMcqExam(root){
     else if(sel===n)cls+=' sel';
     const oimg=(q.optImg && q.optImg[i])?'<div class="oimg">'+imgInner(q.optImg[i])+'</div>':'';
     const oxBtns=(optOX && o && !showExp)?'<span class="opt-ox" data-oxk="o'+i+'" onclick="event.stopPropagation()"><button type="button" class="jox jox-o" onclick="event.stopPropagation();joxToggle(this)">O</button><button type="button" class="jox jox-x" onclick="event.stopPropagation();joxToggle(this)">X</button></span>':'';
-    const otxt=o?('<div class="otxt">'+_opt3(_optTbl(_jaryoDots(rm(o,q))),q)+oxBtns+'</div>'):'';   // [2026-07-20] 보기 ○→· 일관 적용
+    const otxt=o?('<div class="otxt">'+(_posOpt(q,o)||_opt3(_optTbl(_jaryoDots(rm(o,q))),q))+oxBtns+'</div>'):'';   // [2026-07-20] 보기 ○→· 일관 적용
     return '<div class="'+cls+(oimg?' opt-img':'')+'" onclick="mqPick(\''+q.id+'\','+n+')"><div class="onum">'+n+'</div>'+otxt+oimg+'</div>';
   }).join('');
   let expHTML='';
@@ -2118,7 +2124,7 @@ function renderMcqExam(root){
   const guessHint = (!mqInReview && guessOn) ? '<div class="guess-hint">확신이 없거나 <b>찍었을 때</b> 켜세요. 맞아도 <b>복습에 다시 나와요.</b></div>' : '';
   const mqReportBtn = mqInReview ? '' : '<button class="mq-report" onclick="openReportMcq(\''+q.id+'\')" aria-label="문제 오류 신고" title="문제 오류 신고"><img class="mq-ico" src="icons/warning.png" alt=""></button>';
   const conceptGoBtn = (!mqInReview && !mqDiag && !mqConcept && (mqLevelUp ? _qHasConcept(q) : setConceptReady(mqCert,mqSub,mqSet))) ? '<button class="go-concept" onclick="goConceptFromQuestion()"><img class="mq-ico mq-ico-lg" src="icons/book.png" alt=""> 선행학습</button>' : '';
-  const _jrHTML=(!isCountType(q)&&jr.jaryo)?tpSwap((jaryoBlanksHTML(jr.jaryo,q)||'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jr3Strip(jr.jaryo,q))),q)).replace(/ \/ /g,'<br>')))+'</div>'),q.id):'';
+  const _jrHTML=(!isCountType(q)&&jr.jaryo)?tpSwap((jaryoBlanksHTML(jr.jaryo,q)||'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_jr3Strip(jr.jaryo,q)))),q)).replace(/ \/ /g,'<br>')))+'</div>'),q.id):'';
   /* [2026-11-23] 짧은 자료(조건·수치 몇 줄)는 문제와 같이 위에 붙여 둔다 — 보기·해설을 내려 봐도 조건이 보이게(크리스 「생산소요시간까지 고정값으로 해야겠다 문제와 같이」 감평 경제 2026_20). 길거나 표·그림·빈칸이 있으면 화면을 덮으니 지금처럼 아래에 둔다. */
   const _jrPin=!!_jrHTML && String(jr.jaryo).length<=160 && String(jr.jaryo).split(/\n/).length<=5 && !/<table|\[tbl\]|<img|_{2,}|\(\s*\)/.test(String(jr.jaryo)) && !jaryoBlanksHTML(jr.jaryo,q);
   const _mqWideNow=_mqWide();   // [2026-11-23] 넓은 화면이면 번호판 · 문제 · 해설 세 칸(폰은 아래 줄 그대로)
