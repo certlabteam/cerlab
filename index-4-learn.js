@@ -2067,7 +2067,8 @@ function renderMcqExam(root){
         var optTxt = (_hasT || _hasI) ? '<div class="eo-q'+((_hasI && !_hasT)?' eo-q-img':'')+'">'+(i+1)+'. '+_ob+verdictTag+ansTag+'</div>' : '';
         var expTxt= sv.rest ? ('<div class="eo-a">'+rmML(sv.rest,q)+'</div>') : '';
         var exTxt = (exArr[i]&&String(exArr[i]).trim()) ? '<div class="eo-ex"><span class="eo-ex-ti">예)</span>'+rm(_exTrim(exArr[i]),q)+'</div>' : '';
-        return '<div class="eo">'+optTxt+expTxt+_optJd(q,i)+_posLink(q,i)+exTxt+'</div>';
+        /* [2026-12-05 크리스 「직독직해 해석은 상세히 있으니까 문제 해설이랑 상세 해설에서는 해석 말고 문제 푸는 키포인트에 집중해」] 선지 밑 직독직해·번역 칸(_optJd)은 빼고, 상세해설은 풀이 요령(exTxt)만 — 해석은 직독직해 창에서 본다 */
+        return '<div class="eo">'+optTxt+expTxt+_posLink(q,i)+exTxt+'</div>';
       }).join('')+'</div>';
     } else if(_isCalc){
       var concl=oArr.filter(Boolean)[0];
