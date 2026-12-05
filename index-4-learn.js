@@ -2071,6 +2071,7 @@ function renderMcqExam(root){
         var ex=stripRepeatedOpt(t, q.opts&&q.opts[i]);
         var sv=splitVerdict(ex);
         var verdictTag = sv.v ? ' <span class="eo-verdict '+sv.vc+'">'+verdictLabel(sv.v)+'</span>' : '';
+        if(/^해당/.test(verdictLabel(sv.v)||'')){ var _qh1=String(q.q||''); if(!/옳|틀|적절|해당|관련/.test(_qh1)){ var _ng1=_qh1.match(/([가-힣]{1,6}?)(되|하)지\s*않는/); if(_ng1){ if(_ng1[1].length>2 && _ng1[1][0]==='에') _ng1[1]=_ng1[1].slice(1); verdictTag=' <span class="eo-verdict '+(isAns?'eo-grn':'eo-red')+'">'+_ng1[1]+(isAns?_ng1[2]+'지 않음':(_ng1[2]==='되'?'됨':'함'))+'</span>'; } } }   /* [2026-12-06] 「존재하지 않는 목은?」처럼 발문이 「~하지 않는」이면 해당/해당하지 않음 대신 발문 말로 — 정답은 「존재하지 않음」, 나머지는 「존재함」(크리스 「존재함 존재하지않음 이어야지」 heritage2026_soil_027) */
         var ansTag = isAns ? ' <span class="eo-badge">✅ 정답</span>' : '';
         var _hasT = q.opts && q.opts[i];
         var _hasI = q.optImg && q.optImg[i];
