@@ -2075,3 +2075,7 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 /* [기초학습] 한자 읽기 루비 — 한자 위 작게, 줄 간격은 그대로 */
 #mcqView ruby{ruby-position:over;line-height:1}
 #mcqView ruby rt{font-size:10px;line-height:1;color:#94A3B8;font-weight:400;letter-spacing:0}
+
+/* [2026-12-05] 해설 선지 문장 밑 직독직해(크리스 시안 ㅌ) */
+.eo-jd{margin:8px 0 0;padding:10px 12px;background:#F8FAFC;border-radius:12px;color:#475569}
+.eo-jd p{margin:0}.eo-jd p+p{margin-top:6px}
