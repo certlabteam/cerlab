@@ -1327,7 +1327,7 @@ function _optJd(q,i){
   if(!hits.length) return ''; hits.sort(function(a,b){ return a.p-b.p; });
   if(hits.every(function(h){ return _jrShort(h.r.en); })) return '';   // [2026-12-05 크리스 「이렇게 간단한 건 상세 해설 넣을 필요 없지」] 선지가 짧은 용어·구뿐이면 상세해설 칸을 안 붙인다(sv22_78)
   /* [2026-12-05 크리스 메뉴 「상세해설 칸에 따로」] 해설(한 줄 이유) 밑 상세해설 칸에 문장마다 직독직해 → 번역. 짧은 문장은 번역만 */
-  var out=hits.map(function(h){ var r=h.r, sh=_jrShort(r.en); return '<div class="eo-jd-st">'+((!sh&&r.jd)?'<div class="jt-jd">'+_jrRm(_jrUl(r.jd,r.en),q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('');
+  var out=hits.map(function(h){ var r=h.r, sh=_jrShort(r.en); return '<div class="eo-jd-st">'+((!sh&&r.jd)?'<div class="jt-jd">'+_jrRm(_jrUl(r.jd,r.en),q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+_jrRm(r.ko,q)+'</div>':'')+'</div>'; }).join('');
   return out?'<div class="eo-ex eo-jd">'+out+'</div>':'';
 }
 function _jrDialog(h){ /* [2026-12-05 크리스 「A, B 이거 대화야? A 한 줄, B 한 줄」] A:·B: 처럼 한 글자 대문자 이름도 말하는 사람으로 본다(adm24_s2_10) */
@@ -1900,7 +1900,7 @@ function renderMcqExam(root){
     var _isCalc = (q.calc===true) ? (oFilled>=1) : (q.calc===false || (q.exp&&q.exp.oneExp===true)) ? false :   /* [2026-10-20] 해설 하나 꼴(exp.oneExp, 단순 기간 문항)은 계산형 화면으로 보내지 않는다 */ (q.type==='CALC' ? (oFilled>=1) : (oFilled===1));   // calc 축 우선 → 없으면 type=CALC → 없으면 oFilled 폴백(하위호환)
     if(q.exp && q.exp.s && !(q.exp.exSum&&q.exp.exSum.length)) body+=_noteWithTr(q);
     /* [2026-12-05] 지문 문장마다 직독직해·해석(exp.jr=[{en,jd,ko}]) — 해설에는 숨겨 두고, 정답을 본 뒤 「지문」 창이 이걸 꺼내 보여 준다(크리스 「지문 버튼 눌러서 전체 뜨게 한 거에 전체 지문 직독직해·해석」 customs2026_trade_004) */
-    if(q.exp && Array.isArray(q.exp.jr) && q.exp.jr.length) body+='<div class="jr-tr" hidden>'+q.exp.jr.map(function(r){ r=r||{}; return '<div class="jt-st">'+(r.en?'<div class="jt-en">'+_jrRm(r.en,q)+'</div>':'')+((r.jd&&!_jrShort(r.en))?'<div class="jt-jd">'+_jrRm(_jrUl(r.jd,r.en),q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+rm(r.ko,q)+'</div>':'')+'</div>'; }).join('')+'</div>';
+    if(q.exp && Array.isArray(q.exp.jr) && q.exp.jr.length) body+='<div class="jr-tr" hidden>'+q.exp.jr.map(function(r){ r=r||{}; return '<div class="jt-st">'+(r.en?'<div class="jt-en">'+_jrRm(r.en,q)+'</div>':'')+((r.jd&&!_jrShort(r.en))?'<div class="jt-jd">'+_jrRm(_jrUl(r.jd,r.en),q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+_jrRm(r.ko,q)+'</div>':'')+'</div>'; }).join('')+'</div>';
     var isCombo=isComboQuestion(q.opts, q);
     var stmts = isCombo ? parseJaryoStmts(q.q, q.jaryo) : [];
     /* [2026-10-22] 한국사처럼 〈보기〉 ㄱ~ㄹ 이 문제 그림 안에만 있어 글에서 진술을 못 찾으면, 진술마다 쓴 해설(comboByStmt)은 선지에 나온 자모 차례로 머리를 삼아 그린다(크리스 「ㄱㄴㄷㄹ 하나씩 해설해줘야지」 ksh76_34) */
