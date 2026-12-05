@@ -1399,7 +1399,7 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .jaryo .jr-sec:last-child{margin-bottom:0}
 .jaryo .jr-sec-ti{font-weight:800;color:#0F172A;margin:0 0 4px;white-space:normal}
 .jaryo .jr-k{color:#475569;font-weight:800}
-.mk{color:#B45309;font-weight:800;cursor:pointer}
+.mk{color:#B45309;font-weight:inherit;cursor:pointer}   /* [2026-12-05] ㉠ 표시·가리킨 단어는 색만, 굵게 안 함(크리스) */
 .jaryo .mk{color:inherit;font-weight:inherit;cursor:default}   /* 원문자만으로 충분 — 음영 뺌(크리스 2026-10-17) */
 .jaryo .mk.mk-flash{animation:mkFlash 1.4s ease-out}
 @keyframes mkFlash{0%,40%{background:#FDE68A;border-radius:4px;box-shadow:0 0 0 4px rgba(245,158,11,.35)}100%{background:transparent;box-shadow:none}}
@@ -1424,10 +1424,10 @@ html.fs2 .jr-sheet-bd{font-size:18px}
 .eo-ex .eo-ex-ti{display:none!important}
 .jr-fab{display:inline-flex;align-items:center;gap:6px}
 .jr-fab .jr-ic{flex:none;color:#1D9E75}
-.mw{color:#B45309;font-weight:700}
+.mw{color:#B45309;font-weight:inherit}
 .jaryo .mw{color:inherit;font-weight:inherit}
 .jr-fab,.jr-sheet-hd,.jr-sheet-x,.jr-trv .jt-lab{font-weight:400!important}   /* [2026-12-05] 지문·직독직해 글자는 굵게 안 함(크리스) */
-.jr-trv .mk{color:#B45309;font-weight:800}
+.jr-trv .mk{color:#B45309;font-weight:inherit}
 .jr-trv .jt-st{padding:12px 0;border-bottom:1px dashed #E2E8F0}
 .jr-trv .jt-st:first-child{padding-top:2px}.jr-trv .jt-st:last-child{border-bottom:0}
 .jr-trv .jt-jd{margin-top:8px;line-height:1.75;color:#5C5C58}
