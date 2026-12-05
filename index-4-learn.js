@@ -1328,8 +1328,9 @@ function _posLink(q,i){
   var g=jr[0], prev=(k>1)?jr[k-1]:(k<0?jr[jr.length-1]:null), next=(k>0)?jr[k]:null; if(!g||!prev) return '';
   var cut=function(t){ return String(t||'').replace(/^\s*\(\s*[①-⑳]\s*\)\s*/,''); };
   /* [2026-12-05 크리스 「해설은 직독직해 있으니까 상세 해설 좀 심플하게」] 영어는 직독직해 창에 있으니 여기선 번역만 한 줄씩 — 앞 -> 주어진 문장 -> 뒤 */
-  var row=function(lab,r){ var ko=cut(r.ko); return ko?'<div class="jt-ko">'+lab+' '+rm(ko,q)+'</div>':''; };
-  return '<div class="eo-ex eo-jd">'+row('앞:',prev)+row('-> 주어진 문장:',g)+(next?row('-> 뒤:',next):'')+'</div>';
+  /* [크리스 「앞 화살표 이렇게 복잡하게 하지 말고 … ( 주어진 문장 ) 주황 … ( 4 ) … 하나가 쭉 이어지게」] 번역 한 문단: 앞 문장 ( 주어진 문장 ) … ( n ) 뒤 문장 */
+  var ko=function(r){ return r?rm(cut(r.ko),q):''; }, gk=ko(g); if(!gk) return '';
+  return '<div class="eo-ex eo-jd"><div class="jt-ko">'+ko(prev)+' <span class="jt-gv">( 주어진 문장 ) '+gk+'</span>'+(next&&ko(next)?' ( '+(i+1)+' ) '+ko(next):'')+'</div></div>';
 }
 function _optJd(q,i){
   var jr=q.exp&&q.exp.jr, o=q.opts&&q.opts[i]; if(!Array.isArray(jr)||!jr.length||!o) return '';
