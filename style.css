@@ -2080,3 +2080,5 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 /* [2026-12-05 크리스 메뉴 「상세해설 칸에 따로」] 선지 직독직해·번역은 상세해설(.eo-ex) 상자 안 — 문장 사이 점선 */
 #mcqView .exp-opts .eo-jd .eo-jd-st+.eo-jd-st{margin-top:8px;padding-top:8px;border-top:1px dashed #F1D9A8}
 #mcqView .exp-opts .eo-jd .jt-ko{margin-top:2px}
+/* [2026-12-05 크리스 「밑줄이 아니라 그 주황색 색 넣지 않았나?」] 지문·직독직해 창의 밑줄(<u>)은 밑줄 대신 주황 글자색으로 — 강조는 색 하나만 */
+#mcqView u,.jr-sheet u{color:#B45309;text-decoration:none}
