@@ -1919,7 +1919,10 @@ function renderMcqExam(root){
       if(_isPosQ(q) && q.exp.jr.length>=3){ var _an=(+q.ans), _mk=new RegExp('^\\s*\\(\\s*'+String.fromCharCode(0x245F+_an)+'\\s*\\)'), _k=-1;
         q.exp.jr.forEach(function(r,j){ if(_k<0 && j>0 && _mk.test((r&&r.en)||'')) _k=j; });
         var _rest=q.exp.jr.slice(1), _pos=(_k>0)?_k-1:_rest.length;
-        /* [크리스 「직독직해에서 바로 주어진 문장을 집어넣어. 주어진 문장은 전체 주황색으로」] 따로 한 번 더 말고, 처음부터 정답 자리에 넣은 순서 하나로 */ _jrAll=_rest.slice(0,_pos).map(function(r){ return _jst(r); }).join('')+_jst(q.exp.jr[0],'( '+_an+' ) 자리에 주어진 문장을 넣으면')+_rest.slice(_pos).map(function(r){ return _jst(r); }).join(''); }
+        /* [크리스 「직독직해에서 바로 주어진 문장을 집어넣어. 주어진 문장은 전체 주황색으로」] 따로 한 번 더 말고, 처음부터 정답 자리에 넣은 순서 하나로 */ _jrAll=_rest.slice(0,_pos).map(function(r){ return _jst(r); }).join('')+(function(){ /* [크리스 「( 4 ) 자리 앞에라고 표시 · 주어진 문장이랑 ( 4 ) 를 끊지 말고 두 문장을 쭉 이어서 직독직해」] 주어진 문장(주황)+정답 자리 문장을 한 덩어리로 */
+          var g=q.exp.jr[0]||{}, n=_rest[_pos]||null, gv=function(t){ return t?'<span class="jt-gv">'+t+'</span>':''; }, sp=function(a,b,j){ return (a&&b)?a+j+b:(a||b); };
+          var en=sp(gv(_jrRm(g.en||'',q)), n&&n.en?_jrRm(n.en,q):'', ' '), jd=sp(gv(_jrRm(_jrUl(g.jd||g.en||'',g.en),q)), n?_jrRm(_jrUl(n.jd||n.en||'',n.en),q):'', ' / '), ko=sp(gv(_jrRm(g.ko||'',q)), n&&n.ko?_jrRm(n.ko,q):'', ' ');
+          return '<div class="jt-st"><div class="jt-lab jt-gv">( '+_an+' ) 자리 앞에 주어진 문장을 넣으면</div>'+(en?'<div class="jt-en">'+en+'</div>':'')+(jd?'<div class="jt-jd">'+jd+'</div>':'')+(ko?'<div class="jt-ko">'+ko+'</div>':'')+'</div>'; })()+_rest.slice(_pos+1).map(function(r){ return _jst(r); }).join(''); }
       body+='<div class="jr-tr" hidden>'+_jrAll+'</div>'; }
     var isCombo=isComboQuestion(q.opts, q);
     var stmts = isCombo ? parseJaryoStmts(q.q, q.jaryo) : [];
