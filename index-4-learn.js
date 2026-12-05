@@ -1308,8 +1308,8 @@ function _eqFit(root){ try{ (root||document).querySelectorAll('.cc-eq').forEach(
 function _jrNumBreak(t){ t=String(t==null?'':t); return (t.match(/[①-⑳]/g)||[]).length>=2 ? t.replace(/[ \t]+([①-⑳])/g,'\n$1') : t; }
 /* [2026-12-05 크리스 「직독직해한 부분에도 주황색」「1이 아니라 ①」 메뉴 「① 그대로」] 직독직해 문장은 ①②③을 1. 2. 3.으로 바꾸지 않고, 영어 문장에서 밑줄(<u>) 친 단어는 끊어 읽기 줄에서도 같은 단어를 <u>로 감싸 주황으로 */
 function _jrRm(s,q){ return rm(String(s==null?'':s).replace(/[①-⑳]/g,function(c){ return ''+String.fromCharCode(c.charCodeAt(0)-0x2460+65)+''; }),q).replace(/([A-Z])/g,function(_m,c){ return String.fromCharCode(c.charCodeAt(0)-65+0x2460); }); }
-function _jrUl(jd,en){ jd=String(jd==null?'':jd); if(/<u>/i.test(jd)) return jd; var ws=[]; String(en||'').replace(/<u>([\s\S]*?)<\/u>/gi,function(_m,w){ w=w.replace(/<[^>]+>/g,'').trim(); if(w) ws.push(w); return _m; });
-  ws.forEach(function(w){ var depth=0, i=0, esc=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), re=new RegExp('(^|[^A-Za-z])('+esc+')(?![A-Za-z])','g'), m;
+function _jrUl(jd,en){ jd=String(jd==null?'':jd); var ws=[]; String(en||'').replace(/<u>([\s\S]*?)<\/u>/gi,function(_m,w){ w=w.replace(/<[^>]+>/g,'').trim(); if(w) ws.push(w); return _m; });
+  ws.forEach(function(w){ if(jd.indexOf('<u>'+w+'</u>')>=0) return; var depth=0, i=0, esc=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), re=new RegExp('(^|[^A-Za-z])('+esc+')(?![A-Za-z])','g'), m;
     while((m=re.exec(jd))){ var p=m.index+m[1].length, pre=jd.slice(0,p); depth=(pre.match(/\(/g)||[]).length-(pre.match(/\)/g)||[]).length; if(depth<=0){ jd=jd.slice(0,p)+'<u>'+m[2]+'</u>'+jd.slice(p+m[2].length); break; } } });
   return jd; }
 function _jrPlain(s){ return String(s||'').replace(/<[^>]+>|\[\/?m\]/g,'').replace(/^\s*[\u2460-\u2473]\s*/,'').replace(/\s+/g,' ').trim(); }
