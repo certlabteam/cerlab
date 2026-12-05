@@ -2245,14 +2245,14 @@ function mqToggleGuess(qid){
     sheet.addEventListener('click', function(e){ if(e.target.closest('.jr-fs')){ setTimeout(fsDraw,0); return; } if(e.target.closest('.jr-sheet-x') || e.target.classList.contains('jr-sheet-bg')) sheet.classList.remove('on'); });
     btn.addEventListener('click', fsDraw);
   }
-  var curEx=false;
+  var curEx=false, curTr=false;
   function hasExp(){ return [].slice.call(document.querySelectorAll('.exp')).some(function(x){ return !x.closest('.mq-hold'); }); }
   function sync(){
     var j=document.querySelector('.qcard .jaryo'), ex=hasExp();
-    if(j===cur && ex===curEx) return; cur=j; curEx=ex;
+    var _tr=ex && [].slice.call(document.querySelectorAll('.exp .jr-tr')).some(function(x){ return !x.closest('.mq-hold'); });
+    if(j===cur && ex===curEx && _tr===curTr) return; cur=j; curEx=ex; curTr=_tr;   // [2026-12-05] 직독직해 칸이 해설보다 늦게 그려져도 단추를 다시 맞춘다
     if(io){ io.disconnect(); io=null; }
     ensure(); sheet.classList.remove('on');
-    var _tr=ex && [].slice.call(document.querySelectorAll('.exp .jr-tr')).some(function(x){ return !x.closest('.mq-hold'); });
     if(!_tr && (!j || (j.textContent||'').length<300 || typeof IntersectionObserver==='undefined')){ btn.style.display='none'; return; }   // [2026-12-05] 직독직해가 있으면 지문이 짧거나 없어도 단추를 띄운다(9급 어휘 문제 등)
     btn.innerHTML=JR_BOOK+'<span>'+(_tr?'직독직해':'지문')+'</span>';   // [2026-12-05] 그림 글자(📖)가 폰에서 「●」로 보였다 — 직접 그린 책 아이콘 하나를 둘 다 쓴다(크리스)   // [2026-12-05] 직독직해가 있으면 단추 이름도 「직독직해」(크리스)
     sheet.querySelector('.jr-sheet-x').textContent=(_tr?'직독직해':'지문')+' · 눌러서 닫기 ▾';
