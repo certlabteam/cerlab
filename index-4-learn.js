@@ -1185,6 +1185,11 @@ function _isCatCombo(q){ try{ if(_comboHdr3(q)) return true; var a=ansArr(q.ans)
    앞 글에 같은 칸 이름이 이미 나오면 끝의 칸 머리 줄은 뗀다. 자료가 칸 이름뿐이면 그대로 둔다(ifs24_s5_5). */
 function _jrTailHdr(t){ var s=String(t==null?'':t), m=s.match(/\s+((?:\([가-하]\)\s*){2,})$/); if(!m) return s; var body=s.slice(0, s.length-m[0].length);
   return (m[1].match(/\([가-하]\)/g)||[]).every(function(l){ return body.indexOf(l)>=0; }) ? body : s; }
+/* [12-05 크리스 「밑줄 어디 갔는데?」] 문제가 「밑줄 친 strain의 …」처럼 단어를 짚는데 지문에 <u> 가 없으면, 지문·직독직해에서 그 단어(통째)를 밑줄로 — 데이터(jaryo)는 그대로 */
+function _qUlW(q){ var m=String(q&&q.q||'').match(/밑줄\s*친\s*([A-Za-z][A-Za-z'’\- ]{0,40}?)\s*의\s*(?:의미|뜻)/); return m?m[1].trim():''; }
+function _qUl(q,t,all){ t=String(t==null?'':t); var w=_qUlW(q); if(!w||/<u>/i.test(t)) return t;
+  var re=new RegExp('(^|[^A-Za-z])('+w+')(?![A-Za-z])', all?'gi':'i');   // w 는 영문자·띄어쓰기·'·- 만 (_qUlW)
+  return t.replace(re,function(_m,p,x){ return p+'<u>'+x+'</u>'; }); }
 function _jr3Strip(t, q){ t=_jrTailHdr(t); var h=_comboHdr3(q); return h ? String(t==null?'':t).replace(new RegExp('\\s+'+h[0]+'\\s+'+h[1]+'\\s*$'),'') : t; }   // ③ 자료 끝 표 머리 「스키마 인스턴스」를 문제 화면에서 뗀다
 function _opt3(o, q){ var h=_comboHdr3(q); if(!h) return o; var g=String(o||'').replace(/[,，]\s+/g,',').trim().split(/\s+/); return g.length===2 ? '<b>'+h[0]+'</b> '+g[0].replace(/,/g,', ')+'  /  <b>'+h[1]+'</b> '+g[1].replace(/,/g,', ') : o; }   // ③ 보기 「ㄱ, ㄹ ㄴ, ㄷ」 → 「스키마 ㄱ, ㄹ / 인스턴스 ㄴ, ㄷ」
 function _comboCatOf(q, ansN, k){ try{
@@ -1615,7 +1620,7 @@ function renderSaExam(root, q, qs, pct, examName, examSet){
     '<div class="mq-prog"><div class="row"><span id="mqProgNum">'+(mqIdx+1)+' / '+qs.length+' \uBB38\uD56D</span><span></span></div><div class="track prog-drag" onpointerdown="mqProgStart(event)"><div class="bar" style="width:'+pct+'%"></div></div></div>'+
     '<div class="qstem"><div class="qhead"><div class="qnum">'+(mqIdx+1)+'</div>'+tags+mqReportBtn+guessToggle+'</div><div class="qtext">'+stemHTML(rm(stem,q))+'</div></div>'+
     '</div>'+
-    '<div class="qcard">'+(jaryo?'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_jr3Strip(jaryo,q)))),q)).replace(/ \/ /g,'<br>')))/* [2026-10-19] 분류형 머리표 「[유량변수 / 저량변수]」는 「 / 」 줄바꿈에 갈려 두 줄로 보였다 — 「[유량변수] / [저량변수]」 한 줄로(크리스 「[유량변수]/[저량변수] 이렇게 표시되어야지 문제보기에」 intro25_7) */+'</div>':'')+imgBlock(q)+
+    '<div class="qcard">'+(jaryo?'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_qUl(q,_jr3Strip(jaryo,q))))),q)).replace(/ \/ /g,'<br>')))/* [2026-10-19] 분류형 머리표 「[유량변수 / 저량변수]」는 「 / 」 줄바꿈에 갈려 두 줄로 보였다 — 「[유량변수] / [저량변수]」 한 줄로(크리스 「[유량변수]/[저량변수] 이렇게 표시되어야지 문제보기에」 intro25_7) */+'</div>':'')+imgBlock(q)+
     '<div class="sa-list">'+inputs+'</div>'+
     '<div class="mcq-foot"><button class="mbtn mbtn-prev" '+(mqIdx===0?'disabled':'')+' onclick="mqNav(-1)">\u25C0 \uC774\uC804</button>'+
     '<button class="mbtn mbtn-exp" onclick="mqToggleExp(\''+qid+'\')">'+(showExp?'\uC815\uB2F5 \uC228\uAE30\uAE30':'\uC815\uB2F5\u00B7\uD574\uC124')+'</button>'+
@@ -1924,7 +1929,7 @@ function renderMcqExam(root){
     var _isCalc = (q.calc===true) ? (oFilled>=1) : (q.calc===false || (q.exp&&q.exp.oneExp===true)) ? false :   /* [2026-10-20] 해설 하나 꼴(exp.oneExp, 단순 기간 문항)은 계산형 화면으로 보내지 않는다 */ (q.type==='CALC' ? (oFilled>=1) : (oFilled===1));   // calc 축 우선 → 없으면 type=CALC → 없으면 oFilled 폴백(하위호환)
     if(q.exp && q.exp.s && !(q.exp.exSum&&q.exp.exSum.length)) body+=_noteWithTr(q);
     /* [2026-12-05] 지문 문장마다 직독직해·해석(exp.jr=[{en,jd,ko}]) — 해설에는 숨겨 두고, 정답을 본 뒤 「지문」 창이 이걸 꺼내 보여 준다(크리스 「지문 버튼 눌러서 전체 뜨게 한 거에 전체 지문 직독직해·해석」 customs2026_trade_004) */
-    if(q.exp && Array.isArray(q.exp.jr) && q.exp.jr.length) { var _jst=function(r,lab){ r=r||{}; return '<div class="jt-st'+(lab?' jt-given':'')+'">'+(lab?'<div class="jt-lab">'+lab+'</div>':'')+(r.en?'<div class="jt-en">'+_jrRm(r.en,q)+'</div>':'')+((r.jd&&!_jrShort(r.en))?'<div class="jt-jd">'+_jrRm(_jrUl(r.jd,r.en),q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+_jrRm(r.ko,q)+'</div>':'')+'</div>'; };
+    if(q.exp && Array.isArray(q.exp.jr) && q.exp.jr.length) { var _jst=function(r,lab){ r=r||{}; if(_qUlW(q)) r={en:_qUl(q,r.en,1),jd:r.jd,ko:r.ko}; return '<div class="jt-st'+(lab?' jt-given':'')+'">'+(lab?'<div class="jt-lab">'+lab+'</div>':'')+(r.en?'<div class="jt-en">'+_jrRm(r.en,q)+'</div>':'')+((r.jd&&!_jrShort(r.en))?'<div class="jt-jd">'+_jrRm(_jrUl(r.jd,r.en),q)+'</div>':'')+(r.ko?'<div class="jt-ko">'+_jrRm(r.ko,q)+'</div>':'')+'</div>'; };
       var _jrAll=q.exp.jr.map(function(r){ return _jst(r); }).join('');
       /* [2026-12-05 크리스 「직독직해에도 그 주어진 문장이 들어갔을 때를 가정해서 직독직해를 한 번 더 밑에다가」] 위치 문항은 밑에 주어진 문장을 정답 자리에 넣은 순서로 한 번 더 */
       if(_isPosQ(q) && q.exp.jr.length>=3){ var _an=(+q.ans), _mk=new RegExp('^\\s*\\(\\s*'+String.fromCharCode(0x245F+_an)+'\\s*\\)'), _k=-1;
@@ -2160,7 +2165,7 @@ function renderMcqExam(root){
   const guessHint = (!mqInReview && guessOn) ? '<div class="guess-hint">확신이 없거나 <b>찍었을 때</b> 켜세요. 맞아도 <b>복습에 다시 나와요.</b></div>' : '';
   const mqReportBtn = mqInReview ? '' : '<button class="mq-report" onclick="openReportMcq(\''+q.id+'\')" aria-label="문제 오류 신고" title="문제 오류 신고"><img class="mq-ico" src="icons/warning.png" alt=""></button>';
   const conceptGoBtn = (!mqInReview && !mqDiag && !mqConcept && (mqLevelUp ? _qHasConcept(q) : setConceptReady(mqCert,mqSub,mqSet))) ? '<button class="go-concept" onclick="goConceptFromQuestion()"><img class="mq-ico mq-ico-lg" src="icons/book.png" alt=""> 선행학습</button>' : '';
-  const _jrHTML=(!isCountType(q)&&jr.jaryo)?tpSwap((jaryoBlanksHTML(jr.jaryo,q)||'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_jr3Strip(jr.jaryo,q)))),q)).replace(/ \/ /g,'<br>')))+'</div>'),q.id):'';
+  const _jrHTML=(!isCountType(q)&&jr.jaryo)?tpSwap((jaryoBlanksHTML(jr.jaryo,q)||'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_qUl(q,_jr3Strip(jr.jaryo,q))))),q)).replace(/ \/ /g,'<br>')))+'</div>'),q.id):'';
   /* [2026-11-23] 짧은 자료(조건·수치 몇 줄)는 문제와 같이 위에 붙여 둔다 — 보기·해설을 내려 봐도 조건이 보이게(크리스 「생산소요시간까지 고정값으로 해야겠다 문제와 같이」 감평 경제 2026_20). 길거나 표·그림·빈칸이 있으면 화면을 덮으니 지금처럼 아래에 둔다. */
   const _jrPin=!!_jrHTML && String(jr.jaryo).length<=160 && String(jr.jaryo).split(/\n/).length<=5 && !/<table|\[tbl\]|<img|_{2,}|\(\s*\)/.test(String(jr.jaryo)) && !jaryoBlanksHTML(jr.jaryo,q);
   const _mqWideNow=_mqWide();   // [2026-11-23] 넓은 화면이면 번호판 · 문제 · 해설 세 칸(폰은 아래 줄 그대로)
