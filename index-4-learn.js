@@ -2313,12 +2313,13 @@ function mqToggleGuess(qid){
   var curEx=false, curTr=false;
   function hasExp(){ return [].slice.call(document.querySelectorAll('.exp')).some(function(x){ return !x.closest('.mq-hold'); }); }
   function sync(){
-    var j=document.querySelector('.qcard .jaryo'), ex=hasExp();
+    var j=document.querySelector('.qcard .jaryo'), ex=hasExp(), qi=document.querySelector('.qcard .qimg');
+    if(qi && (!j || (j.textContent||'').length<150)) j=qi;   // [12-05 크리스 「이미지로 지문 들어갔어도 보여줘야지」] 지문이 그림이면 그림을 지문 창에 띄운다
     var _tr=ex && [].slice.call(document.querySelectorAll('.exp .jr-tr')).some(function(x){ return !x.closest('.mq-hold'); });
     if(j===cur && ex===curEx && _tr===curTr) return; cur=j; curEx=ex; curTr=_tr;   // [2026-12-05] 직독직해 칸이 해설보다 늦게 그려져도 단추를 다시 맞춘다
     if(io){ io.disconnect(); io=null; }
     ensure(); sheet.classList.remove('on');
-    if(!_tr && (!j || (j.textContent||'').length<150 || typeof IntersectionObserver==='undefined')){ btn.style.display='none'; return; }   // [2026-12-05] 지문 150자부터 단추(크리스 승인 「ㅌ」 — 짧은 ㄱㄴㄷ 지문도 따라다니며 보게) · [2026-12-05] 직독직해가 있으면 지문이 짧거나 없어도 단추를 띄운다(9급 어휘 문제 등)
+    if(!_tr && (!j || (j!==qi && (j.textContent||'').length<150) || typeof IntersectionObserver==='undefined')){ btn.style.display='none'; return; }   // [2026-12-05] 지문 150자부터 단추(크리스 승인 「ㅌ」 — 짧은 ㄱㄴㄷ 지문도 따라다니며 보게) · [2026-12-05] 직독직해가 있으면 지문이 짧거나 없어도 단추를 띄운다(9급 어휘 문제 등)
     btn.innerHTML=JR_BOOK+'<span>'+(_tr?'직독직해':'지문')+'</span>';   // [2026-12-05] 그림 글자(📖)가 폰에서 「●」로 보였다 — 직접 그린 책 아이콘 하나를 둘 다 쓴다(크리스)   // [2026-12-05] 직독직해가 있으면 단추 이름도 「직독직해」(크리스)
     sheet.querySelector('.jr-sheet-x').textContent=(_tr?'직독직해':'지문')+' · 눌러서 닫기 ▾';
     if(ex){ btn.style.display=''; return; }   // [2026-12-05] 정답을 본 뒤에는 지문 단추를 늘 띄운다 — 해설을 읽으며 지문을 다시 열어 본다(크리스 「정답 보기 눌렀을 때 지문 버튼은 계속 둥둥 떠있게」 customs2026_trade_004)
