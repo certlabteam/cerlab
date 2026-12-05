@@ -1320,6 +1320,16 @@ function _posOpt(q,o){ if(!_isPosQ(q)) return ''; var m=String(o||'').match(/^\s
 function _jrGiven(q,t){ t=String(t==null?'':t); if(!_isPosQ(q)) return t; var p=t.indexOf('\n\n'); if(p<0) return t; return '<주어진 문장>\n'+t.slice(0,p).trim()+'\n<지문>\n'+t.slice(p).trim(); }
 function _jrPlain(s){ return String(s||'').replace(/<[^>]+>|\[\/?m\]/g,'').replace(/^\s*[\u2460-\u2473]\s*/,'').replace(/\s+/g,' ').trim(); }
 function _jrShort(en){ return _jrPlain(en).length<=40; }
+/* [2026-12-05 크리스 「주어진 문장이 들어가면 어떻게 연결되는지도 보여줘야지」] 위치 문항 정답 선지 밑에 「앞 문장 → 주어진 문장 → 뒤 문장」을 영어·번역으로 이어 보여 준다(주어진 문장은 주황). jr 에서 뽑는다 — 데이터는 그대로 */
+function _posLink(q,i){
+  if(!_isPosQ(q) || (+q.ans)!==i+1) return ''; var jr=q.exp&&q.exp.jr; if(!Array.isArray(jr)||jr.length<3) return '';
+  var cn=String.fromCharCode(0x2460+i), mk=new RegExp('^\\s*\\(\\s*'+cn+'\\s*\\)'), k=-1;
+  jr.forEach(function(r,j){ if(k<0 && mk.test((r&&r.en)||'')) k=j; });
+  var g=jr[0], prev=(k>1)?jr[k-1]:(k<0?jr[jr.length-1]:null), next=(k>0)?jr[k]:null; if(!g||!prev) return '';
+  var cut=function(t){ return String(t||'').replace(/^\s*\(\s*[①-⑳]\s*\)\s*/,''); };
+  var row=function(lab,r,hi){ var en=cut(r.en), ko=cut(r.ko); return '<div class="eo-jd-st"><div class="jt-jd">'+lab+' '+(hi?'<u>'+rm(en,q)+'</u>':rm(en,q))+'</div>'+(ko?'<div class="jt-ko">'+(hi?'<u>'+rm(ko,q)+'</u>':rm(ko,q))+'</div>':'')+'</div>'; };
+  return '<div class="eo-ex eo-jd"><div class="jt-jd">주어진 문장을 '+cn+' 자리에 넣으면</div>'+row('앞 문장',prev,false)+row('-> 주어진 문장',g,true)+(next?row('-> 뒤 문장',next,false):'')+'</div>';
+}
 function _optJd(q,i){
   var jr=q.exp&&q.exp.jr, o=q.opts&&q.opts[i]; if(!Array.isArray(jr)||!jr.length||!o) return '';
   var on=_jrPlain(o); if(!/\s/.test(on)) return '';
@@ -2038,7 +2048,7 @@ function renderMcqExam(root){
         var optTxt = (_hasT || _hasI) ? '<div class="eo-q'+((_hasI && !_hasT)?' eo-q-img':'')+'">'+(i+1)+'. '+_ob+verdictTag+ansTag+'</div>' : '';
         var expTxt= sv.rest ? ('<div class="eo-a">'+rmML(sv.rest,q)+'</div>') : '';
         var exTxt = (exArr[i]&&String(exArr[i]).trim()) ? '<div class="eo-ex"><span class="eo-ex-ti">예)</span>'+rm(_exTrim(exArr[i]),q)+'</div>' : '';
-        return '<div class="eo">'+optTxt+expTxt+_optJd(q,i)+exTxt+'</div>';
+        return '<div class="eo">'+optTxt+expTxt+_optJd(q,i)+_posLink(q,i)+exTxt+'</div>';
       }).join('')+'</div>';
     } else if(_isCalc){
       var concl=oArr.filter(Boolean)[0];
