@@ -1411,6 +1411,16 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .jr-sheet-hd{flex:0 0 auto;padding:12px 16px;border:0;border-bottom:1px solid #E2E8F0;background:transparent;font-size:14px;font-weight:800;color:#334155;text-align:center}
 .jr-sheet-bd{overflow:auto;padding:12px 16px 20px}
 .jr-sheet-bd .jaryo{margin:0}
+/* [2026-12-05] 정답 본 뒤 지문 창 — 문장마다 원문·직독직해·해석, 창은 화면 절반 */
+.jr-sheet.tr .jr-sheet-pn{height:50vh;max-height:50vh}
+.jr-trv{white-space:normal}
+.jr-trv .mk{color:#B45309;font-weight:800}
+.jr-trv .jt-st{padding:12px 0;border-bottom:1px dashed #E2E8F0}
+.jr-trv .jt-st:first-child{padding-top:2px}.jr-trv .jt-st:last-child{border-bottom:0}
+.jr-trv .jt-jd{margin-top:8px;font-size:.92em;line-height:1.75;color:#5C5C58}
+.jr-trv .jt-ko{margin-top:8px;line-height:1.7;color:#0F172A;background:#F1F7F4;border-radius:10px;padding:8px 10px}
+.jr-trv .jt-lab{display:inline-block;font-size:12px;font-weight:800;color:#64748B;margin-right:6px}
+.jr-trv .jt-lab.jt-g{color:#1D9E75}
 
 /* [2026-10-17] 밑줄 [u] */
 .ul{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:#B45309}
