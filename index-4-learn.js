@@ -2237,7 +2237,7 @@ function mqToggleGuess(qid){
     sheet=document.createElement('div'); sheet.className='jr-sheet';
     sheet.innerHTML='<div class="jr-sheet-bg"></div><div class="jr-sheet-pn"><div class="jr-sheet-hd"><button type="button" class="jr-sheet-x">지문 · 눌러서 닫기 ▾</button><span class="jr-fs mq-fsb" role="group"></span></div><div class="jr-sheet-bd"></div></div>';   // [2026-12-05] 머리 오른쪽에 글자 크기 단추 — 문제 화면과 같은 설정(크리스 「직독직해 우측에다가」)
     document.body.appendChild(btn); document.body.appendChild(sheet);
-    btn.addEventListener('click', function(){ if(!cur) return;
+    btn.addEventListener('click', function(){ if(!cur && !document.querySelector('.exp .jr-tr')) return;
       var tr=[].slice.call(document.querySelectorAll('.exp .jr-tr')).filter(function(x){ return !x.closest('.mq-hold'); })[0];   // [2026-12-05] 정답을 본 뒤 직독직해·해석이 있으면 그걸 보여 준다 · 창은 화면 절반(문제가 가리지 않게)
       sheet.querySelector('.jr-sheet-bd').innerHTML='<div class="jaryo'+(tr?' jr-trv':'')+'">'+(tr?tr.innerHTML:cur.innerHTML)+'</div>';
       sheet.classList.toggle('tr', !!tr); sheet.classList.add('on'); });
@@ -2252,8 +2252,8 @@ function mqToggleGuess(qid){
     if(j===cur && ex===curEx) return; cur=j; curEx=ex;
     if(io){ io.disconnect(); io=null; }
     ensure(); sheet.classList.remove('on');
-    if(!j || (j.textContent||'').length<300 || typeof IntersectionObserver==='undefined'){ btn.style.display='none'; return; }
     var _tr=ex && [].slice.call(document.querySelectorAll('.exp .jr-tr')).some(function(x){ return !x.closest('.mq-hold'); });
+    if(!_tr && (!j || (j.textContent||'').length<300 || typeof IntersectionObserver==='undefined')){ btn.style.display='none'; return; }   // [2026-12-05] 직독직해가 있으면 지문이 짧거나 없어도 단추를 띄운다(9급 어휘 문제 등)
     btn.innerHTML=JR_BOOK+'<span>'+(_tr?'직독직해':'지문')+'</span>';   // [2026-12-05] 그림 글자(📖)가 폰에서 「●」로 보였다 — 직접 그린 책 아이콘 하나를 둘 다 쓴다(크리스)   // [2026-12-05] 직독직해가 있으면 단추 이름도 「직독직해」(크리스)
     sheet.querySelector('.jr-sheet-x').textContent=(_tr?'직독직해':'지문')+' · 눌러서 닫기 ▾';
     if(ex){ btn.style.display=''; return; }   // [2026-12-05] 정답을 본 뒤에는 지문 단추를 늘 띄운다 — 해설을 읽으며 지문을 다시 열어 본다(크리스 「정답 보기 눌렀을 때 지문 버튼은 계속 둥둥 떠있게」 customs2026_trade_004)
