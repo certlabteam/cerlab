@@ -1307,7 +1307,7 @@ function _eqFit(root){ try{ (root||document).querySelectorAll('.cc-eq').forEach(
 /* [2026-12-05 크리스 「1 2 3 개행」] 지문 글 중간에 ①②③ 표시가 둘 이상 있으면 그 앞에서 줄을 바꾼다(adm23_s2_17 흐름 어색 문항) */
 function _jrNumBreak(t){ t=String(t==null?'':t); return (t.match(/[①-⑳]/g)||[]).length>=2 ? t.replace(/[ \t]+(\(\s*)?([①-⑳])/g,'\n$1$2') : t; }   // [2026-12-05 크리스 「괄호가 왜 이래?」] 「( ① )」 자리 표시는 괄호째 줄 앞으로(adm25_s2_16)
 /* [2026-12-05] 직독직해 문장의 영어 밑줄 단어는 끊어 읽기 줄에서도 <u>로 감싸 주황으로. (①②③ 그대로 두던 것은 크리스 「원안에 숫자 안돼」로 되돌림 — rm 이 1. 2. 3.으로 바꾼다) */
-function _jrRm(s,q){ return rm(s,q); }
+function _jrRm(s,q){ return rm(String(s==null?'':s).replace(/\(\s*([①-⑳])\s*\)/g,function(_m,c){ return '( '+(c.charCodeAt(0)-9311)+' )'; }),q); }   // 「( ① )」 자리 표시는 「( 1. )」이 되지 않게 「( 1 )」로(크리스 「괄호가 왜 이래?」 · 「원안에 숫자 안돼」)
 function _jrUl(jd,en){ jd=String(jd==null?'':jd); var ws=[]; String(en||'').replace(/<u>([\s\S]*?)<\/u>/gi,function(_m,w){ w=w.replace(/<[^>]+>/g,'').trim(); if(w) ws.push(w); return _m; });
   ws.forEach(function(w){ if(jd.indexOf('<u>'+w+'</u>')>=0) return; var depth=0, i=0, esc=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), re=new RegExp('(^|[^A-Za-z])('+esc+')(?![A-Za-z])','g'), m;
     while((m=re.exec(jd))){ var p=m.index+m[1].length, pre=jd.slice(0,p); depth=(pre.match(/\(/g)||[]).length-(pre.match(/\)/g)||[]).length; if(depth<=0){ jd=jd.slice(0,p)+'<u>'+m[2]+'</u>'+jd.slice(p+m[2].length); break; } } });
@@ -1316,7 +1316,7 @@ function _jrUl(jd,en){ jd=String(jd==null?'':jd); var ws=[]; String(en||'').repl
    선지는 「그 문장 앞 자리」로 짧게 보이고, 지문은 맨 앞 주어진 문장(빈 줄 앞)과 본문을 「주어진 문장」「지문」 칸으로 나눈다. 데이터 글자는 그대로 */
 function _isPosQ(q){ return !!(q && /주어진\s*문장이\s*들어갈/.test(q.q||'')); }
 function _posOpt(q,o){ if(!_isPosQ(q)) return ''; var m=String(o||'').match(/^\s*\(\s*([①-⑳])\s*\)\s*([\s\S]*?)\s*(?:\(\s*[①-⑳]\s*\)\s*)?$/); if(!m) return '';
-  var w=m[2].replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean); return '( '+m[1]+' ) 자리 · '+w.slice(0,6).join(' ')+(w.length>6?' …':'')+' 앞'; }
+  var w=m[2].replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean); return '( '+(m[1].charCodeAt(0)-9311)+' ) 자리 · '+w.slice(0,6).join(' ')+(w.length>6?' …':'')+' 앞'; }
 function _jrGiven(q,t){ t=String(t==null?'':t); if(!_isPosQ(q)) return t; var p=t.indexOf('\n\n'); if(p<0) return t; return '<주어진 문장>\n'+t.slice(0,p).trim()+'\n<지문>\n'+t.slice(p).trim(); }
 function _jrPlain(s){ return String(s||'').replace(/<[^>]+>|\[\/?m\]/g,'').replace(/^\s*[\u2460-\u2473]\s*/,'').replace(/\s+/g,' ').trim(); }
 function _jrShort(en){ return _jrPlain(en).length<=40; }
@@ -1328,7 +1328,7 @@ function _posLink(q,i){
   var g=jr[0], prev=(k>1)?jr[k-1]:(k<0?jr[jr.length-1]:null), next=(k>0)?jr[k]:null; if(!g||!prev) return '';
   var cut=function(t){ return String(t||'').replace(/^\s*\(\s*[①-⑳]\s*\)\s*/,''); };
   var row=function(lab,r,hi){ var en=cut(r.en), ko=cut(r.ko); return '<div class="eo-jd-st"><div class="jt-jd">'+lab+' '+(hi?'<u>'+rm(en,q)+'</u>':rm(en,q))+'</div>'+(ko?'<div class="jt-ko">'+(hi?'<u>'+rm(ko,q)+'</u>':rm(ko,q))+'</div>':'')+'</div>'; };
-  return '<div class="eo-ex eo-jd"><div class="jt-jd">주어진 문장을 '+cn+' 자리에 넣으면</div>'+row('앞 문장',prev,false)+row('-> 주어진 문장',g,true)+(next?row('-> 뒤 문장',next,false):'')+'</div>';
+  return '<div class="eo-ex eo-jd"><div class="jt-jd">주어진 문장을 ( '+(i+1)+' ) 자리에 넣으면</div>'+row('앞 문장',prev,false)+row('-> 주어진 문장',g,true)+(next?row('-> 뒤 문장',next,false):'')+'</div>';
 }
 function _optJd(q,i){
   var jr=q.exp&&q.exp.jr, o=q.opts&&q.opts[i]; if(!Array.isArray(jr)||!jr.length||!o) return '';
