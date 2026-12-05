@@ -335,6 +335,10 @@
   "h": "49732add9f3eeffa",
   "d": "2026-11-25"
  },
+ "housing-29-hm_acct.html": {
+  "h": "2905dc3bad9b5215",
+  "d": "2026-12-05"
+ },
  "housing-25-hm_fac.html": {
   "h": "88478f3ff4f4c50a",
   "d": "2026-11-25"
@@ -351,6 +355,10 @@
   "h": "d9c4f6e7b1b65568",
   "d": "2026-11-25"
  },
+ "housing-29-hm_fac.html": {
+  "h": "5878345b50e76571",
+  "d": "2026-12-05"
+ },
  "housing-25-hm_civil.html": {
   "h": "363170cf45269bba",
   "d": "2026-11-25"
@@ -366,6 +374,10 @@
  "housing-28-hm_civil.html": {
   "h": "7d2332b2918cdec0",
   "d": "2026-11-30"
+ },
+ "housing-29-hm_civil.html": {
+  "h": "3f2ed0e19e138eab",
+  "d": "2026-12-05"
  },
  "housing2-25-hm2_law.html": {
   "h": "8f6c05c64ac6e4b5",
@@ -467,6 +479,10 @@
   "h": "9a3935fd25ac8e68",
   "d": "2026-11-25"
  },
+ "laborattorney1-35-s1.html": {
+  "h": "8b662de179206c10",
+  "d": "2026-12-05"
+ },
  "laborattorney1-32-s2.html": {
   "h": "89e86576c81e86c1",
   "d": "2026-09-08"
@@ -478,6 +494,10 @@
  "laborattorney1-34-s2.html": {
   "h": "c8e27834ce0c6248",
   "d": "2026-11-25"
+ },
+ "laborattorney1-35-s2.html": {
+  "h": "b213da45476b68cd",
+  "d": "2026-12-05"
  },
  "laborattorney1-32-s3.html": {
   "h": "35590df4f0afa9ff",
@@ -491,6 +511,10 @@
   "h": "85cd815e97b250d1",
   "d": "2026-09-08"
  },
+ "laborattorney1-35-s3.html": {
+  "h": "fea7bd85147f35a3",
+  "d": "2026-12-05"
+ },
  "laborattorney1-32-s4.html": {
   "h": "3d8e0af07d14b36a",
   "d": "2026-11-25"
@@ -502,6 +526,10 @@
  "laborattorney1-34-s4.html": {
   "h": "f99d876d34cdc434",
   "d": "2026-11-25"
+ },
+ "laborattorney1-35-s4.html": {
+  "h": "c011e1a3ebde9e72",
+  "d": "2026-12-05"
  },
  "laborattorney1-32-s5.html": {
   "h": "de33948a0200b059",
@@ -515,6 +543,10 @@
   "h": "78e887722fabac98",
   "d": "2026-11-25"
  },
+ "laborattorney1-35-s5.html": {
+  "h": "5ed45ecee3c1d059",
+  "d": "2026-12-05"
+ },
  "laborattorney1-32-s6.html": {
   "h": "bdeea5ea5db69c77",
   "d": "2026-11-25"
@@ -526,6 +558,10 @@
  "laborattorney1-34-s6.html": {
   "h": "8325fd4247a80d62",
   "d": "2026-11-25"
+ },
+ "laborattorney1-35-s6.html": {
+  "h": "137826d55efccb07",
+  "d": "2026-12-05"
  },
  "firemanager1-s1.html": {
   "h": "b0afdf0ac68ebdea",
@@ -792,84 +828,92 @@
   "d": "2026-11-25"
  },
  "tourguide-s1.html": {
-  "h": "3d654fbe8f6b9fbd",
-  "d": "2026-11-25"
+  "h": "2a5d921a3a098326",
+  "d": "2026-12-05"
  },
  "tourguide-s1-p2.html": {
-  "h": "a9a93d1a6f3abb93",
-  "d": "2026-11-25"
+  "h": "fecc3132633083e9",
+  "d": "2026-12-05"
+ },
+ "tourguide-s1-p3.html": {
+  "h": "854b1263a12980ab",
+  "d": "2026-12-05"
  },
  "tourguide-s2.html": {
-  "h": "87561e69b2e84761",
-  "d": "2026-11-25"
+  "h": "d3cf76370e995658",
+  "d": "2026-12-05"
  },
  "tourguide-s2-p2.html": {
-  "h": "35750dcd354767f1",
-  "d": "2026-11-25"
+  "h": "5cfe3c7985d74da1",
+  "d": "2026-12-05"
  },
  "tourguide-s3.html": {
-  "h": "8b896363834e12c0",
-  "d": "2026-11-25"
+  "h": "23b14a444bc839bf",
+  "d": "2026-12-05"
  },
  "tourguide-s3-p2.html": {
-  "h": "ee3d1cc45bdc8bdc",
-  "d": "2026-11-25"
+  "h": "32068bcf680c6f08",
+  "d": "2026-12-05"
  },
  "tourguide-s4.html": {
-  "h": "f028b0fce78cae6f",
-  "d": "2026-11-25"
+  "h": "82df5c782342b223",
+  "d": "2026-12-05"
  },
  "tourguide-s4-p2.html": {
-  "h": "f2f1b1d3adabf145",
-  "d": "2026-11-25"
+  "h": "f9fccb6c0b806751",
+  "d": "2026-12-05"
+ },
+ "tourguide-s4-p3.html": {
+  "h": "b43cbb2a348d8f9e",
+  "d": "2026-12-05"
  },
  "hotelmgr-s1.html": {
-  "h": "d075bf2197dd419c",
-  "d": "2026-11-25"
+  "h": "f66f26b59e7f7b2d",
+  "d": "2026-12-05"
  },
  "hotelmgr-s1-p2.html": {
-  "h": "71ce5aa795cc33c5",
-  "d": "2026-11-25"
+  "h": "60e7ca7a12bcecfc",
+  "d": "2026-12-05"
  },
  "hotelmgr-s1-p3.html": {
-  "h": "8b0c208fcc5c1d34",
-  "d": "2026-11-25"
+  "h": "6088a5d432491991",
+  "d": "2026-12-05"
  },
  "hotelmgr-s1-p4.html": {
-  "h": "f63ad492647cd8dc",
-  "d": "2026-11-25"
+  "h": "8a27b8e55637a819",
+  "d": "2026-12-05"
  },
  "hotelmgr-s2.html": {
-  "h": "08ec0e00c30f0346",
-  "d": "2026-11-25"
+  "h": "97c32d34a9676ca1",
+  "d": "2026-12-05"
  },
  "hotelmgr-s2-p2.html": {
-  "h": "094cf9f85c9104da",
-  "d": "2026-11-25"
+  "h": "6d016f1e5f9d9c62",
+  "d": "2026-12-05"
  },
  "hotelmgr-s2-p3.html": {
-  "h": "70d10e211f86005e",
-  "d": "2026-11-25"
+  "h": "d648d680e91ef5e4",
+  "d": "2026-12-05"
  },
  "hotelmgr-s2-p4.html": {
-  "h": "90a4634e06de5b85",
-  "d": "2026-11-25"
+  "h": "b1bcb038a86f0fd8",
+  "d": "2026-12-05"
  },
  "hotelmgr-s3.html": {
-  "h": "7a937559b8f8c532",
-  "d": "2026-11-25"
+  "h": "98fe5312464a1c84",
+  "d": "2026-12-05"
  },
  "hotelmgr-s3-p2.html": {
-  "h": "c23346594199c807",
-  "d": "2026-11-25"
+  "h": "250880acbd3acf2b",
+  "d": "2026-12-05"
  },
  "hotelmgr-s3-p3.html": {
-  "h": "bf870fa56a07315e",
-  "d": "2026-11-25"
+  "h": "4ef479bb59877f79",
+  "d": "2026-12-05"
  },
  "hotelmgr-s3-p4.html": {
-  "h": "7cb05af2db232395",
-  "d": "2026-11-25"
+  "h": "0d4f20c913314a2b",
+  "d": "2026-12-05"
  },
  "ohadvisor-12-s1.html": {
   "h": "8ba047ed12210a77",
@@ -1400,20 +1444,20 @@
   "d": "2026-11-25"
  },
  "surveyor-s4.html": {
-  "h": "3fb4d32ef961833b",
-  "d": "2026-11-25"
+  "h": "f70015e56201aa88",
+  "d": "2026-12-06"
  },
  "surveyor-s4-p2.html": {
-  "h": "94da92e4abe94e10",
-  "d": "2026-11-25"
+  "h": "2cb1d464420c9ec7",
+  "d": "2026-12-06"
  },
  "surveyor-s4-p3.html": {
-  "h": "96edf7d96849c624",
-  "d": "2026-11-25"
+  "h": "5a813932ee1a23d8",
+  "d": "2026-12-06"
  },
  "surveyor-s4-p4.html": {
-  "h": "9a9e04119c5b5ee0",
-  "d": "2026-11-25"
+  "h": "aa55200d464cc74a",
+  "d": "2026-12-06"
  },
  "measurer-s1.html": {
   "h": "25c632dc42ca5a77",
@@ -1448,23 +1492,23 @@
   "d": "2026-11-25"
  },
  "measurer-s3.html": {
-  "h": "c1e1eb5ea37172aa",
-  "d": "2026-11-25",
+  "h": "b400aee41196addb",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← surveyor-s4.html"
  },
  "measurer-s3-p2.html": {
-  "h": "c1f8a48895c09656",
-  "d": "2026-11-25",
+  "h": "3f1e2a26f2ad3b83",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← surveyor-s4-p2.html"
  },
  "measurer-s3-p3.html": {
-  "h": "7d11693dec619bb2",
-  "d": "2026-11-25",
+  "h": "2a18e3ce15c97fb1",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← surveyor-s4-p3.html"
  },
  "measurer-s3-p4.html": {
-  "h": "ca6b657144b90d4e",
-  "d": "2026-11-25",
+  "h": "06c73db7b25bb031",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← surveyor-s4-p4.html"
  },
  "tallyman-s1.html": {
@@ -1484,20 +1528,20 @@
   "d": "2026-11-25"
  },
  "tallyman-s2.html": {
-  "h": "709722e9b2ef341f",
-  "d": "2026-11-25"
+  "h": "914f72d88789c61c",
+  "d": "2026-12-06"
  },
  "tallyman-s2-p2.html": {
-  "h": "aacaea2e5bf3de10",
-  "d": "2026-11-25"
+  "h": "f70ce576e2720ccc",
+  "d": "2026-12-06"
  },
  "tallyman-s2-p3.html": {
-  "h": "028049534d6770ab",
-  "d": "2026-11-25"
+  "h": "93efdc05fb7bfd58",
+  "d": "2026-12-06"
  },
  "tallyman-s2-p4.html": {
-  "h": "99721652aa6f46e8",
-  "d": "2026-11-25"
+  "h": "4274de10acc1fb21",
+  "d": "2026-12-06"
  },
  "logistics-25-s1.html": {
   "h": "1508e5b1a1fc9de9",
@@ -1519,6 +1563,10 @@
   "h": "67ca98b3fc2e68fd",
   "d": "2026-11-25"
  },
+ "logistics-30-s1.html": {
+  "h": "7f3a5a76a4be9994",
+  "d": "2026-12-05"
+ },
  "logistics-25-s2.html": {
   "h": "ac8793cca22076c2",
   "d": "2026-11-25"
@@ -1538,6 +1586,10 @@
  "logistics-29-s2.html": {
   "h": "8cbdcbafdbaff0ad",
   "d": "2026-11-25"
+ },
+ "logistics-30-s2.html": {
+  "h": "c96ca0f63ef1daec",
+  "d": "2026-12-05"
  },
  "logistics-25-s3.html": {
   "h": "9bca1a9af04d2e2e",
@@ -1559,6 +1611,10 @@
   "h": "9f4583c69f07cd13",
   "d": "2026-11-25"
  },
+ "logistics-30-s3.html": {
+  "h": "cd0f49b5f9aa5962",
+  "d": "2026-12-05"
+ },
  "logistics-25-s4.html": {
   "h": "accf065b06149c77",
   "d": "2026-11-25"
@@ -1579,6 +1635,10 @@
   "h": "b5b5dc3c5cf5bf97",
   "d": "2026-11-25"
  },
+ "logistics-30-s4.html": {
+  "h": "ab71d8e8e919d21b",
+  "d": "2026-12-05"
+ },
  "logistics-25-s5.html": {
   "h": "7db40f36b8aa9247",
   "d": "2026-11-25"
@@ -1598,6 +1658,10 @@
  "logistics-29-s5.html": {
   "h": "37d37641fadded2b",
   "d": "2026-11-25"
+ },
+ "logistics-30-s5.html": {
+  "h": "0af10ade1a4e9d40",
+  "d": "2026-12-05"
  },
  "lossadjuster-s1.html": {
   "h": "339a63c55152c846",
@@ -2256,32 +2320,40 @@
   "d": "2026-11-25"
  },
  "hotelservice-s1.html": {
-  "h": "9b1be5c0c59814a0",
-  "d": "2026-11-25"
+  "h": "3928f239f3f98a91",
+  "d": "2026-12-05"
  },
  "hotelservice-s1-p2.html": {
-  "h": "c0062dc5134d87f9",
-  "d": "2026-11-25"
+  "h": "2aa96b4d16c54620",
+  "d": "2026-12-05"
+ },
+ "hotelservice-s1-p3.html": {
+  "h": "736daec046508e25",
+  "d": "2026-12-05"
  },
  "hotelservice-s2.html": {
-  "h": "a832eadc979d4174",
-  "d": "2026-11-25"
+  "h": "ad78872b310ee8fd",
+  "d": "2026-12-05"
  },
  "hotelservice-s2-p2.html": {
-  "h": "3fc76a3d9c0115b8",
-  "d": "2026-11-25"
+  "h": "de222d256ef6f145",
+  "d": "2026-12-05"
  },
  "hotelservice-s2-p3.html": {
-  "h": "a5ad865e49635793",
-  "d": "2026-11-25"
+  "h": "fbeed667add3b66b",
+  "d": "2026-12-05"
  },
  "hotelservice-s2-p4.html": {
-  "h": "579fe73223866c8f",
-  "d": "2026-11-25"
+  "h": "c5e1813257c3c54c",
+  "d": "2026-12-05"
  },
  "hotelservice-s2-p5.html": {
-  "h": "3941e58f72778c29",
-  "d": "2026-11-25"
+  "h": "5401ff0acdc99896",
+  "d": "2026-12-05"
+ },
+ "hotelservice-s2-p6.html": {
+  "h": "4135d4ca34d548d6",
+  "d": "2026-12-05"
  },
  "gov9admin-s1.html": {
   "h": "03ffcd8e42737384",
@@ -2296,16 +2368,16 @@
   "d": "2026-11-25"
  },
  "gov9admin-s2.html": {
-  "h": "291854a0eaf4fd63",
-  "d": "2026-11-25"
+  "h": "416e73617a08ad5a",
+  "d": "2026-12-06"
  },
  "gov9admin-s2-p2.html": {
-  "h": "43f228b3a0413d77",
-  "d": "2026-11-25"
+  "h": "3de1280eeb4ecd72",
+  "d": "2026-12-06"
  },
  "gov9admin-s2-p3.html": {
-  "h": "2c8dcce60a8e25b3",
-  "d": "2026-11-25"
+  "h": "9cb280859eeeda50",
+  "d": "2026-12-06"
  },
  "gov9admin-s3.html": {
   "h": "9a8acf5a67bf1f38",
@@ -2359,18 +2431,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9career-s2.html": {
-  "h": "b0c562f57858c7bc",
-  "d": "2026-11-25",
+  "h": "aa012c4307fcff77",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9career-s2-p2.html": {
-  "h": "33114490f4b6d6f9",
-  "d": "2026-11-25",
+  "h": "1559b3e68a590cc8",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9career-s2-p3.html": {
-  "h": "fae159d62d4dee9b",
-  "d": "2026-11-25",
+  "h": "5967d126824a8099",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9career-s3.html": {
@@ -2428,18 +2500,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9correct-s2.html": {
-  "h": "897f0b339aa5ba34",
-  "d": "2026-11-25",
+  "h": "23889fea8a689ec5",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9correct-s2-p2.html": {
-  "h": "77c2b1f75bc50cf6",
-  "d": "2026-11-25",
+  "h": "c786914a7319ca53",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9correct-s2-p3.html": {
-  "h": "77f35332d036d387",
-  "d": "2026-11-25",
+  "h": "b58a6cdcd63455f2",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9correct-s3.html": {
@@ -2497,18 +2569,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9customs-s2.html": {
-  "h": "0c2c4edac2abf8ff",
-  "d": "2026-11-25",
+  "h": "96c68c760f047309",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9customs-s2-p2.html": {
-  "h": "ab9dfc35d020bba1",
-  "d": "2026-11-25",
+  "h": "9c868d30cdc3562d",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9customs-s2-p3.html": {
-  "h": "704f0ba0859c6b76",
-  "d": "2026-11-25",
+  "h": "59cd37520fb999c9",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9customs-s3.html": {
@@ -2566,18 +2638,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9edu-s2.html": {
-  "h": "d56c170724c9bea8",
-  "d": "2026-11-25",
+  "h": "bca44de955f8a91a",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9edu-s2-p2.html": {
-  "h": "4946a6cd26beb36b",
-  "d": "2026-11-25",
+  "h": "49aa05bbb7f18b40",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9edu-s2-p3.html": {
-  "h": "51a3eb60dc17ab7e",
-  "d": "2026-11-25",
+  "h": "0b5fad37d5ef78d7",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9edu-s3.html": {
@@ -2638,18 +2710,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9immig-s2.html": {
-  "h": "1b4efc9a9da94b0c",
-  "d": "2026-11-25",
+  "h": "05e96becc3941f6a",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9immig-s2-p2.html": {
-  "h": "22e88be5b1dc4eb8",
-  "d": "2026-11-25",
+  "h": "4efe0c150ea5b395",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9immig-s2-p3.html": {
-  "h": "3b2e85f65fd2a7fe",
-  "d": "2026-11-25",
+  "h": "171a463bfc38dce0",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9immig-s3.html": {
@@ -2710,18 +2782,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9labor-s2.html": {
-  "h": "155c88acaff34767",
-  "d": "2026-11-25",
+  "h": "e760e36ab908763b",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9labor-s2-p2.html": {
-  "h": "480046c970169116",
-  "d": "2026-11-25",
+  "h": "4ef07021c748bbf2",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9labor-s2-p3.html": {
-  "h": "868c983b75f0c455",
-  "d": "2026-11-25",
+  "h": "c761f2f855099328",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9labor-s3.html": {
@@ -2785,18 +2857,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9prosec-s2.html": {
-  "h": "308501fb487ced8f",
-  "d": "2026-11-25",
+  "h": "5fa80675c2b8841a",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9prosec-s2-p2.html": {
-  "h": "2c69730d6b261672",
-  "d": "2026-11-25",
+  "h": "4b438ece357cfc9d",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9prosec-s2-p3.html": {
-  "h": "a73da0d596e40a74",
-  "d": "2026-11-25",
+  "h": "9f274668109a49bd",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9prosec-s3.html": {
@@ -2854,18 +2926,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9railpol-s2.html": {
-  "h": "330d339813b0e42f",
-  "d": "2026-11-25",
+  "h": "cd913a191e25c89a",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9railpol-s2-p2.html": {
-  "h": "ce502d375065b0ee",
-  "d": "2026-11-25",
+  "h": "f37be71f0d7b7432",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9railpol-s2-p3.html": {
-  "h": "d57747d31d4dce28",
-  "d": "2026-11-25",
+  "h": "1cf0b9e0af5f45c4",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9railpol-s3.html": {
@@ -2926,18 +2998,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9tax-s2.html": {
-  "h": "51dacbf0dbb12d5b",
-  "d": "2026-11-25",
+  "h": "0b42187e1360332c",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9tax-s2-p2.html": {
-  "h": "28f6033e5718dcd9",
-  "d": "2026-11-25",
+  "h": "496aa95c493c3922",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9tax-s2-p3.html": {
-  "h": "900c0c19d04309d4",
-  "d": "2026-11-25",
+  "h": "28cb12c446be39c4",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9tax-s3.html": {
@@ -2995,18 +3067,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9welfare-s2.html": {
-  "h": "5890d440092baee7",
-  "d": "2026-11-25",
+  "h": "65a87031d22ee85b",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9welfare-s2-p2.html": {
-  "h": "38116e92ffd0706e",
-  "d": "2026-11-25",
+  "h": "f60081dbdee0216e",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9welfare-s2-p3.html": {
-  "h": "ca7a52ae07ea3b29",
-  "d": "2026-11-25",
+  "h": "1b624f1820c81937",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9welfare-s3.html": {
@@ -3067,18 +3139,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9stat-s2.html": {
-  "h": "0dc3784417335716",
-  "d": "2026-11-25",
+  "h": "dba7ec464fa52cab",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9stat-s2-p2.html": {
-  "h": "565d3070e7e1ddb5",
-  "d": "2026-11-25",
+  "h": "f135de2545fb086b",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9stat-s2-p3.html": {
-  "h": "22047c03d4b6db9c",
-  "d": "2026-11-25",
+  "h": "3311ed2521ff08c7",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9stat-s3.html": {
@@ -3136,18 +3208,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9elect-s2.html": {
-  "h": "a2d00d44f85b8ad8",
-  "d": "2026-11-25",
+  "h": "9e039b499cffe2d0",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9elect-s2-p2.html": {
-  "h": "8504893260d8ddc1",
-  "d": "2026-11-25",
+  "h": "489010acfc8372c1",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9elect-s2-p3.html": {
-  "h": "6e8948e844b6bece",
-  "d": "2026-11-25",
+  "h": "1e6329a9c1c25daf",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9elect-s3.html": {
@@ -3208,18 +3280,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9probation-s2.html": {
-  "h": "6a1af27fda6a84c3",
-  "d": "2026-11-25",
+  "h": "3f175a395e5b288b",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9probation-s2-p2.html": {
-  "h": "c06ca2675ddbd82e",
-  "d": "2026-11-25",
+  "h": "7b29098975bd2d77",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9probation-s2-p3.html": {
-  "h": "8c79552efb47aae9",
-  "d": "2026-11-25",
+  "h": "1b12e64ce2ae13ba",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9probation-s3.html": {
@@ -3276,18 +3348,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9agri-s2.html": {
-  "h": "22cfb203cd82208d",
-  "d": "2026-11-25",
+  "h": "86cd60d41f86d926",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9agri-s2-p2.html": {
-  "h": "fc6ab96c2447adcf",
-  "d": "2026-11-25",
+  "h": "323653f610a38941",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9agri-s2-p3.html": {
-  "h": "45076acb2a0b0b47",
-  "d": "2026-11-25",
+  "h": "c52aac7251b58092",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9agri-s3.html": {
@@ -3345,18 +3417,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9arch-s2.html": {
-  "h": "005908e1bd81fd09",
-  "d": "2026-11-25",
+  "h": "78e07e51082dbca7",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9arch-s2-p2.html": {
-  "h": "e8ace2990305dd76",
-  "d": "2026-11-25",
+  "h": "95e8b4817672afaf",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9arch-s2-p3.html": {
-  "h": "288d08839b11c18d",
-  "d": "2026-11-25",
+  "h": "71b75019e63d6509",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9arch-s3.html": {
@@ -3414,18 +3486,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9chem-s2.html": {
-  "h": "b6a2982855f5a4d8",
-  "d": "2026-11-25",
+  "h": "03ea0467b1726976",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9chem-s2-p2.html": {
-  "h": "f2a34b00ec92502e",
-  "d": "2026-11-25",
+  "h": "8ea2a169b09c4a3a",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9chem-s2-p3.html": {
-  "h": "0430d24c976a820e",
-  "d": "2026-11-25",
+  "h": "1dd166bcb64126c8",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9chem-s3.html": {
@@ -3483,18 +3555,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9civil-s2.html": {
-  "h": "b31685faa4798e4d",
-  "d": "2026-11-25",
+  "h": "d62dfe22591c8d83",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9civil-s2-p2.html": {
-  "h": "3e56caedaa078674",
-  "d": "2026-11-25",
+  "h": "071400baf1183018",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9civil-s2-p3.html": {
-  "h": "5c2b7742178483b2",
-  "d": "2026-11-25",
+  "h": "a42a281689952b7f",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9civil-s3.html": {
@@ -3552,18 +3624,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9comp-s2.html": {
-  "h": "e1cf5c351112caa5",
-  "d": "2026-11-25",
+  "h": "69c19e00a5e20dda",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9comp-s2-p2.html": {
-  "h": "ef5bd7749deeafc1",
-  "d": "2026-11-25",
+  "h": "691b843871a230ff",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9comp-s2-p3.html": {
-  "h": "3dbbd32656d074d6",
-  "d": "2026-11-25",
+  "h": "b0751733ebae0cd1",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9comp-s3.html": {
@@ -3621,18 +3693,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9elctron-s2.html": {
-  "h": "0a97d4ef740a8267",
-  "d": "2026-11-25",
+  "h": "bb0b32cf96b9fc87",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9elctron-s2-p2.html": {
-  "h": "dfcee19cd0f7d170",
-  "d": "2026-11-25",
+  "h": "bed2c3c983fb5760",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9elctron-s2-p3.html": {
-  "h": "4f659f467c20bdfe",
-  "d": "2026-11-25",
+  "h": "b1ca0600e11458d0",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9elctron-s3.html": {
@@ -3690,18 +3762,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9elec-s2.html": {
-  "h": "df78fe18b6298f67",
-  "d": "2026-11-25",
+  "h": "fe3e5bcb5b9e1cbd",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9elec-s2-p2.html": {
-  "h": "9ee252ddd26d6dde",
-  "d": "2026-11-25",
+  "h": "94f0f7cf3d0e1bbc",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9elec-s2-p3.html": {
-  "h": "a08e6291165f3ac1",
-  "d": "2026-11-25",
+  "h": "914fb5b1f7644604",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9elec-s3.html": {
@@ -3759,18 +3831,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9env-s2.html": {
-  "h": "c07683d653668129",
-  "d": "2026-11-25",
+  "h": "6796fd434f344e3b",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9env-s2-p2.html": {
-  "h": "6c06df29dcdbf6fe",
-  "d": "2026-11-25",
+  "h": "8de890a24ee2b07d",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9env-s2-p3.html": {
-  "h": "140c1944e07ce818",
-  "d": "2026-11-25",
+  "h": "e5e519b558a72a82",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9env-s3.html": {
@@ -3812,18 +3884,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9forest-s2.html": {
-  "h": "5969256978c780bb",
-  "d": "2026-11-25",
+  "h": "7d35b1564d09b77e",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9forest-s2-p2.html": {
-  "h": "a184a9c69dbbf305",
-  "d": "2026-11-25",
+  "h": "41a4ff4fada42348",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9forest-s2-p3.html": {
-  "h": "5022065c3f0507ac",
-  "d": "2026-11-25",
+  "h": "77df58818b1d5efb",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9forest-s3.html": {
@@ -3881,18 +3953,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9infosec-s2.html": {
-  "h": "72aa88490dcbea94",
-  "d": "2026-11-25",
+  "h": "018eee42ac6cb0c5",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9infosec-s2-p2.html": {
-  "h": "16d6b6651828ee00",
-  "d": "2026-11-25",
+  "h": "9f868963287ab3e0",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9infosec-s2-p3.html": {
-  "h": "c5bf67d39fac9b14",
-  "d": "2026-11-25",
+  "h": "4db9a22f4472789a",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9infosec-s3.html": {
@@ -3950,18 +4022,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9land-s2.html": {
-  "h": "a5d6d94998043633",
-  "d": "2026-11-25",
+  "h": "b021bd0191734a65",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9land-s2-p2.html": {
-  "h": "82064542c0d5c99e",
-  "d": "2026-11-25",
+  "h": "d26d2df2ea89ec76",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9land-s2-p3.html": {
-  "h": "b1a7e93aaadca590",
-  "d": "2026-11-25",
+  "h": "b87e79659f8cf524",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9land-s3.html": {
@@ -4019,18 +4091,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9mech-s2.html": {
-  "h": "9333846d28b1af21",
-  "d": "2026-11-25",
+  "h": "b2c08a6fa5f31463",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9mech-s2-p2.html": {
-  "h": "3e399dcc4698577c",
-  "d": "2026-11-25",
+  "h": "cfab36dad2c85c4a",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9mech-s2-p3.html": {
-  "h": "0a1c9d87d3b65705",
-  "d": "2026-11-25",
+  "h": "a16a173abf0140d9",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9mech-s3.html": {
@@ -4088,18 +4160,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9safety-s2.html": {
-  "h": "4c8f53ff75dc0893",
-  "d": "2026-11-25",
+  "h": "a7a8b0d4455a3348",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9safety-s2-p2.html": {
-  "h": "ada749cad028a491",
-  "d": "2026-11-25",
+  "h": "114ef9bc0fa6508f",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9safety-s2-p3.html": {
-  "h": "a48862ed49d82493",
-  "d": "2026-11-25",
+  "h": "f99fb06800865e38",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9safety-s3.html": {
@@ -4157,18 +4229,18 @@
   "noindex": "겹침 100% ← gov9admin-s1-p3.html"
  },
  "gov9data-s2.html": {
-  "h": "35c9e30c06061683",
-  "d": "2026-11-25",
+  "h": "ee347845b9ee7265",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2.html"
  },
  "gov9data-s2-p2.html": {
-  "h": "e80b0f72ee07cb51",
-  "d": "2026-11-25",
+  "h": "622845f80415e106",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p2.html"
  },
  "gov9data-s2-p3.html": {
-  "h": "d58c7a2f3d62d799",
-  "d": "2026-11-25",
+  "h": "96994e4be9d1c67b",
+  "d": "2026-12-06",
   "noindex": "겹침 100% ← gov9admin-s2-p3.html"
  },
  "gov9data-s3.html": {
@@ -4222,6 +4294,10 @@
   "h": "a7f2bb01bc35ad7a",
   "d": "2026-11-25"
  },
+ "tourinterp-26-ti_hist.html": {
+  "h": "4e62aa4a1bd90d6e",
+  "d": "2026-12-05"
+ },
  "tourinterp-21-ti_res.html": {
   "h": "94547bf74c61df7b",
   "d": "2026-11-25"
@@ -4241,6 +4317,10 @@
  "tourinterp-25-ti_res.html": {
   "h": "3dd4490e4a78406e",
   "d": "2026-11-25"
+ },
+ "tourinterp-26-ti_res.html": {
+  "h": "be80a61ed51cc28c",
+  "d": "2026-12-05"
  },
  "tourinterp-21-ti_law.html": {
   "h": "7d93e60fcf1a78ef",
@@ -4262,6 +4342,10 @@
   "h": "06967e8d9e52f83f",
   "d": "2026-11-25"
  },
+ "tourinterp-26-ti_law.html": {
+  "h": "40bc48b9a868a6f5",
+  "d": "2026-12-05"
+ },
  "tourinterp-21-ti_intro.html": {
   "h": "b22d00852d1a49ed",
   "d": "2026-11-25"
@@ -4281,6 +4365,10 @@
  "tourinterp-25-ti_intro.html": {
   "h": "2f986ea224763dad",
   "d": "2026-11-25"
+ },
+ "tourinterp-26-ti_intro.html": {
+  "h": "f616cdb684ea37fb",
+  "d": "2026-12-05"
  },
  "nscacpt-s1.html": {
   "h": "b083f4fb568abe05",
@@ -4319,36 +4407,52 @@
   "d": "2026-11-25"
  },
  "hotelbiz-law.html": {
-  "h": "b1a0b8b90dadd33e",
-  "d": "2026-11-25"
+  "h": "54dbdcc998bd51d0",
+  "d": "2026-12-05"
  },
  "hotelbiz-law-p2.html": {
-  "h": "b24ab90e0ba319bc",
-  "d": "2026-11-25"
+  "h": "340579950ee6ae13",
+  "d": "2026-12-05"
+ },
+ "hotelbiz-law-p3.html": {
+  "h": "0c6e61378451718e",
+  "d": "2026-12-05"
  },
  "hotelbiz-acct.html": {
-  "h": "5b03f6212a56419a",
-  "d": "2026-11-25"
+  "h": "aba31d2118578e77",
+  "d": "2026-12-05"
  },
  "hotelbiz-acct-p2.html": {
-  "h": "f55fa301111662b4",
-  "d": "2026-11-25"
+  "h": "137a4d32a1b51f12",
+  "d": "2026-12-05"
+ },
+ "hotelbiz-acct-p3.html": {
+  "h": "ccc888b1bf4b8ca3",
+  "d": "2026-12-05"
  },
  "hotelbiz-hr.html": {
-  "h": "05fd2606de34c414",
-  "d": "2026-11-25"
+  "h": "517b632ed1c3b028",
+  "d": "2026-12-05"
  },
  "hotelbiz-hr-p2.html": {
-  "h": "68435ecd7697c5fd",
-  "d": "2026-11-25"
+  "h": "e4cca6a5e176df65",
+  "d": "2026-12-05"
+ },
+ "hotelbiz-hr-p3.html": {
+  "h": "6f6ff107858e1323",
+  "d": "2026-12-05"
  },
  "hotelbiz-mktg.html": {
-  "h": "79c2c25f3c369eca",
-  "d": "2026-11-25"
+  "h": "d89129f007d93fd0",
+  "d": "2026-12-05"
  },
  "hotelbiz-mktg-p2.html": {
-  "h": "0078341c8a9b3c61",
-  "d": "2026-11-25"
+  "h": "ba90e225f3b976c8",
+  "d": "2026-12-05"
+ },
+ "hotelbiz-mktg-p3.html": {
+  "h": "f88a2dfd19967bd3",
+  "d": "2026-12-05"
  },
  "securityguard-23-law.html": {
   "h": "a89a1d1b5d430db4",
@@ -4670,6 +4774,10 @@
   "h": "db175b71ee3c1372",
   "d": "2026-11-25"
  },
+ "youthguide1-34-research.html": {
+  "h": "4e1ff6c8571e1396",
+  "d": "2026-12-05"
+ },
  "youthguide1-29-rights.html": {
   "h": "0e8a8261084e4926",
   "d": "2026-11-25"
@@ -4689,6 +4797,10 @@
  "youthguide1-33-rights.html": {
   "h": "c8a9e3fa1e720f4c",
   "d": "2026-11-25"
+ },
+ "youthguide1-34-rights.html": {
+  "h": "c284611fa82236a6",
+  "d": "2026-12-05"
  },
  "youthguide1-29-policy.html": {
   "h": "5ae6fecc9e49e586",
@@ -4710,6 +4822,10 @@
   "h": "139ac4b6742efcb6",
   "d": "2026-11-25"
  },
+ "youthguide1-34-policy.html": {
+  "h": "cc05db7e2afe9629",
+  "d": "2026-12-05"
+ },
  "youthguide1-29-agency.html": {
   "h": "10a4e1cf0c4c8a8e",
   "d": "2026-11-25"
@@ -4729,6 +4845,10 @@
  "youthguide1-33-agency.html": {
   "h": "e972b95c3eeb72d3",
   "d": "2026-11-25"
+ },
+ "youthguide1-34-agency.html": {
+  "h": "1ec6e28b1f4d8f74",
+  "d": "2026-12-05"
  },
  "youthguide1-29-leader.html": {
   "h": "cfe4583c8c7b4e38",
@@ -4750,6 +4870,10 @@
   "h": "7a32eaf398f90544",
   "d": "2026-11-25"
  },
+ "youthguide1-34-leader.html": {
+  "h": "e2b98b173d598f70",
+  "d": "2026-12-05"
+ },
  "youthguide2-29-system.html": {
   "h": "9491537f3781aea7",
   "d": "2026-11-25"
@@ -4769,6 +4893,10 @@
  "youthguide2-33-system.html": {
   "h": "7561640d882b51b4",
   "d": "2026-11-25"
+ },
+ "youthguide2-34-system.html": {
+  "h": "bce9fd32707e261a",
+  "d": "2026-12-05"
  },
  "youthguide2-29-method.html": {
   "h": "b126adabc9f05a12",
@@ -4790,6 +4918,10 @@
   "h": "54e94bd2a3c009f1",
   "d": "2026-11-25"
  },
+ "youthguide2-34-method.html": {
+  "h": "db92f3049d7c2c79",
+  "d": "2026-12-05"
+ },
  "youthguide2-29-counsel.html": {
   "h": "489aacb9ef341457",
   "d": "2026-11-25"
@@ -4809,6 +4941,10 @@
  "youthguide2-33-counsel.html": {
   "h": "8dd6cc9ee2a438b3",
   "d": "2026-11-25"
+ },
+ "youthguide2-34-counsel.html": {
+  "h": "61f4295b9eeecc1e",
+  "d": "2026-12-05"
  },
  "youthguide2-29-culture.html": {
   "h": "7db50a3cca15a52d",
@@ -4830,6 +4966,10 @@
   "h": "9f80a7226aeee063",
   "d": "2026-11-25"
  },
+ "youthguide2-34-culture.html": {
+  "h": "47adb518f36fb16c",
+  "d": "2026-12-05"
+ },
  "youthguide2-29-activity.html": {
   "h": "c99d2b25839e5aa5",
   "d": "2026-11-25"
@@ -4849,6 +4989,10 @@
  "youthguide2-33-activity.html": {
   "h": "ebb5467ea7ad91f6",
   "d": "2026-11-25"
+ },
+ "youthguide2-34-activity.html": {
+  "h": "277920f94215f9d5",
+  "d": "2026-12-05"
  },
  "youthguide2-29-program.html": {
   "h": "13834fc500a715dd",
@@ -4870,6 +5014,10 @@
   "h": "9b2a4438b56db7fd",
   "d": "2026-11-25"
  },
+ "youthguide2-34-program.html": {
+  "h": "ef44b0bcb66a6f7d",
+  "d": "2026-12-05"
+ },
  "youthguide2-29-problem.html": {
   "h": "d477bbeb354d3257",
   "d": "2026-11-25"
@@ -4889,6 +5037,10 @@
  "youthguide2-33-problem.html": {
   "h": "2f2a8298ec987d7f",
   "d": "2026-11-25"
+ },
+ "youthguide2-34-problem.html": {
+  "h": "1b5eb012ab0bb142",
+  "d": "2026-12-05"
  },
  "youthguide2-29-welfare.html": {
   "h": "9ac0662d518bb755",
@@ -4910,6 +5062,10 @@
   "h": "a620e97f11c1e44f",
   "d": "2026-11-25"
  },
+ "youthguide2-34-welfare.html": {
+  "h": "b38544d20036b735",
+  "d": "2026-12-05"
+ },
  "youthguide3-29-system.html": {
   "h": "4a3d6e34141b2128",
   "d": "2026-11-25"
@@ -4929,6 +5085,10 @@
  "youthguide3-33-system.html": {
   "h": "cfc66e773b291057",
   "d": "2026-11-25"
+ },
+ "youthguide3-34-system.html": {
+  "h": "b8c10037e871cf01",
+  "d": "2026-12-05"
  },
  "youthguide3-29-method.html": {
   "h": "f8e7db10fa0f9b3a",
@@ -4950,6 +5110,10 @@
   "h": "ac5042dade94afe3",
   "d": "2026-11-25"
  },
+ "youthguide3-34-method.html": {
+  "h": "0455962220d925f6",
+  "d": "2026-12-05"
+ },
  "youthguide3-29-counsel.html": {
   "h": "248b58e0496e944d",
   "d": "2026-11-25"
@@ -4969,6 +5133,10 @@
  "youthguide3-33-counsel.html": {
   "h": "7a2c01df274757f7",
   "d": "2026-11-25"
+ },
+ "youthguide3-34-counsel.html": {
+  "h": "a6bc3376b62a4780",
+  "d": "2026-12-05"
  },
  "youthguide3-29-culture.html": {
   "h": "9d2559576590190a",
@@ -4990,6 +5158,10 @@
   "h": "ce6f8950616e37e2",
   "d": "2026-11-25"
  },
+ "youthguide3-34-culture.html": {
+  "h": "2633477ceffbabf0",
+  "d": "2026-12-05"
+ },
  "youthguide3-29-activity.html": {
   "h": "78beec5692c3f3c0",
   "d": "2026-11-25"
@@ -5009,6 +5181,10 @@
  "youthguide3-33-activity.html": {
   "h": "82bd33f43c528015",
   "d": "2026-11-25"
+ },
+ "youthguide3-34-activity.html": {
+  "h": "b00bf08305e23195",
+  "d": "2026-12-05"
  },
  "youthguide3-29-program.html": {
   "h": "72ac34cf794c32d0",
@@ -5030,6 +5206,10 @@
   "h": "b658f80a21a4e31a",
   "d": "2026-11-25"
  },
+ "youthguide3-34-program.html": {
+  "h": "056bd803b3005d72",
+  "d": "2026-12-05"
+ },
  "youthguide3-29-problem.html": {
   "h": "ff5f2d5f7379e2ff",
   "d": "2026-11-25"
@@ -5049,6 +5229,10 @@
  "youthguide3-33-problem.html": {
   "h": "8609bbcbc74e956d",
   "d": "2026-11-25"
+ },
+ "youthguide3-34-problem.html": {
+  "h": "382b8472b48387ee",
+  "d": "2026-12-05"
  },
  "auctioneer-20-law.html": {
   "h": "52bd1d4b9dfe205f",
@@ -5199,24 +5383,24 @@
   "d": "2026-12-02"
  },
  "customs-39-trade.html": {
-  "h": "e10ea128f54beb75",
-  "d": "2026-12-04"
+  "h": "bd2dfa2387e5fef0",
+  "d": "2026-12-06"
  },
  "customs-40-trade.html": {
-  "h": "c89333a965433d23",
-  "d": "2026-12-04"
+  "h": "866caa962a5c17d1",
+  "d": "2026-12-06"
  },
  "customs-41-trade.html": {
-  "h": "c7143e80b2101abc",
-  "d": "2026-12-04"
+  "h": "78fa749f168edadf",
+  "d": "2026-12-06"
  },
  "customs-42-trade.html": {
-  "h": "dca35672bfcf8c30",
-  "d": "2026-12-04"
+  "h": "9de5b2d17350f4e0",
+  "d": "2026-12-06"
  },
  "customs-43-trade.html": {
-  "h": "cf0afdeca2fe246f",
-  "d": "2026-12-05"
+  "h": "32423bbebb4ad30a",
+  "d": "2026-12-06"
  },
  "customs-39-tax.html": {
   "h": "8556c7ed5834c4ae",
@@ -5275,8 +5459,8 @@
   "d": "2026-11-25"
  },
  "heritage-44-law.html": {
-  "h": "8e7654b66db510c4",
-  "d": "2026-11-25"
+  "h": "bade1516f872cac5",
+  "d": "2026-12-06"
  },
  "heritage-40-arch.html": {
   "h": "be8f192d09706722",
@@ -5295,8 +5479,8 @@
   "d": "2026-11-25"
  },
  "heritage-44-arch.html": {
-  "h": "d902794a3daa345d",
-  "d": "2026-11-25"
+  "h": "9e35fa16db33f9c0",
+  "d": "2026-12-06"
  },
  "heritage-40-chem.html": {
   "h": "86d5f7a257a896b1",
@@ -5315,8 +5499,8 @@
   "d": "2026-11-25"
  },
  "heritage-44-chem.html": {
-  "h": "e6d4cce1fce4483b",
-  "d": "2026-11-25"
+  "h": "5628ebdb26c2a854",
+  "d": "2026-12-06"
  },
  "heritage-40-soil.html": {
   "h": "afc3ed627504d7a7",
@@ -5335,8 +5519,8 @@
   "d": "2026-11-25"
  },
  "heritage-44-soil.html": {
-  "h": "db80fa946f21417c",
-  "d": "2026-11-25"
+  "h": "8bc5cdd6b2e5434f",
+  "d": "2026-12-06"
  },
  "heritage-40-land.html": {
   "h": "f09e9535ca317041",
@@ -5355,8 +5539,8 @@
   "d": "2026-11-25"
  },
  "heritage-44-land.html": {
-  "h": "2cad05a754273cc9",
-  "d": "2026-11-25"
+  "h": "c3e4cef48237f8dd",
+  "d": "2026-12-06"
  },
  "isafety-12-law.html": {
   "h": "ab5bc14f70126609",
@@ -5424,28 +5608,28 @@
   "d": "2026-11-25"
  },
  "agriqual-19-law.html": {
-  "h": "2bcf0b3bdbe97ffa",
-  "d": "2026-11-24"
+  "h": "3b894e63a455edb0",
+  "d": "2026-12-06"
  },
  "agriqual-20-law.html": {
-  "h": "c27bc0a1950aa6d7",
-  "d": "2026-11-24"
+  "h": "294d35b9c3ade4be",
+  "d": "2026-12-06"
  },
  "agriqual-21-law.html": {
-  "h": "8019e9c8cb399f63",
-  "d": "2026-11-24"
+  "h": "8df681a5dc315a3e",
+  "d": "2026-12-06"
  },
  "agriqual-22-law.html": {
-  "h": "0b9242d33c4a2daa",
-  "d": "2026-11-24"
+  "h": "f2d7cd76befb5a9c",
+  "d": "2026-12-06"
  },
  "agriqual-23-law.html": {
-  "h": "04ad4101156e163a",
-  "d": "2026-11-24"
+  "h": "41a181a1dd5fb93d",
+  "d": "2026-12-06"
  },
  "agriqual-19-hort.html": {
-  "h": "09c838f951c5f499",
-  "d": "2026-11-24"
+  "h": "f8e136e6f16fbf19",
+  "d": "2026-12-06"
  },
  "agriqual-20-hort.html": {
   "h": "f7b2786c843dce7e",
