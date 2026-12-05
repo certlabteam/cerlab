@@ -2090,3 +2090,5 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 .jt-st .jt-gv{color:#B45309}
 .jt-gv{color:#B45309}
 .eo-oko{font-weight:400;color:#5C5C58}
+/* [12-05 크리스 「너무 커」] 지문 창에 띄운 그림 지문은 창 폭에 맞춘다 */
+.jr-sheet-bd img{display:block;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;transform:none!important}
