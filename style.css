@@ -1403,7 +1403,7 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .jaryo .mk{color:inherit;font-weight:inherit;cursor:default}   /* 원문자만으로 충분 — 음영 뺌(크리스 2026-10-17) */
 .jaryo .mk.mk-flash{animation:mkFlash 1.4s ease-out}
 @keyframes mkFlash{0%,40%{background:#FDE68A;border-radius:4px;box-shadow:0 0 0 4px rgba(245,158,11,.35)}100%{background:transparent;box-shadow:none}}
-.jr-fab{position:fixed;right:16px;bottom:104px;z-index:60;padding:8px 14px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-size:14px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.jr-fab{position:fixed;right:16px;bottom:104px;z-index:60;padding:12px 20px;min-height:48px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-size:16px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.14)}
 .jr-sheet{position:fixed;inset:0;z-index:70;display:none}
 .jr-sheet.on{display:block}
 .jr-sheet-bg{position:absolute;inset:0;background:rgba(15,23,42,.35)}
@@ -1414,6 +1414,8 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 /* [2026-12-05] 정답 본 뒤 지문 창 — 문장마다 원문·직독직해·해석, 창은 화면 절반 */
 .jr-sheet.tr .jr-sheet-pn{height:50vh;max-height:50vh}
 .jr-trv{white-space:normal}
+/* [2026-12-05] 노란 상자 앞 「예)」 글자는 모든 곳에서 뺀다 — 예시가 아니라 자세한 설명일 때가 많다(크리스 「색깔만 바꿔서 영역으로 표시만」) */
+.eo-ex .eo-ex-ti{display:none!important}
 .jr-trv .mk{color:#B45309;font-weight:800}
 .jr-trv .jt-st{padding:12px 0;border-bottom:1px dashed #E2E8F0}
 .jr-trv .jt-st:first-child{padding-top:2px}.jr-trv .jt-st:last-child{border-bottom:0}

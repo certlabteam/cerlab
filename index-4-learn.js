@@ -2248,6 +2248,9 @@ function mqToggleGuess(qid){
     if(io){ io.disconnect(); io=null; }
     ensure(); sheet.classList.remove('on');
     if(!j || (j.textContent||'').length<300 || typeof IntersectionObserver==='undefined'){ btn.style.display='none'; return; }
+    var _tr=ex && [].slice.call(document.querySelectorAll('.exp .jr-tr')).some(function(x){ return !x.closest('.mq-hold'); });
+    btn.textContent=_tr?'📖 직독직해':'📄 지문';   // [2026-12-05] 직독직해가 있으면 단추 이름도 「직독직해」(크리스)
+    sheet.querySelector('.jr-sheet-hd').textContent=(_tr?'직독직해':'지문')+' · 눌러서 닫기 ▾';
     if(ex){ btn.style.display=''; return; }   // [2026-12-05] 정답을 본 뒤에는 지문 단추를 늘 띄운다 — 해설을 읽으며 지문을 다시 열어 본다(크리스 「정답 보기 눌렀을 때 지문 버튼은 계속 둥둥 떠있게」 customs2026_trade_004)
     // 위쪽 고정 머리(문제 칸) 밑에 깔린 부분은 안 보이는 것으로 친다 — 그만큼 위를 깎고 잰다
     var hd=document.querySelector('.exam-sticky'), top=hd?Math.round(hd.getBoundingClientRect().height):0;
