@@ -1957,10 +1957,12 @@ function renderMcqExam(root){
     var isCV=!comboOK && isComboVariant(q);   // 조합 변형형(정답 묶음 1개만)
     var blankStmts=(!comboOK && !isCV)?(function(){ var _b=parseBlankStmts(q.q); if(_b.length<2 && q.jaryo) _b=parseBlankStmts(q.jaryo); return _b; })():[];
     if(blankStmts.length && (q.opts||[]).length && q.opts.every(function(o){ return (String(o||'').match(/(?:^|[\s,，\/·])\(?[ㄱ-ㅎ]\)?\s*[:：]/g)||[]).length===1; })) blankStmts=[];   // [2026-12-05] 보기마다 빈칸 하나(「ㄱ: foreign currency」)면 짝맞추기가 아니다 — 번호 붙은 보기별 해설로 그린다(크리스 「선지 번호 1,2,3,4,5는 어디 갔냐」 customs2026_trade_018)   // 괄호빈칸 짝맞추기 — [2026-10-19] 빈칸이 자료 상자(jaryo)에 있으면 거기서 찾는다(호텔관리사 h21_16 · 빈칸 해설이 선지 1·2번 자리에 붙었다)
-    var _apairs=(!comboOK && !isCountType(q) && !(blankStmts.length>=2 && oFilled===blankStmts.length)) ? _assignPairs(q) : null;
+    /* [2026-12-07] 「몇 개」 문항에서 ○ 진술이 발문이 아니라 자료(jaryo)에 있으면 그 진술마다 판정·해설을 붙인다 — 진술 해설이 선지(2개·3개…) 밑에 붙었다(크리스 「각 지문 문장 하나하나가 범칙행위다 아니다 판단하고 최종 그래서 숫자가 몇개다 이렇게 결론이 나야지」 taxacc_2023_taxlaw_008) */
+    var _cntJ=!isCountType(q) && /몇\s*개/.test(String(q.q||'')) && (String(q.jaryo||'').match(/○/g)||[]).length>=2 && (String(q.jaryo||'').match(/○/g)||[]).length===oFilled;
+    var _apairs=(!comboOK && !isCountType(q) && !_cntJ && !(blankStmts.length>=2 && oFilled===blankStmts.length)) ? _assignPairs(q) : null;
     var _asegs=_apairs ? _splitExpByMarker(oArr[(ansArr(q.ans)[0]||1)-1]||'', _apairs.map(function(p){return p.k;})) : null;
-    if(isCountType(q)){
-      var cStmts=splitCountStmts(q.q).stmts;
+    if(isCountType(q) || _cntJ){
+      var cStmts=splitCountStmts(_cntJ ? String(q.jaryo).replace(/<br\s*\/?>/gi,'\n') : q.q).stmts;
       body+='<div class="exp-opts">'+cStmts.map(function(t,i){
         var raw=oArr[i]||'';
         var sv=splitVerdict(stripRepeatedOpt(raw, t));
