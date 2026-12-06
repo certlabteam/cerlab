@@ -1973,7 +1973,7 @@ function renderMcqExam(root){
       }).join('')+'</div>';
       var trueCount=cStmts.reduce(function(acc,t,i){ var sv2=splitVerdict(oArr[i]||''); return acc+(verdictIsO(sv2.v)===true?1:0); },0);
       var ansOpt=(q.opts&&q.opts[ansN[0]-1])||'';
-      body+='<div class="exp-opts" style="margin-top:4px"><div class="eo" style="padding-top:10px;border-top:1px dashed #E2E8F0"><div class="eo-q">'+(/해당하는\s*것|해당되는\s*것/.test(String(q.q||''))?'해당하는 것 ':'옳은 것 ')+trueCount+'개 → 정답 '+(ansN[0])+'번'+(ansOpt?'('+rm(ansOpt,q)+')':'')+'</div></div></div>';
+      body+='<div class="exp-opts" style="margin-top:4px"><div class="eo" style="padding-top:10px;border-top:1px dashed #E2E8F0"><div class="eo-q">'+((/해당하는\s*것|해당되는\s*것/.test(String(q.q||'')) || (_cntJ && !/옳/.test(String(q.q||''))))?'해당하는 것 ':'옳은 것 ')   /* [2026-12-07] 자료 ○ 몇 개 문항은 「옳은」이 없으면 「해당하는 것」(범칙행위 등) */+trueCount+'개 → 정답 '+(ansN[0])+'번'+(ansOpt?'('+rm(ansOpt,q)+')':'')+'</div></div></div>';
     } else if(comboOK){
       // 콤보: ㄱㄴㄷㄹ 지문별 펼침 (exp.o는 지문 순서). 정답 지문에 ✅, 맨 아래 정답 보기 조합 줄.
       var ansLabels=ansN.map(function(n){ return (q.opts&&q.opts[n-1])?q.opts[n-1]:''; }).join(' ');  // 정답 보기에 포함된 지문 마커
