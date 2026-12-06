@@ -553,9 +553,11 @@ function grpResolve(ref){
   return '';
 }
 // 문항 exp.grp(문자열/배열) → 그래프 블록. 표 뒤·개념 앞.
-function grpBlockHTML(q){
+function grpBlockHTML(q, cardsShown){
   var gr=q&&q.exp&&q.exp.grp; var list=gr?(Array.isArray(gr)?gr.slice():[gr]):[];
-  _conceptChain(q,'grp').forEach(function(r){ list.push(r); });
+  var _ch=_conceptChain(q,'grp');
+  if(cardsShown){ list=list.filter(function(r){ return _ch.indexOf(r)<0; }); }   // [2026-12-06] 개념 카드 안에 이미 그린 사진은 빼기
+  else _ch.forEach(function(r){ list.push(r); });
   if(!list.length) return '';
   var seen={},uniq=[]; list.forEach(function(r){ var k=(typeof r==='string')?r:JSON.stringify(r); if(!seen[k]){seen[k]=1;uniq.push(r);} });
   return uniq.map(grpResolve).filter(Boolean).join('');

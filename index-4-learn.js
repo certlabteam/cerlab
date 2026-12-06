@@ -1154,7 +1154,7 @@ function _conceptCards(q){
   var e=q&&q.exp; if(!e) return [];
   if(Array.isArray(e.cpt) && e.cpt.length){
     var out=[];
-    e.cpt.forEach(function(r){ var c=cptResolve(r); if(c&&Array.isArray(c.cards)) c.cards.forEach(function(cd){ out.push(cd); }); });
+    e.cpt.forEach(function(r){ var c=cptResolve(r); if(c&&Array.isArray(c.cards)) c.cards.forEach(function(cd,k){ /* [2026-12-06] 개념에 걸린 사진(grp)은 그 개념 마지막 카드의 설명·예시 밑에 — 크리스 「이미지는 해당 개념 설명, 상세 설명 밑에 이미지가 들어가야지」 */ out.push((k===c.cards.length-1 && c.grp && (!Array.isArray(c.grp)||c.grp.length)) ? Object.assign({}, cd, {_grp:c.grp}) : cd); }); });
     if(out.length) return out;
   }
   return Array.isArray(e.c)?e.c:[];
@@ -1605,10 +1605,11 @@ function renderSaExam(root, q, qs, pct, examName, examSet){
         var row='<div class="concept-row"><div style="font-weight:500;color:#0C447C;margin-bottom:6px">'+rm(it.t,q)+'</div>'+(it.d?'<div>'+rm(it.d,q)+'</div>':'')+_ccImg(it)+'</div>';
         if(it.cx && String(it.cx).trim()) row+='<div class="cc-ex">'+rm(String(it.cx).trim(),q)+'</div>';
         if(it.ex && String(it.ex).trim()) row+='<div class="cc-ex">'+rm(String(it.ex).trim(),q)+'</div>';
+        if(it._grp) row+=(Array.isArray(it._grp)?it._grp:[it._grp]).map(grpResolve).filter(Boolean).join('');   // [2026-12-06] 개념 사진은 그 개념 밑
         return row;
       }).join('')+'</div>';
     }
-    body+=grpBlockHTML(q);   // 개념 뒤 → 그래프
+    body+=grpBlockHTML(q, _cc.length>0);   // 개념 뒤 → 그래프 (개념 사진은 카드 안)
     body+=itvBlockHTML(q);   // 개념 뒤 → 인터랙티브
     body+=tblBlockHTML(q);   // → 표 (해설 순서: 암기코드→개념→그래프→표)
     expHTML='<div class="exp"><div class="exp-note-hd">\uD559\uC2B5 \uB178\uD2B8</div><div class="exp-hd"><span class="exp-ti">\uD574\uC124</span><span class="exp-st" style="color:'+statusCol+'">'+statusTxt+' \u00B7 '+g.n+'/'+g.m+' \uC815\uB2F5</span></div>'+body+'</div>';
@@ -2132,6 +2133,7 @@ function renderMcqExam(root){
         if(it.cx && String(it.cx).trim()) row+='<div class="cc-ex">'+rm(String(it.cx).trim(),q)+'</div>';
         else if(mqCert==='bodybuilding' && it.exd && String(it.exd).trim()) row+='<div class="cc-exd"><img class="mq-ico" src="icons/bulb.png" loading="lazy" alt=""> '+rm(String(it.exd).trim(),q)+'</div>';
         if(it.ex && String(it.ex).trim()) row+='<div class="cc-ex">'+rm(String(it.ex).trim(),q)+'</div>';
+        if(it._grp) row+=(Array.isArray(it._grp)?it._grp:[it._grp]).map(grpResolve).filter(Boolean).join('');   // [2026-12-06] 개념 사진은 그 개념 밑
         // 🤖 이 개념 AI 심화설명 (같은 크레딧 지갑) — 복사버튼은 타이틀 우측으로 이동(2026-07-17)
         _aiCards.push({ t:String(it.t||''), text:[it.t,it.d,it.cx,it.ex].filter(function(x){return x&&String(x).trim();}).join('\n') });
         return row;
@@ -2139,7 +2141,7 @@ function renderMcqExam(root){
       +'</div>';
       aiExpRegister(q.id, { subject:(typeof certLabel==='function'?certLabel(mqCert):mqCert), question:(q.q||''), whole:((q.exp&&q.exp.s?String(q.exp.s)+'\n':'')+_aiCards.map(function(c){return c.text;}).join('\n\n')), cards:_aiCards });
     }
-    body+=grpBlockHTML(q);   // 개념 뒤 → 그래프
+    body+=grpBlockHTML(q, _cc.length>0);   // 개념 뒤 → 그래프 (개념에 걸린 사진은 위 카드 안에 이미 그림)
     body+=itvBlockHTML(q);   // 개념 뒤 → 인터랙티브
     body+=tblBlockHTML(q);   // → 표 (해설 순서: 암기코드→개념→그래프→표)
     if(_cc.length) body+=_aiAskWidget(q.id);   /* [MOVE 2026-07-17] AI 해설을 개념·개념해설표 다음 맨 아래로 */
