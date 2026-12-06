@@ -1384,11 +1384,12 @@ function markComboStmts(scope, addOX){
       return '<div class="jr-stmt"'+_dotFix+'>'+(labHTML?labHTML+'<span class="jr-stmt-t">'+body+'</span>':'<span class="jr-stmt-t">'+inner+'</span>')+ox+'</div>';
     }
     var html=el.innerHTML;
-    var hasTag=/<(?!br\s*\/?>)[a-zA-Z]/.test(html);   // <br> 외 태그(이미지·표 등) 포함 여부
+    var hasTag=/<(?!br\s*\/?>|wbr\s*\/?>)[a-zA-Z]/.test(html);   // <br> 외 태그(이미지·표 등) 포함 여부 — [2026-12-06] <wbr>(가운뎃점 줄바꿈 자리)는 태그로 치지 않는다: 세무사 자료가 통째로 ㄱ 한 진술이 됐다(크리스 「ㄱㄴㄷㄹ 위아래 정렬 안 맞네」 taxacc_2022_taxlaw_002)
     if(hasTag){
       // 태그 섞인 자료: 기존 줄 기준 처리(안전)
       var mk=/^\s*([\u3131-\u3141])[.\s·)\]]/;
       /* [2026-10-18] 한 줄에 「ㄱ. … ㄴ. … ㄷ. …」 가 이어 붙은 자료는 줄이 하나라 통째로 한 진술이 됐다 — 마커 앞에서 줄을 나눈다(크리스 「문제보기 ㄱㄴㄷ각 개행」 re2 publiclaw23_10). */
+      html=html.replace(/<br\s*\/?>\s*(?=[\u3131-\u314E][.\s\u00b7)\]])/gi, '\n');   // [2026-12-06] <br> 뒤 ㄱ.~ㅎ. 도 진술 줄로(세무사 자료는 <br> 로 나눔)
       html=html.replace(/([^\n])\s+([\u3131-\u3141])\.(?=\s)/g, '$1\n$2.');
       var lines=html.split(/\r?\n/);
       /* [2026-11-13 크리스 「Ox체크가 그 선지 우측에 있어야지」] 「• 혜인 씨에게 ㉠ 무정타 …」처럼 원문자 마커가 줄 가운데 하나씩 든 자료 —
