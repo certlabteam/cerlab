@@ -538,7 +538,17 @@ function grpSanitizeSvg(svg){
 }
 function grpRenderOne(g){
   /* [2026-10-18] 그래프 「읽는 법」은 그림(SVG) 안 9.5px 글이라 폰에서 너무 작았다 — g.note 가 있으면 그림 밖 글(문제 글씨 크기)로 그린다(크리스 「그래프 읽는법 글씨 너무 작아」) */
-  if(g && g.svg && String(g.svg).indexOf('<svg')>=0) return '<div class="grp-box">'+grpSanitizeSvg(g.svg)+(g.note?'<div class="cc-ex grp-note">'+tblEsc(String(g.note)).split(String.fromCharCode(10)).join('<br>')+'</div>':'')+'</div>';
+  if(g && g.svg && String(g.svg).indexOf('<svg')>=0){
+    /* [2026-12-11] 사진 그래프는 note 의 「사진:」부터를 출처로 떼어 ⓘ 단추 안에 접는다(크리스 「누르면 펼쳐진다든지」) */
+    var svg=grpSanitizeSvg(g.svg), note=String(g.note||''), photo=note.match(/사진(?:\s*출처)?:/);
+    if(!photo) return '<div class="grp-box">'+svg+(g.note?'<div class="cc-ex grp-note">'+tblEsc(note).split(String.fromCharCode(10)).join('<br>')+'</div>':'')+'</div>';
+    var desc=note.slice(0,photo.index).trim();
+    var credit=photo[0]+' '+note.slice(photo.index+photo[0].length).trim().replace(/\s+(?=(?:출처|라이선스):)/g,'\n');
+    var safe=tblEsc(credit).replace(/https?:\/\/[^\s<>"']*[^\s<>"'.,;)]/g,function(url){ return '<a href="'+url+'" target="_blank" rel="noopener">'+url+'</a>'; }).replace(/\r?\n/g,'<br>');
+    return '<div class="grp-box grp-photo">'+svg+'<button type="button" class="grp-source-btn" aria-label="사진 출처" aria-expanded="false" onclick="var s=this.parentNode.nextElementSibling;s.hidden=!s.hidden;this.setAttribute(\'aria-expanded\',String(!s.hidden))">ⓘ</button></div>'
+      +'<div class="grp-source" hidden>'+safe+'</div>'
+      +(desc?'<div class="cc-ex grp-note">'+tblEsc(desc).split(String.fromCharCode(10)).join('<br>')+'</div>':'');
+  }
   return '';   // 파라미터형(type/params)은 렌더러 추후 — 지금은 표시 안 함
 }
 // "grp://id" → 그래프 HTML. 객체(svg 포함)면 인라인. 깨진 참조는 로드 완료 후에만 ⚠️.

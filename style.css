@@ -501,6 +501,12 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .tbl-broken{color:#A32D2D;font-size:14px;font-weight:700;background:#FBF6F5;border:1px solid #F1D9A8;border-radius:8px;padding:8px 10px;margin:8px 0}
 .grp-box{margin:8px 0;text-align:center}
 .grp-box svg{max-width:100%;height:auto}
+.grp-photo{position:relative}
+.grp-source-btn{position:absolute;right:8px;bottom:8px;width:28px;height:28px;padding:0;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.grp-source{margin:8px 0;padding:8px 12px;border-radius:8px;background:#F4F6F8;color:#64748B;font-size:12px;line-height:1.6;text-align:left;word-break:break-all}
+.grp-source[hidden]{display:none}
+.grp-source a{color:inherit;text-decoration:underline}
+.grp-source + .grp-note{margin:8px 0 4px;text-align:left}
 #mcqView .oximg{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px;padding:10px 12px;background:#F8FAFC;border:1px dashed #D7DEE7;border-radius:12px}
 #mcqView .oximg-hd{flex-basis:100%;font-size:12px;font-weight:800;color:#64748B;margin-bottom:2px}
 #mcqView .oxg{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #E7ECF1;border-radius:8px;padding:4px 6px}
