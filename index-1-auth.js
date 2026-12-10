@@ -447,6 +447,26 @@ if (firebaseReady) {
  * 선언이 여기 있는 까닭: shell 이 auth 보다 뒤에 실려서, 저기 두면 담아 둔 값을 덮어쓴다. */
 var _srvLastCert = null;
 
+function clSignupSource(referredBy) {
+  var source = null;
+  try {
+    var match = document.cookie.match(/(?:^|;\s*)cl_src=([^;]*)/);
+    if (match) source = JSON.parse(decodeURIComponent(match[1]));
+  } catch(_) {}
+  if (!source || typeof source !== 'object' || Array.isArray(source)) {
+    var ua = navigator.userAgent || '';
+    source = {a:/CertlabiOS/.test(ua) ? 'ios' : /Android/i.test(ua) ? 'android' : 'web'};
+  }
+  var clean = {};
+  ['r','s','m','c','p','a','i'].forEach(function(key){
+    if (typeof source[key] === 'string') clean[key] = Array.from(source[key]).slice(0,80).join('');
+  });
+  if (referredBy) clean.i = Array.from(referredBy).slice(0,80).join('');
+  if (clean.i) clean.invite = true;
+  clean.at = firebase.firestore.FieldValue.serverTimestamp();
+  return clean;
+}
+
 // ===== 사용자 플랜 로드 =====
 async function loadUserPlan(user) {
   try {
@@ -461,6 +481,8 @@ async function loadUserPlan(user) {
       try { const pr = localStorage.getItem('pendingRef'); if (pr) referredBy = pr; } catch(_){}
       await fbFunctions.httpsCallable('initializeMember')({ requestId:_newRequestId(),
         signupCert:(typeof activeCert!=='undefined' ? (activeCert||null) : null) });
+      try { await ref.update({ signupSource:clSignupSource(referredBy) }); }
+      catch(e) { console.warn('가입 유입 경로 저장 안 됨:', e && e.message); }
       let refBonus = 0;
       if (referredBy) {
         try {

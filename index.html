@@ -6,6 +6,32 @@
 <meta name="google-adsense-account" content="ca-pub-1127528011602360"><!-- 11-17 애드센스 사이트 확인(다매와 같은 계정) -->
 <meta name="naver-site-verification" content="b0c8051f34afc49ab3bbe1f95955181cf9fdc615" />
 <meta name="google-site-verification" content="LQQCOeoEz2XvqNfY0Lmx0vGuf0gaS8iiyjxbZjIHorY" />
+<script>
+/* 첫 방문 유입 정보는 가입 전 한 번만 기록한다. */
+(function(){
+  if (/(?:^|;\s*)cl_src=/.test(document.cookie)) return;
+  try {
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch(_) {}
+    var query = new URLSearchParams(location.search);
+    var src = {r:ref, s:query.get('utm_source')||'', m:query.get('utm_medium')||'',
+      c:query.get('utm_campaign')||'', p:location.pathname,
+      a:document.referrer && /^android-app:\/\/kr\.certlab\.app(?:\/|$)/.test(document.referrer) ? 'twa' :
+        /CertlabiOS/.test(navigator.userAgent || '') ? 'ios' : 'web'};
+    var invite = query.get('ref') || '';
+    if (invite) { src.i = invite.trim().toUpperCase(); src.invite = true; }
+    Object.keys(src).forEach(function(key){ if (typeof src[key] === 'string') src[key] = Array.from(src[key]).slice(0,80).join(''); });
+    var value = encodeURIComponent(JSON.stringify(src));
+    while (value.length > 300) {
+      var key = ['r','s','m','c','p','i'].sort(function(x,y){ return (src[y]||'').length - (src[x]||'').length; })[0];
+      if (!src[key]) break;
+      src[key] = Array.from(src[key]).slice(0,-1).join('');
+      value = encodeURIComponent(JSON.stringify(src));
+    }
+    document.cookie = 'cl_src=' + value + '; Max-Age=2592000; Path=/; SameSite=Lax; Secure';
+  } catch(_) {}
+})();
+</script>
 <!-- Google Analytics (GA4) -->
 <script>/* [2026-10-29] 분석 코드는 페이지가 뜬 뒤 받는다 — 느린 망에서 앱 코드와 같이 받아 링크가 늦게 열렸다 */window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-RPZRZQ779J';document.head.appendChild(s);},1500);});</script>
 <!-- Microsoft Clarity (2026-12-01 · 엄격 가림 · GA 처럼 뜬 뒤에 받는다) -->
@@ -896,7 +922,7 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
 <script defer src="https://www.gstatic.com/firebasejs/12.15.0/firebase-storage-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-check-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/12.15.0/firebase-messaging-compat.js"></script>
-<script defer src="index-1-auth.js?v=c7d2f685"></script>
+<script defer src="index-1-auth.js?v=208424de"></script>
 <script defer src="index-2-engine.js?v=6ad262df"></script>
 <!-- [2026-08-05] 인터랙티브 전체 템플릿(T_cvp·T_eps·T_risk_return 등 16종).
      엔진의 itv 구역을 통째로 덮어쓰는 상위호환 모듈이라 반드시 index-2-engine.js 뒤에 온다. -->
