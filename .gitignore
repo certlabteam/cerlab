@@ -8,3 +8,4 @@ certlab_loop_runner.ps1
 .claude/*
 !.claude/agents/
 /_시안/
+seo-src/_noindex_report.json
