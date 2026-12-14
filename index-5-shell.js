@@ -1858,15 +1858,40 @@ function mpRenderHome(){
     + _mpRow('내가 쓴 글', '', 'mpShowMyPosts()', 'go')
     + _mpRow('내가 쓴 댓글', '', 'mpShowMyComments()', 'go')
     + (bn ? _mpRow('닉네임', cmEsc(bn)+' · 변경 불가', '', 'still') : _mpRow('닉네임', '설정하기', 'mpChangeNick()', 'go'))
+    + '<div class="mp-alert-group">기본 알림</div>'
     /* [2026-10-13 크리스] 복습 알림 — 끄면 userData.pushOff=true(서버 runReviewPush 가 건너뜀) · 브라우저 권한은 안 건드린다 */
     + '<div class="my-row-static my-push"><span>복습 알림<small>복습할 때가 된 문제를 알려 드려요</small></span>'
     +   '<button type="button" class="dg-switch" id="mpPushSw" onclick="mpTogglePush()"><i class="dg-switch-knob"></i><span id="mpPushState">확인 중…</span></button></div>'
+    + '<div class="mp-alert-group">마케팅 알림</div>'
+    + '<div class="my-row-static my-push"><span>이벤트·할인 소식(메일·푸시)<small id="mpAdDate"></small></span>'
+    +   '<button type="button" class="dg-switch" id="mpAdSw" onclick="mpToggleAd()"><i class="dg-switch-knob"></i><span id="mpAdState">꺼짐</span></button></div>'
+    + '<div class="mp-alert-note">밤 9시~아침 8시엔 마케팅 알림을 보내지 않아요.</div>'
     + ((_isApp || (typeof CL_IOS_APP!=='undefined' && CL_IOS_APP)) ? _mpRow('앱', '앱으로 쓰는 중 ✓', '', 'still')
               : _mpRow(_isAnd ? '앱 설치하기' : '홈 화면에 추가', _isAnd ? '앱 첫 로그인 혜택 9,900P' : '', 'addToHome(event)', 'go'))
     + _mpRow('개인/보안', '', 'mpShowSecurity()', 'go')   // 2026-11-07 크리스 — 회원 탈퇴는 개인/보안 안으로
     + _mpRow('로그아웃', '', 'signOut()', '')
     +'</nav>';
-  mpPushStateLoad();
+  mpPushStateLoad(); mpAdShow();
+}
+function mpAdShow(){
+  var d=window._cmUserDoc||{}, c=d.mailConsent||{}, on=c.ad===true && !(d.mailOptOut||{}).ad;
+  var sw=document.getElementById('mpAdSw'), st=document.getElementById('mpAdState'), dt=document.getElementById('mpAdDate');
+  if(sw) sw.classList.toggle('on', on);
+  if(st) st.textContent=on?'켜짐':'꺼짐';
+  if(dt){ var at=c.adAt && (typeof c.adAt.toDate==='function'?c.adAt.toDate():new Date(c.adAt));
+    dt.textContent=at && !isNaN(at.getTime()) ? new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(at).replace(/-/g,'.')+' '+(on?'동의':'철회') : ''; }
+}
+async function mpToggleAd(){
+  if(!currentUser) return;
+  var sw=document.getElementById('mpAdSw'); if(sw && sw.disabled) return;
+  var d=window._cmUserDoc||{}, on=(d.mailConsent||{}).ad===true && !(d.mailOptOut||{}).ad;
+  if(sw) sw.disabled=true;
+  try{
+    var ref=db.collection('users').doc(currentUser.uid);
+    await ref.update({'mailConsent.ad':!on,'mailConsent.adAt':firebase.firestore.FieldValue.serverTimestamp(),'mailOptOut.ad':on});
+    var snap=await ref.get(); window._cmUserDoc=snap.data()||{}; mpAdShow();
+  }catch(e){ alert('저장하지 못했어요. 잠시 후 다시 눌러 주세요.'); }
+  finally{ if(sw) sw.disabled=false; }
 }
 function mpShowInvite(){
   var box=document.getElementById('mpBody'); if(!box) return;

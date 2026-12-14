@@ -506,11 +506,19 @@ async function loadUserPlan(user) {
       window._aiCredits = { grade:0, explain:0 };
       window._aiCreditLots = { grade:[], explain:[] };
       userJoinedAt = { seconds: Math.floor(Date.now()/1000) };   // 방금 만든 문서 = 오늘 가입 → 첫날 몰아주기
-      userEnt = ent; syncPlanMirror(); updateAuthBar(); showWelcomePopup(); loadUserData();
+      userEnt = ent; syncPlanMirror(); updateAuthBar(); _marketingConsentUid = user.uid;
+      try{ localStorage.setItem('marketingConsentPending_'+user.uid,'1'); }catch(_){}
+      showWelcomePopup(); loadUserData();
       if(typeof pwaSignupBanner==='function') pwaSignupBanner();
       return;
     }
     const data = doc.data();
+    try{
+      if(localStorage.getItem('marketingConsentPending_'+user.uid)==='1'){
+        if(data.mailConsent && data.mailConsent.adAt) localStorage.removeItem('marketingConsentPending_'+user.uid);
+        else { _marketingConsentUid=user.uid; document.getElementById('marketingConsentPopup').classList.remove('hidden'); }
+      }
+    }catch(_){}
     userJoinedAt = data.createdAt || null;   // 첫날 몰아주기 판정용
     /* [2026-09-01] 마지막으로 보던 시험을 서버에서 꺼내 둔다 (routeAfterAuth 가 쓴다).
      * localStorage 는 그 브라우저 안에서만 살아서, 폰을 바꾸거나 기록을 지우면
@@ -1264,7 +1272,29 @@ function showLoginPopup(mode='default') {
     }
   }catch(_){}
 }
-function hideLoginPopup() { document.getElementById('loginPopup').classList.add('hidden'); }
+var _marketingConsentUid = null;
+function hideLoginPopup() {
+  var popup=document.getElementById('loginPopup');
+  var welcome=popup.classList.contains('welcome-mode');
+  popup.classList.add('hidden');
+  if(welcome && _marketingConsentUid===currentUser?.uid) document.getElementById('marketingConsentPopup').classList.remove('hidden');
+}
+async function saveMarketingConsent(allow) {
+  if(!currentUser || _marketingConsentUid!==currentUser.uid) return;
+  var popup=document.getElementById('marketingConsentPopup');
+  var buttons=popup.querySelectorAll('button'); buttons.forEach(function(b){ b.disabled=true; });
+  try {
+    await db.collection('users').doc(currentUser.uid).update({
+      'mailConsent.ad':allow,
+      'mailConsent.adAt':firebase.firestore.FieldValue.serverTimestamp(),
+      'mailOptOut.ad':!allow
+    });
+    _marketingConsentUid=null;
+    try{ localStorage.removeItem('marketingConsentPending_'+currentUser.uid); }catch(_){}
+    popup.classList.add('hidden');
+  } catch(e) { alert('저장하지 못했어요. 잠시 후 다시 눌러 주세요.'); }
+  finally { buttons.forEach(function(b){ b.disabled=false; }); }
+}
 
 // ===== 회원 탈퇴 · 계정 삭제 =====
 function showDeletePopup() {
