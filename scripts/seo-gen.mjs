@@ -227,12 +227,10 @@ function markdownGuide(file) {
 }
 
 const EXAM_INFO = JSON.parse(fs.readFileSync(path.join(ROOT, 'seo-src', 'exam-info.json'), 'utf8'));
-const HUB_CSS = '\nbody{color:#191F28;max-width:760px;padding:24px 20px;line-height:1.55;font-variant-numeric:tabular-nums}h1{font-size:26px;line-height:35px;letter-spacing:-.02em;margin:4px 0 12px}h2{font-size:22px;line-height:31px;letter-spacing:-.02em;color:#191F28;margin:0 0 16px}h3{font-size:17px;line-height:25.5px;margin:0 0 6px}p{font-size:17px;line-height:25.5px;margin:0 0 12px}.lead{font-size:15px;line-height:22.5px;color:#6B7684;margin-bottom:20px}.bc{color:#6B7684}.bc a{color:#0C447C}.block{background:#fff;border-radius:16px;padding:24px;margin:24px 0}.block>p:last-child{margin-bottom:0}.muted,.note{font-size:14px;line-height:21px;color:#6B7684}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;line-height:22.5px;min-width:500px}th,td{text-align:left;padding:12px 10px;vertical-align:top;border-bottom:1px solid #F2F4F6}th{background:#F9FAFB;font-weight:600;color:#4E5968;white-space:nowrap}td a{font-weight:600}.cta{min-height:48px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:16px;padding:12px 20px;margin:4px 0 12px}.faq-item{padding:16px 0}.faq-item+.faq-item{border-top:1px solid #F2F4F6}.faq-item p{margin:0;color:#4E5968}.source{font-size:13px;line-height:19.5px;color:#6B7684;margin-top:16px}.source a{font-size:inherit}@media(max-width:560px){body{padding:20px}.block{padding:20px;margin:20px 0}h1{font-size:22px;line-height:31px}h2{font-size:20px;line-height:29px}table{font-size:14px}}\n';
-const officialNotice = cert => /^(gov9|heritage|koreanhistory|klat|nscacpt|sport2|bodybuilding|hesm)/.test(cert) ? '시행 기관 공고 확인' : '큐넷 공고 확인';
+const HUB_CSS = '\nbody{color:#191F28;max-width:760px;padding:24px 20px;line-height:1.55;font-variant-numeric:tabular-nums}h1{font-size:26px;line-height:35px;letter-spacing:-.02em;margin:4px 0 12px}h2{font-size:22px;line-height:31px;letter-spacing:-.02em;color:#191F28;margin:0 0 16px}h3{font-size:17px;line-height:25.5px;margin:0 0 6px}p{font-size:17px;line-height:25.5px;margin:0 0 12px}.lead{font-size:15px;line-height:22.5px;color:#6B7684;margin-bottom:20px}.bc{color:#6B7684}.bc a{color:#0C447C}.block{background:#fff;border-radius:16px;padding:24px;margin:24px 0}.block>p:last-child{margin-bottom:0}.muted,.note{font-size:14px;line-height:21px;color:#6B7684}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;line-height:22.5px;min-width:500px}th,td{text-align:left;padding:12px 10px;vertical-align:top;border-bottom:1px solid #F2F4F6}th{background:#F9FAFB;font-weight:600;color:#4E5968;white-space:nowrap}td a{font-weight:600}.cta{min-height:48px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:16px;padding:12px 20px;margin:4px 0 12px}.faq-item{padding:16px 0}.faq-item+.faq-item{border-top:1px solid #F2F4F6}.faq-item p{margin:0;color:#4E5968}.source{font-size:13px;line-height:19.5px;color:#6B7684;margin-top:16px}.source a{font-size:inherit}.concept-list{list-style:none;padding:0;margin:0}.concept-list li{padding:16px 0;border-bottom:1px solid #F2F4F6}.concept-list li:last-child{border:0}.concept-list a{display:inline-block;min-height:44px;padding:10px 0;font-size:14px;font-weight:600}.table-wrap table{min-width:0}.table-wrap th,.table-wrap td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}@media(max-width:560px){body{padding:20px}.block{padding:20px;margin:20px 0}h1{font-size:22px;line-height:31px}h2{font-size:20px;line-height:29px}table{font-size:14px}}\n';
 function expandedHub(cert, fnames, labels, metas, excluded, guides) {
   const base = seoCertHub(cert, fnames, labels);
-  const name = seoCertName(cert), info = EXAM_INFO[cert] || {}, notice = officialNotice(cert);
-  const shown = value => seoEsc(value || notice);
+  const name = seoCertName(cert), info = EXAM_INFO[cert] || {};
   const pageMetas = metas.filter(m => m.cert === cert);
   const rounds = new Map();
   for (const m of pageMetas) {
@@ -248,16 +246,31 @@ function expandedHub(cert, fnames, labels, metas, excluded, guides) {
   const sorted = [...rounds].sort((a, b) => (Number(b[0]) || 0) - (Number(a[0]) || 0));
   const sources = (info['출처'] || []).filter(s => /^https:\/\//.test(s.url || ''));
   const sourceHtml = sources.length ? '<p class="source">출처: ' + sources.map(s => '<a href="' + seoEsc(s.url) + '">' + seoEsc(s['이름']) + '</a>').join(' · ') + ' · 확인 ' + seoEsc(info['확인일'] || '') + '</p>' : '';
-  const subjectRows = (info['과목'] || []).length ? info['과목'] : [...new Map(pageMetas.map(m => [m.sid, { '이름': m.subject, '문항': '', '시간': '' }])).values()];
-  const subjectTable = subjectRows.map(s => '<tr><th scope="row">' + shown(s['이름']) + '</th><td>' + shown(s['문항']) + '</td><td>' + shown(s['시간']) + '</td></tr>').join('');
+  const subjectRows = [...new Map(pageMetas.map(m => [m.sid, { name: m.subject, n: 0, files: new Set() }])).values()];
+  for (const m of pageMetas) { const s = subjectRows.find(x => x.name === m.subject); s.n += m.n; s.files.add(m.fname); }
+  const subjectTable = subjectRows.map(s => '<tr><th scope="row">' + seoEsc(s.name) + '</th><td>' + s.n + '</td><td>' + s.files.size + '</td></tr>').join('');
+  const subjectGuide = subjectRows.map(s => '<li><b>' + seoEsc(s.name) + '</b>은 현재 ' + s.n + '문항을 ' + s.files.size + '쪽에서 볼 수 있습니다. <a href="' + seoEsc([...s.files][0]) + '">첫 문제 쪽 보기</a></li>').join('');
   const rows = sorted.map(([round, row]) => {
     const subjects = [...row.subjects.values()];
     const links = subjects.flatMap(s => s.files.map(f => '<a href="' + f + '">' + seoEsc(s.name) + '</a>' + (excluded.has(f) ? ' <span class="muted">해설 준비 중</span>' : ''))).join(' · ');
     const ready = subjects.flatMap(s => s.files).filter(f => !excluded.has(f)).length;
-    return '<tr><th scope="row">' + seoEsc(round + (round === '회차 미표기' ? '' : '회')) + '</th><td>' + seoEsc(row.year ? row.year + '년' : '연도 확인 중') + '</td><td>' + subjects.map(s => seoEsc(s.name) + ' ' + s.n).join(' · ') + '</td><td>' + ready + '/' + subjects.flatMap(s => s.files).length + '쪽 해설 수록</td><td>' + links + '</td></tr>';
+    return '<tr><th scope="row">' + seoEsc(round + (round === '회차 미표기' ? '' : '회')) + '</th><td>' + (row.year ? seoEsc(row.year + '년') : '') + '</td><td>' + subjects.map(s => seoEsc(s.name) + ' ' + s.n).join(' · ') + '</td><td>' + ready + '/' + subjects.flatMap(s => s.files).length + '쪽 해설 수록</td><td>' + links + '</td></tr>';
   }).join('');
   const recent = info['최근회차'] || {};
-  const recentText = recent['회'] && recent['날짜'] ? '최근 시험은 ' + recent['회'] + '로, ' + recent['날짜'] + '에 치러졌습니다.' + (recent['발표'] ? ' 합격자 발표는 ' + recent['발표'] + '입니다.' : '') : notice + '.';
+  const recentText = recent['회'] && recent['날짜'] ? '최근 시험은 ' + recent['회'] + '로, ' + recent['날짜'] + '에 치러졌습니다.' + (recent['발표'] ? ' 합격자 발표는 ' + recent['발표'] + '입니다.' : '') : '';
+  const concepts = new Map();
+  for (const m of pageMetas) for (const c of m.concepts || []) {
+    const old = concepts.get(c.name) || { count: 0, href: c.href };
+    old.count += c.count; concepts.set(c.name, old);
+  }
+  const topConcepts = [...concepts].filter(([, c]) => c.count > 1).sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0], 'ko')).slice(0, 5);
+  const definitions = new Map();
+  for (const m of pageMetas) for (const d of m.definitions || []) {
+    const old = definitions.get(d.name) || { count: 0, href: d.href };
+    old.count += d.count; definitions.set(d.name, old);
+  }
+  const topDefinitions = [...definitions].slice(0, 5);
+  const featured = topConcepts.length ? topConcepts : topDefinitions.length >= 3 ? topDefinitions : [];
   const available = sorted.map(([r]) => r).filter(r => r !== '회차 미표기');
   const faqs = [
     info['응시자격 요약'] ? [name + ' 응시 자격은 어떻게 되나요?', info['응시자격 요약']] : ['이 목록에는 몇 과목이 있나요?', new Set(pageMetas.map(m => m.sid)).size + '개 과목의 문제를 볼 수 있습니다.'],
@@ -266,19 +279,20 @@ function expandedHub(cert, fnames, labels, metas, excluded, guides) {
   ];
   const section = (id, title, body) => '<section class="block" aria-labelledby="' + id + '"><h2 id="' + id + '">' + title + '</h2>' + body + '</section>';
   const first = available.at(-1), last = available[0];
-  const desc = name + ' 시험 과목·합격 기준과 ' + (first ? first + '~' + last + '회 ' : '') + '기출문제를 확인하세요.';
+  const desc = name + ' 과목별 공개 문항 수와 ' + (first ? first + '~' + last + '회 ' : '') + '기출문제를 확인하세요.';
   const title = name + ' 기출문제·시험 안내 | CertLab';
   let html = base.html.replace('</style>', HUB_CSS + '</style>')
     .replace(/<title>[\s\S]*?<\/title>/, '<title>' + seoEsc(title) + '</title>')
     .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + seoEsc(desc) + '">')
     .replace(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="' + seoEsc(title) + '">')
     .replace(/<meta property="og:description"[^>]*>/, '<meta property="og:description" content="' + seoEsc(desc) + '">');
-  const body = '<h1>' + seoEsc(name) + ' 기출문제와 시험 안내</h1>\n<p class="lead">시험 방식부터 회차별 문제까지 한곳에서 확인하세요.</p>\n<a class="cta" href="https://certlab.ai.kr/#' + cert + '">CertLab에서 문제 풀기</a>\n'
-    + section('intro-title', '어떤 시험인가요?', '<p>' + (info['주관·시행'] ? seoEsc(name + ' 시험은 ' + info['주관·시행'] + '이 맡습니다.') : notice + '.') + '</p><p>' + shown(info['응시자격 요약']) + '</p><p>이 목록에는 서트랩에 올라온 ' + seoEsc(available.length ? available.at(-1) + '~' + available[0] + '회' : fnames.length + '쪽') + ' 기출문제를 모았습니다. 과목을 고르면 문제와 정답을 볼 수 있습니다.</p>' + sourceHtml)
-    + section('subjects-title', '과목과 시험 시간', '<div class="table-wrap"><table><thead><tr><th scope="col">과목</th><th scope="col">문항 수</th><th scope="col">시험 시간</th></tr></thead><tbody>' + subjectTable + '</tbody></table></div><p class="note">입실 시각은 그해 시행 공고를 확인하세요.</p>')
-    + section('pass-title', '합격 기준', '<p>' + shown(info['합격기준']) + '</p>')
-    + section('schedule-title', '시험 일정', '<p>' + seoEsc(recentText) + '</p><p>다음 회차 접수일·시험일은 ' + notice + '.</p>' + sourceHtml)
+  const body = '<h1>' + seoEsc(name) + ' 기출문제와 시험 안내</h1>\n<p class="lead">시험 안내와 공개 문제를 과목별로 살펴보세요.</p>\n<a class="cta" href="https://certlab.ai.kr/#' + cert + '">CertLab에서 문제 풀기</a>\n'
+    + section('intro-title', '어떤 시험인가요?', (info['주관·시행'] ? '<p>' + seoEsc(name + ' 시험은 ' + info['주관·시행'] + '이 맡습니다.') + '</p>' : '') + (info['응시자격 요약'] ? '<p>' + seoEsc(info['응시자격 요약']) + '</p>' : '') + '<p>서트랩에는 ' + subjectRows.length + '개 과목, ' + pageMetas.reduce((n, m) => n + m.n, 0) + '문항이 공개돼 있습니다. 과목을 골라 문제와 정답을 볼 수 있습니다.</p>' + sourceHtml)
+    + section('subjects-title', '공개 과목별 문항 수', '<p class="note">서트랩 문제 은행에 실린 문항 수입니다. 공식 시험의 과목별 출제 수와는 다를 수 있습니다.</p><div class="table-wrap"><table><thead><tr><th scope="col">과목</th><th scope="col">공개 문항 수</th><th scope="col">문제 쪽</th></tr></thead><tbody>' + subjectTable + '</tbody></table></div><ul class="concept-list">' + subjectGuide + '</ul>')
+    + (info['합격기준'] ? section('pass-title', '합격 기준', '<p>' + seoEsc(info['합격기준']) + '</p>') : '')
+    + (recentText ? section('schedule-title', '시험 일정', '<p>' + seoEsc(recentText) + '</p>' + sourceHtml) : '')
     + section('rounds-title', '회차별 기출문제', '<p class="note">문항 수와 해설 여부는 현재 서트랩에 올라온 문제 기준입니다.</p><div class="table-wrap"><table><thead><tr><th scope="col">회차</th><th scope="col">연도</th><th scope="col">문항 수</th><th scope="col">해설 여부</th><th scope="col">문제 보기</th></tr></thead><tbody>' + rows + '</tbody></table></div>')
+    + (featured.length ? section('concepts-title', topDefinitions.length >= 3 && !topConcepts.length ? '문제에서 묻는 개념' : '자주 나오는 개념', '<p class="note">' + (topConcepts.length ? '서트랩 해설의 개념 카드에서 반복된 용어입니다.' : '공개 문제에서 뜻을 직접 묻는 용어입니다. 출제 빈도 순위는 아닙니다.') + '</p><ul class="concept-list">' + featured.map(([term, c]) => '<li><b>' + seoEsc(term) + '</b> · ' + c.count + '문항 <a href="' + seoEsc(c.href) + '">문항 보기</a></li>').join('') + '</ul>') : '')
     + section('faq-title', '자주 묻는 질문', faqs.map(([q, a]) => '<div class="faq-item"><h3>' + seoEsc(q) + '</h3><p>' + seoEsc(a) + '</p></div>').join(''))
     + (guides.length ? section('guides-title', name + ' 학습 글', '<ul>' + guides.map(g => '<li><a href="' + g.fname + '">' + seoEsc(g.title) + '</a></li>').join('') + '</ul>') : '');
   html = html.replace(/<h1>[\s\S]*?(?=<footer>)/, body + '\n');
@@ -375,7 +389,25 @@ async function main() {
         const year = chunk.map(q => String(q.set || '').match(/20\d{2}/)?.[0]).find(Boolean)
           || ((cert === 'housing2' && rr && Number(rr) >= 25 && Number(rr) <= 29) ? String(1997 + Number(rr)) : '')
           || ((cert === 'realestate1' || cert === 'realestate2') && rr ? String(1989 + Number(rr)) : '');
+        const conceptCounts = new Map();
+        const definitionCounts = new Map();
+        chunk.forEach((q, i) => {
+          const question = plain(q.q);
+          const defined = question.match(/([가-힣]{2,12}?)(?:이란|란)\s*(?:무엇|어떤|무슨)/);
+          if (defined) {
+            const name = defined[1];
+            const old = definitionCounts.get(name) || { name, count: 0, href: pg.fname + '#q' + (i + 1) };
+            old.count++; definitionCounts.set(name, old);
+          }
+          for (const card of q.exp?.c || []) {
+            const name = plain(card?.t);
+            if (!name) continue;
+            const old = conceptCounts.get(name) || { name, count: 0, href: pg.fname + '#q' + (i + 1) };
+            old.count++; conceptCounts.set(name, old);
+          }
+        });
         metas.push({ fname: pg.fname, cert, sid, subject: subjName, round: rr, year, n: chunk.length,
+          concepts: [...conceptCounts.values()], definitions: [...definitionCounts.values()],
           fullExp: full.length, expChars: full.reduce((a, n) => a + n, 0), keys: chunk.map(문항키), bankDate,
           hash: 지문({ subjName, rr, start, total, chunk }) });
         SEO_LABELS[pg.fname] = subjName + (total > 1 ? ' ' + (start + 1) + '~' + (start + chunk.length) + '번' : '');

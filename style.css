@@ -2103,3 +2103,13 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 .eo-oko{font-weight:400;color:#5C5C58}
 /* [12-05 크리스 「너무 커」] 지문 창에 띄운 그림 지문은 창 폭에 맞춘다 */
 .jr-sheet-bd img{display:block;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;transform:none!important}
+/* Login-free exam links on the landing page. */
+.lp-exam-section{padding-top:48px;padding-bottom:56px}
+.lp-exam-section h2{font-size:26px;line-height:35px;letter-spacing:-.02em;margin:0 0 8px}
+.lp-exam-intro{font-size:17px;line-height:25.5px;color:#6B7684;margin:0 0 32px}
+.lp-exam-links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
+.lp-exam-links li{min-width:0}
+.lp-exam-links a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:12px 16px;background:#fff;border-radius:12px;color:#191F28;font-size:15px;line-height:22.5px;font-weight:600;text-decoration:none}
+.lp-exam-links a::after{content:'›';color:#185FA5;font-size:20px;margin-left:8px}
+.lp-exam-links a:hover,.lp-exam-links a:focus-visible{background:#EEF4FC;color:#185FA5;outline:2px solid #185FA5}
+@media(max-width:600px){.lp-exam-section{padding:32px 20px 48px}.lp-exam-section h2{font-size:22px;line-height:31px}.lp-exam-intro{font-size:15px;line-height:22.5px;margin-bottom:24px}.lp-exam-links{grid-template-columns:1fr;gap:8px}.lp-exam-links a{font-size:17px;line-height:25.5px}}
