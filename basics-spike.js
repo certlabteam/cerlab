@@ -363,10 +363,15 @@
   function storyHTML(c, learnLbl){ var names=[];
     return rubyFirst(storyBody(c, learnLbl, names)).replace(/\u0001(\d+)\u0002/g, function(_m,i){ return names[+i]; });   // 말풍선 얼굴·이름표 — 이름표는 늘 루비, 동그라미 글자는 그대로
   }
+  /* 장면 글 속 표 — 「[tbl]머리;머리|값;값|…[/tbl]」 (| 가 줄, ; 가 칸, 첫 줄은 머리). 칸 글을 *…* 로 감싸면 강조 칸(크리스 12-18 「이런것도 표로 깔끔하게」) */
+  function sceneTbl(s){
+    var rows=s.slice(5,-6).split('|').map(function(r){ return r.split(';').map(function(v){ v=v.trim(); return /^\*.*\*$/.test(v)?{v:v.slice(1,-1)}:v; }); });
+    return '<div class="bs-figwrap">'+tbl(rows[0].map(function(v){ return typeof v==='object'?v.v:v; }), rows.slice(1))+'</div>';
+  }
   function storyBody(c, learnLbl, names){
     return '<span class="bs-tag">'+esc(c.tag)+'</span><div class="ltitle bs-st">'+esc(c.t)+'</div>'
       +(c.prev?'<p class="bs-prev">지난 이야기: '+esc(c.prev)+'</p>':'')
-      +'<div class="bs-scene">'+c.scene.map(function(x){ return Array.isArray(x)?'<div class="bs-say'+(x[3]?' r':'')+'">\u0001'+(names.push('<span class="bs-face">'+faceHTML(x[2], x[0].charAt(0))+'<i>'+rubyAll(x[0])+'</i></span>')-1)+'\u0002<div><span class="bs-bub">'+esc(x[1])+'</span></div></div>':'<p>'+esc(x)+'</p>'; }).join('')+'</div>'
+      +'<div class="bs-scene">'+c.scene.map(function(x){ return Array.isArray(x)?'<div class="bs-say'+(x[3]?' r':'')+'">\u0001'+(names.push('<span class="bs-face">'+faceHTML(x[2], x[0].charAt(0))+'<i>'+rubyAll(x[0])+'</i></span>')-1)+'\u0002<div><span class="bs-bub">'+esc(x[1])+'</span></div></div>':(/^\[tbl\][\s\S]*\[\/tbl\]$/.test(x)?sceneTbl(x):'<p>'+esc(x)+'</p>'); }).join('')+'</div>'
       +(c.fig?'<div class="bs-figwrap">'+c.fig+'</div>':'')
       +(c.learn?'<div class="bs-learn"><strong>'+esc(learnLbl||'이번 화 개념')+' · '+esc(c.learn[0])+'</strong><br>'+esc(c.learn[1])+'</div>':'')
       +(c.mn&&c.mn.length?c.mn.map(function(m,i){ return '<div class="mn-box">'+(i===0?'<div class="mn-ti">암기코드</div>':'')+'<div class="mn-code">'+m.code+'</div>'+(m.desc?'<div class="mn-desc">'+m.desc+'</div>':'')+'</div>'; }).join(''):'')   // 암기코드 — 해설과 같은 모양(제목 한 번, 위아래로). 원고 글이라 그대로 넣는다(크리스 12-03 법규 10화 결격사유 여섯)
