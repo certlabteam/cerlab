@@ -324,7 +324,7 @@
   /* 과목마다 그림이 있는 인물 — 그 밖의 사람(동생·은행원·변호사·중개사 등)은 동그라미 안 글자 */
   var PIC={ econ:{'甲':'baker','乙':'baker_eul'}, civil:{'甲':'civ_gap','乙':'civ_eul','丙':'civ_byeong','丁':'civ_mu','庚':'civ_jeong','辛':'civ_sin'}, acct:{'甲':'baker'}, real:{'甲':'civ_gap','乙':'real_eul'}, law:{'甲':'civ_gap','乙':'law_eul'} };   // 「과목+한자」로 그림 — 같은 乙이라도 과목마다 다른 사람(크리스 11-24 한자 차례 정리: 민법 丁=옛 戊 그림, 庚=옛 丁 그림(11-24 5화 己 새로 들어와 己→庚·庚→辛))
   var ROLE_PIC={'세무사':'role_taxacc','학원 강사':'role_tutor','구청 직원':'role_clerk','동생':'role_brother','은행원':'role_banker','집주인':'role_landlord','변호사':'role_lawyer','감정평가사':'role_appraiser','꽃집 주인':'role_florist','옆집 사람':'role_neighbor','가사도우미':'role_helper','장학회 직원':'role_foundation','법무사':'role_scrivener','공사장 인부':'role_worker','거래처 직원':'role_supplier','옆 빵집 주인':'role_baker2',
-    '마셜':'econ_marshall','쿠르노':'econ_cournot','애덤 스미스':'econ_smith','힉스':'econ_hicks','쿠즈네츠':'econ_kuznets','피셔':'econ_fisher','케인즈':'econ_keynes','프리드먼':'econ_friedman','카셀':'econ_cassel'};   // 경제 손님 경제학자(크리스 11-24)   // 자주 나오는 역할 인물 얼굴(크리스 11-24 「집주인은 캐릭터 없어?」)
+    '마셜':'econ_marshall','쿠르노':'econ_cournot','애덤 스미스':'econ_smith','힉스':'econ_hicks','쿠즈네츠':'econ_kuznets','피셔':'econ_fisher','케인즈':'econ_keynes','프리드먼':'econ_friedman','카셀':'econ_cassel','라이프니츠':'econ_leibniz'};   // 경제 손님 경제학자(크리스 11-24)   // 자주 나오는 역할 인물 얼굴(크리스 11-24 「집주인은 캐릭터 없어?」)
   function cardsOf(key){ var S=(window.BS_STORY||{})[key]; if(!S) return [];
     return S['화'].map(function(e, i, all){
       var L=e['장면'], left=null;
