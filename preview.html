@@ -5,7 +5,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check-compat.js"></script>
-<script src="qc-core.js?v=8d45d165"></script>
+<script src="qc-core.js?v=b424a439"></script>
 <script src="qc-gate-patch.js?v=b8ec73b5"></script>
 <script>
 /* ============================================================
@@ -1919,7 +1919,7 @@ const ansLabel=a=>ansArr(a).join(', ');
 
 function splitVerdict(){ return __live('splitVerdict').apply(null, arguments); }   /* 라이브 것을 그대로 부른다 */
 // 판정 배지 표시 문구를 표준 축(옳음/옳지 않음)으로 정규화 — 표시 전용(로직 verdictIsO는 원본 v 사용)
-function verdictLabel(v){ if(!v) return v; if(/옳지|적절하지|부적절|틀리|틀린/.test(v)) return '옳지 않음'; if(/옳다|적절하다|맞다/.test(v)) return '옳음'; return v; }
+function verdictLabel(v){ if(!v) return v; if(/^\s*맞다\s*$/.test(v)) return '맞다'; if(/^\s*아니다\s*$/.test(v)) return '아니다'; if(/옳지|적절하지|부적절|틀리|틀린/.test(v)) return '옳지 않음'; if(/옳다|적절하다|맞다/.test(v)) return '옳음'; return v; }
 // O/X 자가체크 → 실제 정답 판정 비교 (1단계)
 
 function verdictIsO(){ return __live('verdictIsO').apply(null, arguments); }   /* 라이브 것을 그대로 부른다 */
@@ -1976,7 +1976,7 @@ function verdictColor(t){
   if(!t) return '';
   // 색은 '선지 내용의 참/거짓'만 판정 (정답 여부는 ✅ 아이콘이 따로 표시 — '정답이다'는 색 마커 아님)
   // 거짓(빨강): 옳지 않다/적절하지 않다/틀리다/다르다/아니다(판정)/부적절 등
-  const red=['옳지 않다','옳지않다','옳지 못','옳지 않은','옳지않은','적절하지 않다','적절하지않다','적절하지 않은','부적절','틀리다','틀린','맞지 않','일치하지 않','다르다','바르지 않','해당하지 않','해당되지 않'];
+  const red=['옳지 않다','옳지않다','옳지 못','옳지 않은','옳지않은','적절하지 않다','적절하지않다','적절하지 않은','부적절','틀리다','틀린','맞지 않','일치하지 않','다르다','바르지 않','해당하지 않','해당되지 않','아니다'];
   // 참(초록): 옳다/적절하다/맞다/바르다/일치한다 등
   const grn=['옳다','옳은','적절하다','적절한','맞다','맞는','바르다','일치한다','참이다'];
   // '부적절'이 있으면 그 안의 '적절'이 초록으로 잡히지 않도록 제거 후 초록 판정

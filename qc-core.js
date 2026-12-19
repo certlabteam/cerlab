@@ -167,7 +167,7 @@ function _qcViolations(q){
       t.replace(/\[(tbl|span|pair)\][^]*?\[\/\1\]/g,'').split(/[.。](?:\s|$)/).map(function(x){return x.trim();}).filter(function(x){return x.length>=20;}).forEach(function(sn){ if(_seen[sn]!==undefined && _seen[sn]!==i) v.push({kind:'warn',field:'ex',idx:i,code:'TXT_FILLER',msg:'예시 '+(_seen[sn]+1)+'번과 같은 문장을 되풀이 — 길이 채우기 문장은 빼고 그 보기의 장면을 쓴다',text:sn}); else _seen[sn]=i; }); }); }
   /* 판정 빠짐 — 해설 끝에 판정이 없으면 앱 딱지(옳음/옳지 않음)가 안 붙는다(크리스 「옳음 옳지 않음 없네」 · gov9arch 2026 2번 4번 선지 「…구조와 다르다.」). */
   if(!isSAq && !_isCalcQ(q) && !(q.type==='COMBO'||q.type==='PAIR'||(q.exp&&q.exp.comboByStmt===true)||((q.opts||[]).length>=2&&(q.opts||[]).every(function(x){ return /^[\sㄱ-ㅎ,，·\[\]\/]+$/.test(String(x||'').replace(/^[\uAC00-\uD7A3A-Za-z]{2,}\s*[-\u2013:]\s*/,'')); }))) && _qcOn('gichul','O_NO_VERDICT')) o.forEach(function(t,i){ t=String(t||'').replace(/<[^>]+>/g,'').trim(); if(!t)return;
-    if(!/(옳다|옳지\s*않다|적절하다|적절하지\s*않다|해당한다|해당하지\s*않는다|맞다|틀리다|(사항|장점|단점|특징|특성|원칙|요건|기능|역할|요소|조건|방법|내용|성격|사례|효과|목적|대상)(이다|이\s*아니다|가\s*아니다))\s*(\(정답\))?[.。]?\s*$/.test(t))
+    if(!/(옳다|옳지\s*않다|적절하다|적절하지\s*않다|해당한다|해당하지\s*않는다|맞다|아니다|틀리다|(사항|장점|단점|특징|특성|원칙|요건|기능|역할|요소|조건|방법|내용|성격|사례|효과|목적|대상)(이다|이\s*아니다|가\s*아니다))\s*(\(정답\))?[.。]?\s*$/.test(t))
       v.push({kind:'warn',field:'o',idx:i,code:'O_NO_VERDICT',msg:'해설 끝에 판정이 없다 — 「따라서 옳다/옳지 않다」(또는 발문 말)로 맺어야 앱이 옳음/옳지 않음 딱지를 붙인다',text:t}); });
   /* 어학 — 선지가 영어 낱말·구인데 그 보기 예시에 그 영어가 없다(크리스 「이게 뭐냐」 · 甲이 단어를 회의록에 적었다는 예시). 예시는 단어·숙어 풀이나 문맥 단서 대 보기로 쓴다. */
   if(!isSAq && _qcOn('gichul','EX_LANG_NO_WORD')) opts.forEach(function(opt,i){ var w=String(opt||'').replace(/<[^>]+>/g,'').replace(/^\s*[①-⑤\d.)]+\s*/,'').trim(); var t=String(ex[i]||'').trim();
