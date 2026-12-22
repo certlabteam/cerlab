@@ -1344,7 +1344,9 @@ _itvTemplates.T_inv_error=function(it, instId){
     '.itv-ie-tb th:first-child,.itv-ie-tb td:first-child{text-align:left}.itv-ie-tb thead th{color:#64748B;font-size:12px;font-weight:700}',
     '.itv-ie-tb td{font-weight:800;color:#0F172A}.itv-ie-tb td:first-child{font-weight:600;color:#64748B}',
     '.itv-ie-box .itv-ctrl input[type=range]{accent-color:#185FA5}.itv-ie-box .itv-rate{color:#0F172A;min-width:80px}',
-    '.itv-ie-box .itv-say{background:#F8FAFC;border-color:#E2E8F0}'
+    '.itv-ie-box .itv-say{background:#F8FAFC;border-color:#E2E8F0}',
+    /* 2026-12-22 크리스 「볼드는 넣지 마」 — 제목만 빼고 굵은 글씨 없음 */
+    '.itv-ie-box *:not(.itv-ti){font-weight:400!important}'
   ].join('\n'); document.head.appendChild(s); }
   var ti='<div class="itv-ti">'+_itvEsc(it.title||it.name||'기말재고 오류는 다음 해에 거꾸로 나타난다')+'</div>';
   var def='<div class="itv-def"><b>매출원가 = 기초재고 + 매입 − 기말재고</b><br>올해 기말재고는 그대로 다음 해 기초재고가 된다. 그래서 올해 잘못 적은 금액이 다음 해에 반대로 나타난다.</div>';
