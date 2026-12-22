@@ -1320,3 +1320,58 @@ _itvUpdaters.T3_income_elasticity=function(instId, rawVal, P){
   root.CertLabITV.T3_income_elasticity = T3_income_elasticity;
   if (typeof module !== 'undefined' && module.exports) module.exports = T3_income_elasticity;
 })(typeof window !== 'undefined' ? window : this);
+
+/* ================= 추가 템플릿: T_inv_error (기말재고 오류 두 해 흐름) ================= */
+/* 2026-12-22 크리스 승인(시안 「재고 오류 두 해 흐름」) — 올해 기말재고를 잘못 적으면 그 금액이 다음 해 기초재고로 넘어가
+   두 해 매출원가·순이익이 반대로 움직여 합이 0이 된다. params: {beg1,pur1,end1,pur2,end2, err:{min,max,step,default}} */
+_itvTemplates.T_inv_error=function(it, instId){
+  var p=it.params||{}, E=p.err||{min:0,max:20000,step:5000,default:10000};
+  var P={template:'T_inv_error', b1:+p.beg1||0, p1:+p.pur1||0, e1:+p.end1||0, p2:+p.pur2||0, e2:+p.end2||0, emax:+E.max||0, defaultVal:(E.default!=null?E.default:0)};
+  window._itvReg[instId]=P;
+  if(!document.getElementById('itv-css-ie')){ var s=document.createElement('style'); s.id='itv-css-ie'; s.textContent=[
+    '.itv-ie-yr{margin:14px 0 4px}.itv-ie-yr .mh{font-size:13px;font-weight:800;color:#334155;margin-bottom:5px}',
+    '.itv-ie-caps{display:flex;justify-content:space-between;font-size:11px;color:#64748B;margin:0 0 2px 42px}',
+    '.itv-ie-row{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px}.itv-ie-row .lab{width:34px;flex:none;font-weight:700;color:#64748B}',
+    '.itv-ie-bar{flex:1;position:relative;height:34px;border:1px solid #E2E8F0;border-radius:8px;overflow:hidden;background:#fff}',
+    '.itv-ie-cg,.itv-ie-en{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;white-space:nowrap;transition:width .25s,left .25s}',
+    '.itv-ie-cg{background:#EEF3F9;color:#0F172A}',
+    '.itv-ie-en{background:repeating-linear-gradient(45deg,rgba(148,163,184,.2),rgba(148,163,184,.2) 5px,rgba(148,163,184,.34) 5px,rgba(148,163,184,.34) 10px);color:#334155}',
+    '.itv-ie-en.bad{background:repeating-linear-gradient(45deg,rgba(192,57,43,.14),rgba(192,57,43,.14) 5px,rgba(192,57,43,.26) 5px,rgba(192,57,43,.26) 10px);color:#7F1D1D}',
+    '.itv-ie-arrow{text-align:center;font-size:12px;color:#64748B;font-weight:700;margin:8px 0 0}',
+    '.itv-ie-leg{font-size:12px;color:#64748B;margin:0 0 4px}',
+    '.itv-ie-tb{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0 4px;table-layout:fixed}',
+    '.itv-ie-tb th,.itv-ie-tb td{border-bottom:1px solid #E2E8F0;padding:7px 4px;text-align:right;font-variant-numeric:tabular-nums}',
+    '.itv-ie-tb th:first-child,.itv-ie-tb td:first-child{text-align:left}.itv-ie-tb thead th{color:#64748B;font-size:12px;font-weight:700}',
+    '.itv-ie-tb td{font-weight:800;color:#0F172A}.itv-ie-tb td:first-child{font-weight:600;color:#64748B}',
+    '.itv-ie-box .itv-ctrl input[type=range]{accent-color:#185FA5}.itv-ie-box .itv-rate{color:#0F172A;min-width:80px}',
+    '.itv-ie-box .itv-say{background:#F8FAFC;border-color:#E2E8F0}'
+  ].join('\n'); document.head.appendChild(s); }
+  var ti='<div class="itv-ti">'+_itvEsc(it.title||it.name||'기말재고 오류는 다음 해에 거꾸로 나타난다')+'</div>';
+  var def='<div class="itv-def"><b>매출원가 = 기초재고 + 매입 − 기말재고</b><br>올해 기말재고는 그대로 다음 해 기초재고가 된다. 그래서 올해 잘못 적은 금액이 다음 해에 반대로 나타난다.</div>';
+  var ctrl='<div class="itv-ctrl"><label>기말재고 과대계상</label><input type="range" min="'+(+E.min||0)+'" max="'+P.emax+'" step="'+(+E.step||1)+'" value="'+P.defaultVal+'" oninput="itvUpdate(\''+instId+'\',this.value)"><div class="itv-rate" id="'+instId+'_ev">—</div></div>'
+    +'<p class="itv-ie-leg">실제 재고는 '+P.e1.toLocaleString()+'원인데 장부에 이 금액만큼 더 많이 적었다</p>';
+  function yr(n,hid){ return '<div class="itv-ie-yr"><div class="mh" id="'+instId+'_'+hid+'"></div><div class="itv-ie-caps"><span>매출원가</span><span>기말재고(빗금)</span></div>'
+    +'<div class="itv-ie-row"><span class="lab">실제</span><div class="itv-ie-bar" id="'+instId+'_b'+n+'a"></div></div>'
+    +'<div class="itv-ie-row"><span class="lab">장부</span><div class="itv-ie-bar" id="'+instId+'_b'+n+'b"></div></div></div>'; }
+  var tb='<table class="itv-ie-tb"><thead><tr><th></th><th>20×1년</th><th>20×2년</th><th>두 해 합</th></tr></thead><tbody id="'+instId+'_tb"></tbody></table>';
+  var say='<div class="itv-say"><div class="h" id="'+instId+'_sh"></div><div class="w" id="'+instId+'_sw"></div></div>';
+  return '<div class="itv-box itv-ie-box" id="'+instId+'">'+ti+def+ctrl+yr(1,'h1')+'<div class="itv-ie-arrow" id="'+instId+'_carry"></div>'+yr(2,'h2')+'<p class="itv-ie-leg" style="text-align:center">붉은 빗금 = 잘못 적은 재고</p>'+tb+say+'</div>';
+};
+_itvUpdaters.T_inv_error=function(instId, rawVal, P){
+  var d=document.getElementById(instId); if(!d) return;
+  var e=parseFloat(rawVal); if(isNaN(e)) e=0;
+  var w=function(n){ return Math.round(n).toLocaleString(); }, sg=function(n){ return n===0?'0':(n>0?'+':'\u2212')+w(Math.abs(n)); };
+  var max=P.b1+P.p1+P.emax+P.p2;
+  function bar(id,avail,end,bad){ var el=d.querySelector('#'+instId+'_'+id); if(!el) return; var cg=avail-end, pc=max?cg/max*100:0, pe=max?end/max*100:0;
+    el.innerHTML='<div class="itv-ie-cg" style="left:0;width:'+pc+'%">'+w(cg)+'</div><div class="itv-ie-en'+(bad?' bad':'')+'" style="left:'+pc+'%;width:'+pe+'%">'+w(end)+'</div>'; }
+  function set(id,h){ var el=d.querySelector('#'+instId+'_'+id); if(el) el.innerHTML=h; }
+  set('ev',w(e)+'원');
+  set('h1','20×1년 · 기초 '+w(P.b1)+' + 매입 '+w(P.p1));
+  bar('b1a',P.b1+P.p1,P.e1,false); bar('b1b',P.b1+P.p1,P.e1+e,e>0);
+  set('carry','↓ 장부 기말재고 '+w(P.e1+e)+'원이 20×2년 기초재고로 넘어감');
+  set('h2','20×2년 · 장부 기초 '+w(P.e1+e)+' + 매입 '+w(P.p2));
+  bar('b2a',P.e1+P.p2,P.e2,false); bar('b2b',P.e1+e+P.p2,P.e2,false);
+  set('tb','<tr><td>매출원가</td><td>'+sg(-e)+'</td><td>'+sg(e)+'</td><td>0</td></tr><tr><td>순이익</td><td>'+sg(e)+'</td><td>'+sg(-e)+'</td><td>0</td></tr>');
+  if(e===0){ set('sh','오류가 없으면 두 해 모두 장부와 실제가 같다'); set('sw','막대를 밀어 기말재고를 실제보다 많이 적어 보면 두 해 막대가 어떻게 달라지는지 보인다.'); }
+  else { set('sh','20×1년 이익 '+w(e)+'원 많게 → 20×2년 이익 '+w(e)+'원 적게'); set('sw','20×1년엔 기말재고가 커서 매출원가가 '+w(e)+'원 작다. 그 재고가 20×2년 기초로 넘어가 매출원가가 '+w(e)+'원 커진다. 두 해를 더하면 0이라 저절로 맞춰진다.'); }
+};
