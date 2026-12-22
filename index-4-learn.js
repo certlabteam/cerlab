@@ -1828,7 +1828,7 @@ function _mqCptHit(q, ci){
 /* [2026-12-23] 개념카드 순서: 개념(d) → 상세 개념(cx) → 표. d 안의 [tbl] 은 cx 아래로 옮긴다(크리스 「개념, 상세 개념, 그 밑에 표」). */
 var _CC_TBL=/\[tbl\][\s\S]*?\[\/tbl\]/g;
 function _ccD(d){ return String(d||'').replace(_CC_TBL,'').replace(/(<br\s*\/?>\s*)+$/i,'').trim(); }
-function _ccT(d,q){ var m=String(d||'').match(_CC_TBL); return m?'<div class="cc-tbl">'+m.map(function(t){return rm(t,q);}).join('')+'</div>':''; }
+function _ccT(d,q){ var m=String(d||'').match(_CC_TBL); return m?'<div class="cc-tbls">'+m.map(function(t){return rm(t,q);}).join('')+'</div>':''; }
 function mqCptOpen(q, ci){
   var hit=_mqCptHit(q, ci); if(!hit) return;
   var fq={id:q.id, exp:{cpt:hit.ref?[hit.ref]:[]}};
