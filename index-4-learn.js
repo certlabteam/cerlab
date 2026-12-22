@@ -1376,7 +1376,11 @@ function _jrGaNaBreak(h){ h=_jrDialog(h);
   return t.replace(/[ \t]+\((나|다|라|마|바)\)(?=\s|$)/g, function(m, k, i){ var p=t.charAt(i-1); return (p==='>'||p==='\n') ? m : '<br>('+k+')'; });
 }
 function markComboStmts(scope, addOX){
-  (scope||document).querySelectorAll('#mcqView .jaryo').forEach(function(el){
+  (scope||document).querySelectorAll('#mcqView .jaryo').forEach(function(root){
+    if(root.dataset.oxed) return;
+    /* [2026-12-22] <보기 1>·<보기 2> 처럼 칸(.jr-sec)으로 나뉜 자료는 칸마다 따로 진술을 나눈다 — 통째로 하면 칸 머리 뒤 첫 줄 「ㄱ.」만 진술로 못 읽어 들여쓰기가 어긋났다(크리스 「보기 1 2 레벨 안맞아」 ycounselor3 yc324_2_27) */
+    var _bds=root.querySelectorAll('.jr-sec-bd');
+    (_bds.length?[].slice.call(_bds):[root]).forEach(function(el){
     if(el.dataset.oxed) return;
     function stmtHTML(inner, letter){
       var ox = addOX ? ('<span class="jr-ox" data-oxk="s'+letter+'"><button type="button" class="jox jox-o" onclick="joxToggle(this)">O</button>'+
@@ -1428,6 +1432,8 @@ function markComboStmts(scope, addOX){
     if(res.intro) out+='<div class="jr-line">'+res.intro.replace(/\n/g,'<br>')+'</div>';
     out+=res.stmts.map(function(s){ return stmtHTML(s.k+'. '+s.t, s.k); }).join('');
     el.innerHTML=out; el.dataset.oxed=1;
+    });
+    root.dataset.oxed=1;
   });
 }
 // 이미지형 조합형(지문이 이미지에 있는 경우): 이미지 아래 ㄱㄴㄷㄹ O/X 줄
