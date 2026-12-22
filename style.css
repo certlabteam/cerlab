@@ -245,6 +245,7 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .auth-sheet{background:#fff;border-radius:24px 24px 0 0;padding:20px 24px 36px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;animation:slideUp .3s cubic-bezier(.34,1.56,.64,1);position:relative}
 #marketingConsentPopup .cm-submit{width:100%;margin-bottom:8px}
+#marketingConsentPopup .auth-sheet-close{padding:14px;border-radius:12px;font-size:16px;font-weight:700}   /* 2026-12-22 크리스 「위아래 버튼 크기가 달라」 — 받을게요와 같은 높이·모서리·글자 */
 @media (min-width:768px){#marketingConsentPopup{align-items:center}#marketingConsentPopup .auth-sheet{border-radius:24px;animation:none}}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .refund-banner{background:#fff;border:1px solid #B9D2EF;border-radius:12px;padding:14px 16px;margin:4px 0 14px;box-shadow:none;animation:none}
