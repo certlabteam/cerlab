@@ -2177,7 +2177,9 @@ function renderMcqExam(root){
   const conceptGoBtn = (!mqInReview && !mqDiag && !mqConcept && (mqLevelUp ? _qHasConcept(q) : setConceptReady(mqCert,mqSub,mqSet))) ? '<button class="go-concept" onclick="goConceptFromQuestion()"><img class="mq-ico mq-ico-lg" src="icons/book.png" alt=""> 선행학습</button>' : '';
   const _jrHTML=(!isCountType(q)&&jr.jaryo)?tpSwap((jaryoBlanksHTML(jr.jaryo,q)||'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_qUl(q,_jr3Strip(jr.jaryo,q))))),q)).replace(/ \/ /g,'<br>')))+'</div>'),q.id):'';
   /* [2026-11-23] 짧은 자료(조건·수치 몇 줄)는 문제와 같이 위에 붙여 둔다 — 보기·해설을 내려 봐도 조건이 보이게(크리스 「생산소요시간까지 고정값으로 해야겠다 문제와 같이」 감평 경제 2026_20). 길거나 표·그림·빈칸이 있으면 화면을 덮으니 지금처럼 아래에 둔다. */
-  const _jrPin=!!_jrHTML && String(jr.jaryo).length<=160 && String(jr.jaryo).split(/\n/).length<=5 && !/<table|\[tbl\]|<img|_{2,}|\(\s*\)/.test(String(jr.jaryo)) && !jaryoBlanksHTML(jr.jaryo,q);
+  const _jrPin=!!_jrHTML && String(jr.jaryo).length<=160 && String(jr.jaryo).split(/\n/).length<=5 && !/<table|\[tbl\]|<img|_{2,}|\(\s*\)/.test(String(jr.jaryo)) && !jaryoBlanksHTML(jr.jaryo,q)
+    /* [2026-12-22] ㄱㄴㄷ 진술(조합형)은 O·X 단추까지 붙어 위 고정칸이 화면 반을 덮는다 — 아래로 같이 스크롤(크리스 tourguide t24_16 「선지가 너무 넓어서 다 고정되니까 밑에 내용이 안 보이는데」) */
+    && !/(^|[\n\s>])[ㄱㄴㄷㄹ][.)]\s/.test(String(jr.jaryo));
   const _mqWideNow=_mqWide();   // [2026-11-23] 넓은 화면이면 번호판 · 문제 · 해설 세 칸(폰은 아래 줄 그대로)
   const _mqMainHTML=
     '<div class="exam-sticky">'+
