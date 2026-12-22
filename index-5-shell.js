@@ -1467,7 +1467,7 @@ function _pushSyncIfGranted(){ try{ if(!_pushIsIOS() && ('Notification' in windo
 function pwaStandalone(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }
 /* [2026-10-14] 앱(TWA·설치앱)에서는 웹 결제로 이끄는 자리(.web-pay-only)를 숨긴다 — 플레이 정책.
  *   구글 플레이 결제를 붙이면 그 자리에 플레이 결제를 넣는다(크리스 「일구미처럼」). */
-(function(){ try{ if(pwaStandalone()) document.documentElement.classList.add('in-app'); }catch(_){} })();
+(function(){ try{ if(pwaStandalone() || /CertlabiOS\//.test(navigator.userAgent)) document.documentElement.classList.add('in-app'); }catch(_){} })();
 
 /* ===== 랜딩(로그인 안 한 처음 손님) — 2026-10-14 =====
  * 잣대 네 단계를 Meta 픽셀·gtag 로 남긴다(일구미 권고 — 처음부터 걸어야 견줄 숫자가 생긴다):
@@ -1853,7 +1853,7 @@ function mpRenderHome(){
     +'<nav class="my-list">'
     + _mpRow('이용권', cmEsc(certLabel(cert)||'')+' · '+st, 'mpShowEnts()', 'go')
     + _mpRow('포인트', bal.toLocaleString()+'P', 'mpShowHistory()', 'go')
-    + _mpRow('친구 초대', '친구도 나도 9,900P', 'mpShowInvite()', 'go')
+    + (/CertlabiOS\//.test(navigator.userAgent) ? '' : _mpRow('친구 초대', '친구도 나도 9,900P', 'mpShowInvite()', 'go'))   /* 2026-12-22 아이폰 앱 — 친구 초대 포인트 숨김(크리스) */
     + _mpRow('결제 내역', '', 'mpShowPayments()', 'go')
     + _mpRow('내가 쓴 글', '', 'mpShowMyPosts()', 'go')
     + _mpRow('내가 쓴 댓글', '', 'mpShowMyComments()', 'go')

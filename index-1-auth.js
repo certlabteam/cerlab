@@ -171,6 +171,7 @@ function _popTick(){
 }
 function maybeInvitePrompt(){
   if(!currentUser || !myReferralCode) return;
+  if(/CertlabiOS\//.test(navigator.userAgent)) return false;   // 2026-12-22 아이폰 앱 — 친구 초대 포인트 안내 안 띄움(크리스)
   if(typeof totalSolve==='function' && totalSolve() < REF_SOLVE_NEED) return;
   var k='invitePrompted_'+currentUser.uid;
   try{ if(localStorage.getItem(k)) return; }catch(_){ return; }
@@ -1441,6 +1442,7 @@ async function deleteMyAccount() {
 // 헤더 이벤트 배지: 홈→공통 환급글, 이벤트 있는 시험→해당 글, 이벤트 없는 시험→숨김
 function updateEventBadge(){
   var b=document.getElementById('eventBadge'); if(!b) return;
+  if(/CertlabiOS\//.test(navigator.userAgent)){ b.style.display='none'; return; }   /* 2026-12-22 아이폰 앱은 환급 이벤트를 안 띄운다(애플 3.1.1 · 아이폰방 재심사) */
   var l2=b.querySelector('.eb-l2');
   if(activeCert===null){ b.style.display=''; b.setAttribute('href','#post/LOk5j9wje78LqxRt34SW'); if(l2) l2.textContent='이벤트'; }
   else { b.style.display=''; b.setAttribute('href',REFUND.page); if(l2) l2.textContent=REFUND.badge; }
@@ -1448,6 +1450,7 @@ function updateEventBadge(){
 // 로그인/환영 팝업 안의 환급 배너: 이벤트 있는 시험만, 시험별 문구로
 function updateEventBanner(){
   var b=document.getElementById('loginRefundBanner'); if(!b) return;
+  if(/CertlabiOS\//.test(navigator.userAgent)){ b.style.display='none'; return; }   /* 2026-12-22 아이폰 앱 — 환급 배너 숨김 */
   var ev=REFUND;
   b.style.display='';
   var ti=document.getElementById('loginRbTi'); if(ti) ti.textContent=ev.bannerLine;
@@ -1457,6 +1460,7 @@ function updateEventBanner(){
 function maybeShowRefundPopup(){
   try{
     if(!currentUser) return;   // 로그인 후에만 노출(비로그인 차단)
+    if(/CertlabiOS\//.test(navigator.userAgent)) return false;   // 2026-12-22 아이폰 앱 — 환급 팝업 안 띄움
     var ev=REFUND;   // 시험 구분 없이 단일 공통 문구
     var raw=localStorage.getItem('refundPopupHide');
     if(raw){ var until=parseInt(raw,10); if(until && Date.now()<until) return; }  // 숨김 기간 중

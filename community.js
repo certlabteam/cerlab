@@ -471,7 +471,7 @@ async function cmLoadNoticeBar(){
     }catch(_){}
     _cmRvItems=ri; _cmRvRun(document.getElementById('cmReviewBar'), ri, 'rv');
     /* [2026-10-12 크리스] 친구 초대(9,900P)도 두 번째 줄로 섞는다 */
-    _cmNbItems.splice(Math.min(1,_cmNbItems.length),0,{board:'invite', title:'🎁 친구 초대하면 친구도 나도 9,900P — 한 달 이용권 값'});
+    if(!/CertlabiOS\//.test(navigator.userAgent)) _cmNbItems.splice(Math.min(1,_cmNbItems.length),0,{board:'invite', title:'🎁 친구 초대하면 친구도 나도 9,900P — 한 달 이용권 값'});
     /* [2026-10-13] 안드로이드 웹에서만 — 앱 첫 로그인 혜택(앱 안이면 안 띄운다) */
     if(/android/i.test(navigator.userAgent) && !(typeof clInApp==='function' && clInApp()) && !(typeof pwaStandalone==='function' && pwaStandalone()))
       _cmNbItems.splice(Math.min(3,_cmNbItems.length),0,{board:'app', title:'📲 앱에서 첫 로그인하고 문제 10개 풀면 9,900P'});
