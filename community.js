@@ -456,6 +456,8 @@ async function cmLoadNoticeBar(){
       arr.sort(function(a,b){ return b.at-a.at; });
       /* [2026-10-15] 앱(TWA)에선 「포인트로 이용권 결제」 안내 공지를 빼고 돌린다 — 앱 결제는 구글 플레이라 포인트가 안 든다(에뮬레이터 검수) */
       if(typeof pwaStandalone==='function' && pwaStandalone() && typeof POINT_GUIDE_POST!=='undefined') arr=arr.filter(function(p){ return p.id!==POINT_GUIDE_POST; });
+      /* 2026-12-22 아이폰 앱은 포인트·환급·결제 이벤트 공지를 빼고 돌린다(애플 3.1.1 · 아이폰방 재심사) */
+      if(/CertlabiOS\//.test(navigator.userAgent)) arr=arr.filter(function(p){ return !/포인트|환급|결제|9,900P|이용권/.test(p.t||''); });
       arr.slice(0,5).forEach(function(p){ _cmNbItems.push({id:p.id, board:'notice', title:('\uD83D\uDCE2 '+p.t)}); });
     }catch(_){}
     /* [2026-11-23 크리스] 합격후기는 공지 띠에 섞지 않고 공지 띠 아래 따로 한 줄(#cmReviewBar)로 돌린다 — 띠 순서: 공지 → 합격후기 (예전: 공지와 번갈아 섞음 · 10-12) */
