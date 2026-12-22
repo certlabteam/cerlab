@@ -330,6 +330,9 @@ function splitVerdict(ex){
     var m2=ex.match(/\s*((?:[가-힣]{1,4}\s?)?(?:사항|장점|단점|특징|특성|원칙|요건|기능|역할|요소|조건|방법|내용|성격|사례|효과|목적|대상|시장)(?:이|가)\s*아니다|(?:[가-힣]{1,4}\s?)?(?:사항|장점|단점|특징|특성|원칙|요건|기능|역할|요소|조건|방법|내용|성격|사례|효과|목적|대상|시장)이다)(\s*\(정답\))?[.。]?\s*$/);
   if(m2){ var v2=m2[1].replace(/\s+/g,' ').trim(), b2=ex.slice(0,m2.index), st2=(b2===''||/[.。]\s*$/.test(b2));
     return {v:v2, vc:/아니다/.test(v2)?'eo-red':'eo-grn', rest:(st2?b2.replace(/[\s.·,]+$/,'').trim():ex.trim()).replace(/\s*\(정답\)/g,'')}; }
+  // [2026-12-22] 「…이 다른 것은?」 문항 보기 판정 「다르다(정답) / 같다」(크리스 heritage2023_arch_045). 본문 「…와 같다.」와 헷갈리지 않게 마침표 뒤 독립 판정문만. 물음이 찾는 쪽(다르다)이 초록.
+  var m3=ex.match(/[.。]\s*(다르다|같다)(\s*\(정답\))?\.?\s*$/);
+  if(m3){ return {v:m3[1], vc:m3[1]==='다르다'?'eo-grn':'eo-red', rest:ex.slice(0,m3.index+1).replace(/[\s.·,]+$/,'').trim()}; }
   var m=ex.match(/\s*(옳지\s*않다|옳지않다|적절하지\s*않다|적절하지않다|부적절하다|해당하지\s*않는다|해당되지\s*않는다|옳다|적절하다|맞다|틀리다|틀린다|해당한다|해당된다|아니다|아니라)(\s*\([^)]*\))?\.?\s*$/);
 
   if(!m) return {v:'', vc:'', rest:ex.trim()};
@@ -342,7 +345,7 @@ function splitVerdict(ex){
   return {v:v, vc:verdictColor(v), rest:String(rest).replace(/\s*\(정답\)/g,'')};   // (정답) 글자는 ✅ 정답 딱지와 겹쳐 뺀다
 }
 // 판정 배지 표시 문구를 표준 축(옳음/옳지 않음)으로 정규화 — 표시 전용(로직 verdictIsO는 원본 v 사용)
-function verdictLabel(v){ if(!v) return v; if(/^\s*맞다\s*$/.test(v)) return '맞다'; if(/^\s*아니다\s*$/.test(v)) return '아니다'; if(/옳지|적절하지|부적절|틀리|틀린/.test(v)) return '옳지 않음'; if(/옳다|적절하다|맞다/.test(v)) return '옳음'; if(/해당하지\s*않|해당되지\s*않/.test(v)) return '해당하지 않음'; if(/해당한다|해당된다/.test(v)) return '해당'; return v; }   // [2026-10-19] 「해당하는 것은 모두 몇 개」 개수형 배지(intro25_18)
+function verdictLabel(v){ if(!v) return v; if(/^\s*맞다\s*$/.test(v)) return '맞다'; if(/^\s*아니다\s*$/.test(v)) return '아니다'; if(/^\s*(다르다|같다)\s*$/.test(v)) return v.trim(); if(/옳지|적절하지|부적절|틀리|틀린/.test(v)) return '옳지 않음'; if(/옳다|적절하다|맞다/.test(v)) return '옳음'; if(/해당하지\s*않|해당되지\s*않/.test(v)) return '해당하지 않음'; if(/해당한다|해당된다/.test(v)) return '해당'; return v; }   // [2026-10-19] 「해당하는 것은 모두 몇 개」 개수형 배지(intro25_18)
 // O/X 자가체크 → 실제 정답 판정 비교 (1단계)
 function verdictIsO(v){
   if(!v) return null;
