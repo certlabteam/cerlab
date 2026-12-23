@@ -549,6 +549,7 @@ async function goToCard(qid, certHint){
       if(_found){ try{ _adStart(); }catch(_){} }   // 자료는 뒤에서 받는다(기다리지 않음)
       if(_found){   // 단독 1문항 리뷰로 띄움 (채점·레벨변동 없이 문항+해설 확인)
         mqSub=_foundSub; mqSet=0; mqMode='all';
+        try{ if(!_found._subj) _found._subj=_foundSub; }catch(_){}   // [2026-12-23] 링크로 연 레벨업 문항 머리에 과목 이름이 빠졌다(감평 real_v_aprs_def, 크리스 「무슨 과목인 거야?」) — 찾은 과목을 문항에 적어 둔다
         mqReview=true; mqDiag=false; mqLevelUp=false; mqGather=false; mqConcept=false; mqInReview=true;
         mqList=[_found]; mqReviewList=[_found]; mqReviewMode='all'; mqIdx=0; mqAns={}; mqGuess={}; mqShow={}; mqShow[_found.id]=true;
         /* [2026-10-20] 링크가 빠른 길(_lv_)로 오면 시험 목록을 읽기 전에 enterCert 가 돌아 isMcqCert 가 거짓 — 문항은 그렸는데 화면이 숨김으로 남았다(크리스 「링크안떠」 hotelmgr/ht1_lv_basic_01). 띄울 때 화면을 직접 연다 */
