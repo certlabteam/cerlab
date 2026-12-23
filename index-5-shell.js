@@ -1511,12 +1511,15 @@ function lpChips(){
   /* [2026-10-29 크리스 「밑에 시험 3개는 뭐야」] 날짜 모르는 칸은 고정 목록 말고 진척판 시험일 순서(lp-order.json · _도구/랜딩순서.py)로 채운다 */
   var od=(_lpOrder&&_lpOrder.d)||{}; dm=Object.assign({},dm);
   Object.keys(od).forEach(function(c){ var m=Date.parse(od[c]+'T00:00:00+09:00'); if(!(dm[c]>=now) && m>=now) dm[c]=m; });
+  /* [2026-12-23 크리스 「나머지도 D-가 떠야지」] 공식 날짜가 아직 없는 시험은 올해 시험일로 짐작한 날(lp-order.json e)로 「D-24 예상」 */
+  var oe=(_lpOrder&&_lpOrder.e)||{}, est={};
+  Object.keys(oe).forEach(function(c){ var m=Date.parse(oe[c]+'T00:00:00+09:00'); if(!(dm[c]>=now) && m>=now){ dm[c]=m; est[c]=1; } });
   var list=Object.keys(dm).filter(function(c){ return dm[c]>=now && has(c); }).sort(function(a,b){ return dm[a]-dm[b]; });
   ((_lpOrder&&_lpOrder.order)||[]).concat(LP_POP).forEach(function(c){ if(list.indexOf(c)<0 && has(c) && !(od[c] && !(dm[c]>=now))) list.push(c); });   // 시험이 지난 칸은 뺀다
   list=list.slice(0,6);
   box.innerHTML='<span>시험이 가까운 것부터 · 누르면 바로 시작</span>'+list.map(function(c){
     var d=dm[c]>=now ? Math.ceil((dm[c]-now)/864e5) : null;
-    return '<button type="button" onclick="lpGo(\''+c+'\')">'+cmEsc(lab(c))+(d!=null?'<small>D-'+d+'</small>':'')+'</button>';
+    return '<button type="button" onclick="lpGo(\''+c+'\')">'+cmEsc(lab(c))+(d!=null?'<small>D-'+d+(est[c]?' 예상':'')+'</small>':'')+'</button>';
   }).join('');
 }
 function lpGo(cert){ lpTrack('LandingCTA', { which:'chip', cert:cert }); if(typeof enterCert==='function') enterCert(cert); }
