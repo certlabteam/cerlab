@@ -172,8 +172,8 @@
   "d": "2026-11-24"
  },
  "appraiser-37-acct.html": {
-  "h": "52d026066472d109",
-  "d": "2026-11-24"
+  "h": "0c6f7621b7a54480",
+  "d": "2026-12-23"
  },
  "appraiser-32-real.html": {
   "h": "e1f2d7f266f46757",
@@ -953,8 +953,8 @@
   "d": "2026-12-20"
  },
  "ohadvisor-16-s1.html": {
-  "h": "29a8fba184860403",
-  "d": "2026-12-15"
+  "h": "8e480305ac174604",
+  "d": "2026-12-24"
  },
  "ohadvisor-12-s2.html": {
   "h": "0ab7b4c8ce25248a",
@@ -3494,8 +3494,8 @@
   "d": "2026-11-25"
  },
  "gov9arch-s5-p3.html": {
-  "h": "671211465f85ff0c",
-  "d": "2026-11-25"
+  "h": "ba70d89178833aa1",
+  "d": "2026-12-23"
  },
  "gov9chem-s1.html": {
   "h": "498ba04fb68b8030",
@@ -4327,24 +4327,24 @@
   "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자"
  },
  "tourinterp-21-ti_res.html": {
-  "h": "b37d543c4cd49597",
-  "d": "2026-12-05"
+  "h": "e67df76c9434c384",
+  "d": "2026-12-24"
  },
  "tourinterp-22-ti_res.html": {
-  "h": "d243e59d36e55b2b",
-  "d": "2026-12-05"
+  "h": "2c73de7395ce2097",
+  "d": "2026-12-24"
  },
  "tourinterp-23-ti_res.html": {
-  "h": "18aa8258f52401e5",
-  "d": "2026-12-23"
+  "h": "e7c427583381461d",
+  "d": "2026-12-24"
  },
  "tourinterp-24-ti_res.html": {
-  "h": "cba2f8bcf79c5eb5",
-  "d": "2026-12-23"
+  "h": "8dc9735ceabd4f64",
+  "d": "2026-12-24"
  },
  "tourinterp-25-ti_res.html": {
-  "h": "91737c86b5f4210b",
-  "d": "2026-12-05"
+  "h": "7646a38c390401d0",
+  "d": "2026-12-24"
  },
  "tourinterp-26-ti_res.html": {
   "h": "3375c99eefb76bd4",
@@ -5626,29 +5626,29 @@
   "d": "2026-12-23"
  },
  "isafety-12-law.html": {
-  "h": "ab5bc14f70126609",
-  "d": "2026-11-25",
-  "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자 · 겹침 92% ← ohadvisor-12-s1.html"
+  "h": "ee4ca0bdbda2c92e",
+  "d": "2026-12-24",
+  "noindex": "겹침 92% ← ohadvisor-12-s1.html"
  },
  "isafety-13-law.html": {
-  "h": "0781e082e92ac0c0",
-  "d": "2026-11-25",
-  "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자 · 겹침 92% ← ohadvisor-13-s1.html"
+  "h": "22c6e5b32cc87238",
+  "d": "2026-12-24",
+  "noindex": "겹침 92% ← ohadvisor-13-s1.html"
  },
  "isafety-14-law.html": {
-  "h": "10f8ac5cbb79bd64",
-  "d": "2026-11-25",
-  "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자 · 겹침 96% ← ohadvisor-14-s1.html"
+  "h": "2496d46fa3321479",
+  "d": "2026-12-24",
+  "noindex": "겹침 96% ← ohadvisor-14-s1.html"
  },
  "isafety-15-law.html": {
-  "h": "4df50ee774be82b8",
-  "d": "2026-11-25",
-  "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자 · 겹침 100% ← ohadvisor-15-s1.html"
+  "h": "b679158e3a9b0951",
+  "d": "2026-12-24",
+  "noindex": "겹침 100% ← ohadvisor-15-s1.html"
  },
  "isafety-16-law.html": {
-  "h": "3b12b7780eb57c8d",
-  "d": "2026-11-25",
-  "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자 · 겹침 88% ← ohadvisor-16-s1.html"
+  "h": "64682f7deec8a7e9",
+  "d": "2026-12-24",
+  "noindex": "겹침 88% ← ohadvisor-16-s1.html"
  },
  "isafety-12-general.html": {
   "h": "d9f4c180c8f07d90",
@@ -5671,9 +5671,8 @@
   "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자"
  },
  "isafety-16-general.html": {
-  "h": "22090d51a25ce414",
-  "d": "2026-11-25",
-  "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자"
+  "h": "60aebade8054df97",
+  "d": "2026-12-24"
  },
  "isafety-12-corporate.html": {
   "h": "a0727e39efe13e0a",
@@ -5696,9 +5695,8 @@
   "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자"
  },
  "isafety-16-corporate.html": {
-  "h": "fb863580e9c711ee",
-  "d": "2026-11-25",
-  "noindex": "80자 이상 해설 0문항 · 찬 해설 글자 합 0자"
+  "h": "eeb13be5c257d2f3",
+  "d": "2026-12-24"
  },
  "agriqual-19-law.html": {
   "h": "8fc16fb3513240ae",
