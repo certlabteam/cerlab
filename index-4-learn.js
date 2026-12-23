@@ -2333,7 +2333,7 @@ function mqToggleGuess(qid){
     if(btn) return;
     btn=document.createElement('button'); btn.type='button'; btn.className='jr-fab'; btn.innerHTML=JR_BOOK+'<span>지문</span>'; btn.style.display='none';
     sheet=document.createElement('div'); sheet.className='jr-sheet';
-    sheet.innerHTML='<div class="jr-sheet-bg"></div><div class="jr-sheet-pn"><div class="jr-sheet-hd"><span class="jr-sheet-ti" style="flex:1 1 auto;min-width:0">지문</span><span class="jr-fs mq-fsb" role="group" style="margin-left:0"></span><button type="button" class="jr-sheet-x" aria-label="닫기" style="margin-left:auto;margin-right:4px">✕</button></div><div class="jr-sheet-bd"></div></div>';   // [2026-12-05] 머리 오른쪽에 글자 크기 단추 — 문제 화면과 같은 설정(크리스 「직독직해 우측에다가」)
+    sheet.innerHTML='<div class="jr-sheet-bg"></div><div class="jr-sheet-pn"><div class="jr-sheet-hd" style="padding-right:8px"><span class="jr-sheet-ti" style="flex:1 1 auto;min-width:0">지문</span><span class="jr-fs mq-fsb" role="group" style="margin-left:0"></span><button type="button" class="jr-sheet-x" aria-label="닫기" style="flex:none;width:44px;height:44px;margin-left:auto;margin-right:0;text-align:center;padding:0">✕</button></div><div class="jr-sheet-bd"></div></div>';   // [2026-12-05] 머리 오른쪽에 글자 크기 단추 — 문제 화면과 같은 설정(크리스 「직독직해 우측에다가」)
     document.body.appendChild(btn); document.body.appendChild(sheet);
     btn.addEventListener('click', function(){ if(!cur && !document.querySelector('.exp .jr-tr')) return;
       var tr=[].slice.call(document.querySelectorAll('.exp .jr-tr')).filter(function(x){ return !x.closest('.mq-hold'); })[0];   // [2026-12-05] 정답을 본 뒤 직독직해·해석이 있으면 그걸 보여 준다 · 창은 화면 절반(문제가 가리지 않게)
