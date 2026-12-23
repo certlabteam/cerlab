@@ -47,7 +47,7 @@
         dot.setAttribute('aria-hidden','true');fragment.appendChild(dot);
       }else{
         var img=document.createElement('img');
-        img.className='cl-emoji-icon';img.src='icons/'+icons[emoji]+'.png';
+        img.className='cl-emoji-icon';img.src='icons/'+icons[emoji]+'.png'+(icons[emoji]==='lightning'?'?v=y2':'');
         img.loading='lazy';img.alt='';img.setAttribute('aria-hidden','true');
         img.width=size>24?32:20;img.height=img.width;
         if(size>24) img.classList.add('cl-emoji-large');

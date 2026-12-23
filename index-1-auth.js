@@ -1693,7 +1693,7 @@ function showWelcomePopup() {
   document.getElementById('loginTitle').innerHTML = '<img src="icons/gift.png" alt="" class="ic-img ic-in"> 환영합니다!';
   var welcomeSub=document.getElementById('welcomeSub'); if(welcomeSub){ welcomeSub.textContent='50문제 무료 체험이 시작되었습니다.'; welcomeSub.hidden=false; }
   var more=document.getElementById('loginMore'); if(more) more.open=false;
-  var later=popup.querySelector('.auth-sheet-close'); if(later){ later.textContent='학습 시작'; later.style.background='#185FA5'; later.style.color='#fff'; }
+  var later=popup.querySelector('.auth-sheet-close'); if(later){ later.textContent='학습 시작'; ['background:#185FA5','color:#fff','height:52px','min-height:52px','padding:14px','font-size:16px','font-weight:700','border:0','border-radius:6px'].forEach(function(d){ var i=d.indexOf(':'); later.style.setProperty(d.slice(0,i),d.slice(i+1),'important'); });   /* [2026-12-23] 앱 전체 작은 단추 규칙(!important)이 바탕을 연한 회색으로 덮어 흰 글자가 안 보였다(크리스 폰 사진) — 받을게요처럼 큰 파란 단추로 */ }
   _hideNudges();   // 떠 있는 잔소리 배너를 치우고 이 팝업만 남긴다
   popup.classList.remove('hidden');
 }
