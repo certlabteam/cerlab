@@ -545,7 +545,10 @@ function grpRenderOne(g){
     var desc=note.slice(0,photo.index).trim();
     var credit=photo[0]+' '+note.slice(photo.index+photo[0].length).trim().replace(/\s+(?=(?:출처|라이선스):)/g,'\n');
     var safe=tblEsc(credit).replace(/https?:\/\/[^\s<>"']*[^\s<>"'.,;)]/g,function(url){ return '<a href="'+url+'" target="_blank" rel="noopener">'+url+'</a>'; }).replace(/\r?\n/g,'<br>');
-    return '<div class="grp-box grp-photo">'+svg+'<button type="button" class="grp-source-btn" aria-label="사진 출처" aria-expanded="false" onclick="var s=this.parentNode.nextElementSibling;s.hidden=!s.hidden;this.setAttribute(\'aria-expanded\',String(!s.hidden))">ⓘ</button></div>'
+    /* [2026-12-23] 크림 띠 사진(band:'cream10', 띠 높이 = 폭의 10%)은 사진 속 띠를 감추고 제목을 앱 글씨로(크리스 「사진 위에 타이틀만 CSS로」 「글씨 색깔만 검은색으로」) */
+    var band=g.band==='cream10'&&g.name;
+    if(band) svg='<div style="overflow:hidden">'+svg.replace('<svg','<svg style="display:block;margin-top:-10%"')+'</div>';
+    return (band?'<div class="grp-photo-t" style="margin:12px 0 8px;font-size:14px;font-weight:500;line-height:1.5;color:#191F28">'+tblEsc(g.name)+'</div>':'')+'<div class="grp-box grp-photo">'+svg+'<button type="button" class="grp-source-btn" aria-label="사진 출처" aria-expanded="false" onclick="var s=this.parentNode.nextElementSibling;s.hidden=!s.hidden;this.setAttribute(\'aria-expanded\',String(!s.hidden))">ⓘ</button></div>'
       +'<div class="grp-source" hidden>'+safe+'</div>'
       +(desc?'<div class="cc-ex grp-note">'+tblEsc(desc).split(String.fromCharCode(10)).join('<br>')+'</div>':'');
   }
