@@ -407,6 +407,7 @@ function stripRepeatedOpt(exp, opt){
   var oNoDot=o.replace(/[.\s]+$/,'');
   if(e.indexOf(o)===0){ e=e.slice(o.length); }
   else if(e.indexOf(oNoDot)===0){ e=e.slice(oNoDot.length); }
+  if(e !== orig && /^\s*\(/.test(e)) return orig;   // [2026-12-23] 보기 「TEU」 + 해설 「TEU(Twenty-foot …)는」 → 「(Twenty-foot …)는」만 남던 것(검수사 tm2_lv_container_port_terms_c1_04, 크리스) — 괄호 풀이가 바로 붙으면 떼지 않는다
   e=e.replace(/^[\s.·,)\]]+/,'').trim();   // 남은 앞쪽 구두점 정리
   // 잘라낸 결과가 조사로 시작하면(보기+조사로 이어진 문장) 잘라내기 취소 → 주어 보존
   // 예: 보기 '…전입금' + 해설 '…전입금은 재원이다' → '은 재원이다'가 되는 것을 방지
