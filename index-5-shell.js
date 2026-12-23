@@ -440,6 +440,8 @@ async function enterCert(id, noGate, noWait){
 }
 function goHome(){ if(typeof _cmReturn!=='undefined') _cmReturn=null; showHome(); }
 // 딥링크: 특정 생체 카드로 바로 이동 (?card=EP_72)
+/* [2026-12-23] 레벨업 문서를 REST 로 한 번만 받아 30초 나눠 쓴다 — 링크 열기(openQ)가 레벨업인지 먼저 알아보고, goToCard 가 같은 응답을 다시 쓴다 */
+window._lvGet=function(id){ var c=window._lvJ||(window._lvJ={}); if(!c[id]){ c[id]=fetch('https://firestore.googleapis.com/v1/projects/'+firebase.app().options.projectId+'/databases/(default)/documents/adaptive/'+encodeURIComponent(id)+'?key='+firebase.app().options.apiKey).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); setTimeout(function(){ delete c[id]; },30000); } return c[id]; };
 async function goToCard(qid, certHint){
   if(!qid) return;
   if(certHint && !_isKnownCert(certHint) && !(await _certOk(certHint))){ _badCertHome(); return; }   // [2026-11-16] 모르는 시험 id 는 홈으로(위 _isKnownCert)
@@ -489,8 +491,8 @@ async function goToCard(qid, certHint){
           try{
             /* SDK 로 같은 문서를 두 번째 읽으면 4~5초 — 시험에 들어갈 때 이미 한 번 읽는다. 링크는 REST 로 바로 받는다(0.2초), 안 되면 SDK. */
             var _raw=null;
-            try{ var _rr=await fetch('https://firestore.googleapis.com/v1/projects/'+firebase.app().options.projectId+'/databases/(default)/documents/adaptive/'+encodeURIComponent(certHint+'__'+_subs[pf]+'__variantq')+'?key='+firebase.app().options.apiKey);
-              if(_rr.ok){ var _rj=await _rr.json(); var _fv=function(v){ if(!v) return null; if('stringValue' in v) return v.stringValue; if('integerValue' in v) return Number(v.integerValue); if('doubleValue' in v) return v.doubleValue; if('booleanValue' in v) return v.booleanValue; if('nullValue' in v) return null; if('timestampValue' in v) return v.timestampValue;
+            try{ var _rj=await window._lvGet(certHint+'__'+_subs[pf]+'__variantq');
+              if(_rj){ var _fv=function(v){ if(!v) return null; if('stringValue' in v) return v.stringValue; if('integerValue' in v) return Number(v.integerValue); if('doubleValue' in v) return v.doubleValue; if('booleanValue' in v) return v.booleanValue; if('nullValue' in v) return null; if('timestampValue' in v) return v.timestampValue;
                   if('arrayValue' in v) return ((v.arrayValue&&v.arrayValue.values)||[]).map(_fv); if('mapValue' in v){ var o={}, fs=(v.mapValue&&v.mapValue.fields)||{}; for(var k in fs) o[k]=_fv(fs[k]); return o; } return null; };
                 _raw=_fv({mapValue:{fields:_rj.fields||{}}}); } }catch(_){ _raw=null; }
             var _ps=_raw?{exists:true,data:function(){ return _raw; }}:await db.collection('adaptive').doc(certHint+'__'+_subs[pf]+'__variantq').get();
@@ -546,7 +548,7 @@ async function goToCard(qid, certHint){
         }
       }
       if(!_found){ try{ console.warn('[레벨업 딥링크] 문항 못찾음 qid='+qid+' cert='+certHint+' subs='+JSON.stringify(_subs)+' pools='+_poolInfo.join(' / ')); }catch(_){} }
-      if(_found){ try{ _adStart(); }catch(_){} }   // 자료는 뒤에서 받는다(기다리지 않음)
+      if(_found){ try{ var _adP=_adStart(); if(_adP&&_adP.then) _adP.then(function(){ try{ if(mqInReview && mqList && mqList[0]===_found && typeof renderMCQ==='function') renderMCQ(); }catch(_){} }); }catch(_){} }   // 자료는 뒤에서 받는다(기다리지 않음) — [2026-12-23] 다 받으면 한 번 더 그려 머리에 단원 이름을 넣는다
       if(_found){   // 단독 1문항 리뷰로 띄움 (채점·레벨변동 없이 문항+해설 확인)
         mqSub=_foundSub; mqSet=0; mqMode='all';
         try{ if(!_found._subj) _found._subj=_foundSub; }catch(_){}   // [2026-12-23] 링크로 연 레벨업 문항 머리에 과목 이름이 빠졌다(감평 real_v_aprs_def, 크리스 「무슨 과목인 거야?」) — 찾은 과목을 문항에 적어 둔다
@@ -1723,7 +1725,10 @@ function clRouteFromHash(){
     var cs=(typeof MCQ_QID2CS!=='undefined')?MCQ_QID2CS[qid]:null;
     /* [2026-10-17] 회차가 뒤에서 조금씩 붙어 링크를 받는 순간엔 색인에 없을 때가 있다 — 그러면 레벨업 길(goToCard)로 빠져
        마스터 자료를 다 기다리느라 6~9초 걸렸다(크리스 「왜 못고쳐」 → 함수 시각을 재서 찾음). 기출 문항이면 곧 색인에 선다 — 0.15초마다 다시 보고, 5초 안에 안 서면 그때 레벨업 길로. */
-    for(var _w=0; !cs && _w<33; _w++){ await new Promise(function(r){ setTimeout(r,150); }); if(typeof rebuildQid==='function') rebuildQid(); cs=(typeof MCQ_QID2CS!=='undefined')?MCQ_QID2CS[qid]:null; }
+    /* [2026-12-23] 번호에 _lv_ 가 없는 레벨업 문항(real_v_aprs_def 등)은 색인에 영영 안 서서 5초를 다 기다렸다(크리스 「열리는데 한 5초」) — 기다리는 동안 레벨업 문서를 같이 보고, 거기 있으면 바로 레벨업 길로 */
+    var _lvHit=false;
+    if(!cs && typeof window._lvGet==='function'){ try{ var _lmx=(typeof MANIFEST!=='undefined'&&MANIFEST&&(MANIFEST.exams||[]).find(function(e){return e&&e.id===cert;})); ((_lmx&&_lmx.subjects)||[]).forEach(function(s){ if(s&&s.code) window._lvGet(cert+'__'+s.code+'__variantq').then(function(j){ if(j && JSON.stringify(j).indexOf('"'+qid+'"')>=0) _lvHit=true; }); }); }catch(_){} }
+    for(var _w=0; !cs && !_lvHit && _w<33; _w++){ await new Promise(function(r){ setTimeout(r,150); }); if(typeof rebuildQid==='function') rebuildQid(); cs=(typeof MCQ_QID2CS!=='undefined')?MCQ_QID2CS[qid]:null; }
     // [2026-08-04] 레벨업(variantq)도 #q/ 로 열리게 — 기출 색인에 없으면 goToCard 로 넘긴다.
     //  레벨업은 회차(set)가 없어 기존 '회차 진입 + 번호 점프' 경로를 못 탄다. goToCard 는 그 자격증의
     //  과목을 전수로 훑어(캐시 없으면 Firestore 직독 폴백) 찾으면 단독 1문항 리뷰로 띄운다 —
