@@ -523,7 +523,7 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 #mcqView .concept-box,#subjectiveView .concept-box,.subj-view .concept-box{margin:14px 0 0;padding:12px 14px;background:#F5F8FF;border:1px solid #D6E2F5;border-radius:12px}
 #mcqView .concept-ti,#subjectiveView .concept-ti,.subj-view .concept-ti{font-size:14px;font-weight:800;color:#185FA5;margin-bottom:8px}
 #mcqView .concept-row,#subjectiveView .concept-row,.subj-view .concept-row{font-size:14px;color:#3A4A5E;line-height:1.7}
-#mcqView .concept-box .cc-exd + .concept-row,#mcqView .concept-box .cc-ex + .concept-row,#mcqView .concept-box .concept-row + .concept-row,#subjectiveView .concept-box .concept-row + .concept-row,.subj-view .concept-box .cc-exd + .concept-row,.subj-view .concept-box .cc-ex + .concept-row,.subj-view .concept-box .concept-row + .concept-row{margin-top:12px;padding-top:10px;border-top:1px dashed #E2E8F0}
+#mcqView .concept-box .concept-row ~ .concept-row,#subjectiveView .concept-box .concept-row ~ .concept-row,.subj-view .concept-box .concept-row ~ .concept-row{margin-top:20px;padding-top:16px;border-top:1px dashed #CBD5E1}   /* [2026-12-23] 사진·출처 칸 뒤에 오는 개념은 형제 규칙에 안 걸려 사진에 붙었다 — 첫 개념 말고 모두 같은 간격(크리스 「개념과 개념 사이 간격을 좀 더」) */
 #mcqView .concept-row b,#subjectiveView .concept-row b,.subj-view .concept-row b{color:#0C447C}
 #mcqView .cc-exd,.subj-view .cc-exd{margin:8px 0 0;padding:8px 10px;background:#FFF6E9;border:1px solid #F1D9A8;border-radius:8px;font-size:14px;line-height:1.65;color:#5E4A2A}
 #mcqView .cc-ex,.subj-view .cc-ex{margin:8px 0 0;padding:8px 10px 8px 12px;background:#EEF4FC;border-left:3px solid #2E6FBE;border-radius:6px;font-size:14px;line-height:1.65;color:#28425E}
