@@ -62,6 +62,7 @@ function clAppCall(o){
       try{
         if(typeof currentUser !== 'undefined' && !currentUser){ window.showLoginPopup(); return; }
         if(!(window.CertlabApp && window.CertlabApp.postMessage)) return _plan.apply(self, args);   // 옛 앱(연결 없음)은 그대로
+        if(window._clAppPayBusy) return;   // [2026-12-23] 결제 확인 중엔 이용권 화면을 다시 열지 않는다 — 옛 값(하루 한도)으로 다시 열려 같은 상품을 또 샀다(9급 건축)
         if(설정있음()){ if(앱결제열기()) return; return _plan.apply(self, args); }
         설정다시읽기().then(function(ok){
           if(ok){ if(!앱결제열기()) _plan.apply(self, args); return; }
@@ -196,16 +197,20 @@ window.certlabAppPurchased = async function(a){
     if(typeof currentUser === 'undefined' || !currentUser){ window.showLoginPopup(); return { ok:false, error:'로그인 필요' }; }
     if(!fbFunctions) throw new Error('결제 확인 준비가 아직 안 됐어요.');
     var 시험 = a['시험'] || a.examId; if(!시험){ try{ 시험 = localStorage.getItem('cl_ios_pay_exam') || ''; }catch(_){} }
+    window._clAppPayBusy = true;
     var r = await fbFunctions.httpsCallable('confirmApplePurchase')({ jws:a.jws, productId:a['상품'] || a.productId, examId:시험 });
     var d = (r && r.data) || {};
     if(d.status === 'PAID' || d.status === 'ALREADY'){
+      var 켠시험 = d.examId || 시험;   // 새로고침 전에도 이 화면이 켜진 값으로 보게(문제를 누르면 canAccess 가 옛 값으로 결제를 다시 열었다)
+      try{ if(typeof userEnt !== 'undefined' && userEnt && 켠시험){ userEnt[켠시험] = Object.assign(userEnt[켠시험] || {}, { plan:'ACTIVE', expireAt: d.expireAt ? new Date(d.expireAt) : null }); if(typeof syncPlanMirror === 'function') syncPlanMirror(); } }catch(_){}
       clAppCall({ 할일:'결제끝', 상품:a['상품'] || a.productId });   // 서버가 켠 뒤에만 앱이 애플 거래를 끝낸다(R5 — 실패하면 다음에 앱을 열 때 애플이 다시 넘겨줘 이어 켬)
       var 이름 = (typeof certFull === 'function') ? certFull(시험) : '';
       try{ if(typeof clNotice === 'function') await clNotice((이름 ? 이름 + ' ' : '') + '이용권을 켰어요.'); }catch(_){}
       location.reload();
-    }
+    }else window._clAppPayBusy = false;
     return d;
   }catch(e){
+    window._clAppPayBusy = false;
     var msg = (e && e.message) || String(e);
     console.error('앱 결제 확인 실패', e);
     try{ if(typeof clNotice === 'function') clNotice('결제는 됐지만 이용권을 켜지 못했어요. 앱을 다시 열면 이어서 켭니다. (' + msg + ')'); }catch(_){}
