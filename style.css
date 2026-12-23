@@ -1421,7 +1421,9 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .jr-sheet-bg{position:absolute;inset:0;background:rgba(15,23,42,.35)}
 .jr-sheet-pn{position:absolute;left:0;right:0;bottom:0;max-height:70vh;display:flex;flex-direction:column;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.18)}
 .jr-sheet-hd{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 16px;border-bottom:1px solid #E2E8F0;font-size:14px;color:#334155}
-.jr-sheet-x{flex:1;min-height:40px;border:0;background:transparent;font:inherit;font-size:14px;color:#334155;text-align:left}
+.jr-sheet-ti{flex:1;min-width:0}
+.jr-sheet-x{flex:none;width:40px;height:40px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:20px;line-height:1;color:#334155;text-align:center;cursor:pointer}
+.jr-sheet-x:active{background:#F1F5F9}
 .jr-sheet-bd{font-size:14px;line-height:1.6}
 html.fs1 .jr-sheet-bd{font-size:16px}
 html.fs2 .jr-sheet-bd{font-size:18px}

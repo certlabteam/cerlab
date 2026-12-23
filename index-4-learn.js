@@ -2333,7 +2333,7 @@ function mqToggleGuess(qid){
     if(btn) return;
     btn=document.createElement('button'); btn.type='button'; btn.className='jr-fab'; btn.innerHTML=JR_BOOK+'<span>지문</span>'; btn.style.display='none';
     sheet=document.createElement('div'); sheet.className='jr-sheet';
-    sheet.innerHTML='<div class="jr-sheet-bg"></div><div class="jr-sheet-pn"><div class="jr-sheet-hd"><button type="button" class="jr-sheet-x">지문 · 눌러서 닫기 ▾</button><span class="jr-fs mq-fsb" role="group"></span></div><div class="jr-sheet-bd"></div></div>';   // [2026-12-05] 머리 오른쪽에 글자 크기 단추 — 문제 화면과 같은 설정(크리스 「직독직해 우측에다가」)
+    sheet.innerHTML='<div class="jr-sheet-bg"></div><div class="jr-sheet-pn"><div class="jr-sheet-hd"><span class="jr-sheet-ti">지문</span><span class="jr-fs mq-fsb" role="group"></span><button type="button" class="jr-sheet-x" aria-label="닫기">✕</button></div><div class="jr-sheet-bd"></div></div>';   // [2026-12-05] 머리 오른쪽에 글자 크기 단추 — 문제 화면과 같은 설정(크리스 「직독직해 우측에다가」)
     document.body.appendChild(btn); document.body.appendChild(sheet);
     btn.addEventListener('click', function(){ if(!cur && !document.querySelector('.exp .jr-tr')) return;
       var tr=[].slice.call(document.querySelectorAll('.exp .jr-tr')).filter(function(x){ return !x.closest('.mq-hold'); })[0];   // [2026-12-05] 정답을 본 뒤 직독직해·해석이 있으면 그걸 보여 준다 · 창은 화면 절반(문제가 가리지 않게)
@@ -2354,7 +2354,7 @@ function mqToggleGuess(qid){
     ensure(); sheet.classList.remove('on');
     if(!_tr && (!j || (j!==qi && (j.textContent||'').length<150) || typeof IntersectionObserver==='undefined')){ btn.style.display='none'; return; }   // [2026-12-05] 지문 150자부터 단추(크리스 승인 「ㅌ」 — 짧은 ㄱㄴㄷ 지문도 따라다니며 보게) · [2026-12-05] 직독직해가 있으면 지문이 짧거나 없어도 단추를 띄운다(9급 어휘 문제 등)
     btn.innerHTML=JR_BOOK+'<span>'+(_tr?'직독직해':'지문')+'</span>';   // [2026-12-05] 그림 글자(📖)가 폰에서 「●」로 보였다 — 직접 그린 책 아이콘 하나를 둘 다 쓴다(크리스)   // [2026-12-05] 직독직해가 있으면 단추 이름도 「직독직해」(크리스)
-    sheet.querySelector('.jr-sheet-x').textContent=(_tr?'직독직해':'지문')+' · 눌러서 닫기 ▾';
+    sheet.querySelector('.jr-sheet-ti').textContent=(_tr?'직독직해':'지문');   // [2026-12-23] 닫기는 오른쪽 X 단추 하나(크리스 「눌러서 닫기가 아니라 X 버튼 하나 넣자」)
     if(ex){ btn.style.display=''; return; }   // [2026-12-05] 정답을 본 뒤에는 지문 단추를 늘 띄운다 — 해설을 읽으며 지문을 다시 열어 본다(크리스 「정답 보기 눌렀을 때 지문 버튼은 계속 둥둥 떠있게」 customs2026_trade_004)
     // 위쪽 고정 머리(문제 칸) 밑에 깔린 부분은 안 보이는 것으로 친다 — 그만큼 위를 깎고 잰다
     var hd=document.querySelector('.exam-sticky'), top=hd?Math.round(hd.getBoundingClientRect().height):0;
