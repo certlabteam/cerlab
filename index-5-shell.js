@@ -107,7 +107,7 @@ function renderMqResultScreen(){
   // 레벨업 머리말: ⚡태그 + 레벨변동(+기록열람 시 날짜)
   var luHead='';
   if(M.lu){
-    luHead='<div style="margin:2px 0 4px"><span style="display:inline-block;background:#E0ECFA;color:#185FA5;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px">⚡ 레벨업</span>'
+    luHead='<div style="margin:2px 0 4px"><span style="display:inline-block;background:#E0ECFA;color:#185FA5;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px"><img class="cl-emoji-icon" src="icons/lightning.png" alt="" aria-hidden="true" width="16" height="16" style="vertical-align:-3px"> 레벨업</span>'
       +((!M.luFromHist && M.luCombo>=2)?'<span class="lu-combo-recap">🔥 최고 콤보 '+M.luCombo+'</span>':'')+'</div>';
     if(M.luFromHist && M.ts){ var _d=new Date(M.ts); luHead+='<div style="font-size:12px;color:#94A3B8;margin-bottom:2px">'+(_d.getMonth()+1)+'/'+_d.getDate()+' '+('0'+_d.getHours()).slice(-2)+':'+('0'+_d.getMinutes()).slice(-2)+'</div>'; }
     var _lc=M.luChanges||[]; if(_lc.length){ var _lm=_lc.filter(function(c){return c.up;})[0]||_lc[0];

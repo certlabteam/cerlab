@@ -596,7 +596,7 @@ function renderLu2(root){ if(!lu2State||lu2State.cert!==mqCert){ lu2State=null; 
   var lv=_lt2SubLevels(mqCert); var curLv=lv[q.subName]||3;
   root.innerHTML='<div class="exam-sticky">'+
     '<div class="exam-hd"><button class="exam-back" onclick="mqBackHome()" aria-label="뒤로">'+BACK_ARROW+'</button>'+
-      '<div class="exam-ti"><div class="nm">⚡ 레벨업</div><div class="st">'+mqEsc(q.subName||'')+' · Lv '+curLv+'</div></div></div>'+
+      '<div class="exam-ti"><div class="nm"><img class="cl-emoji-icon" src="icons/lightning.png" alt="" aria-hidden="true" width="18" height="18" style="vertical-align:-3px"> 레벨업</div><div class="st">'+mqEsc(q.subName||'')+' · Lv '+curLv+'</div></div></div>'+
     '<div class="mq-prog"><div class="row"><span>'+(lu2State.done+1)+'번째 · 약한 과목 우선</span><span class="subj-credit">'+mqEsc(q.subName||'')+'</span></div><div class="track"><div class="bar" style="width:100%"></div></div></div>'+
     '</div>'+
     '<div style="max-width:760px;margin:8px auto 0;padding:0 14px"><div style="background:#EAF2FC;border:1px solid #C7DBF2;border-radius:12px;padding:10px 12px;font-size:14px;color:#334155;line-height:1.6">약한 과목부터 자동으로 출제돼요. 답안 작성 후 <b>채점하기</b>(AI) 또는 아래 <b>직접 채점</b> → <b>다음</b>. 점수에 따라 과목 레벨이 조정됩니다.</div></div>'+
