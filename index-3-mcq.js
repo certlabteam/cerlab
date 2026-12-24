@@ -54,14 +54,14 @@ function _sp2OpenPicker(cb){
   function cnt(){ return Object.keys(sel).filter(function(k){return sel[k];}).length; }
   function render(){
     var n=cnt();
-    ov.innerHTML='<div class="auth-sheet" style="max-width:360px;text-align:left">'+'<button class="popup-x" id="sp2X" aria-label="닫기">✕</button>'
+     ov.innerHTML='<div class="auth-sheet" style="max-width:360px;text-align:left">'
       +'<div style="font-size:18px;font-weight:900;color:#0C447C;margin-bottom:2px">\uC2DC\uD5D8 \uBCFC 5\uACFC\uBAA9 \uC120\uD0DD</div>'
       +'<div style="font-size:14px;color:#8A7D6E;margin-bottom:14px">7\uACFC\uBAA9 \uC911 <b>5\uACFC\uBAA9</b>\uC744 \uACE8\uB77C \uC751\uC2DC\uD574\uC694. \uB808\uBCA8\uD14C\uC2A4\uD2B8\u00B7\uB808\uBCA8\uC5C5\uC774 \uC120\uD0DD\uD55C 5\uACFC\uBAA9\uC73C\uB85C \uC9C4\uD589\uB3FC\uC694.</div>'
       +'<div>'+codes.map(function(c){ var nm=(qb[c]&&qb[c].name)||c; var on=!!sel[c];
           return '<label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid '+(on?'#185FA5':'#E8E8E8')+';border-radius:12px;margin-bottom:8px;cursor:pointer;background:'+(on?'#EAF2FC':'#fff')+'"><input type="checkbox" data-c="'+c+'" '+(on?'checked':'')+' style="width:18px;height:18px;accent-color:#185FA5"><span style="font-size:14px;font-weight:700;color:#2C2C2A">'+mqEsc(nm)+'</span></label>';
         }).join('')+'</div>'
       +'<div style="text-align:center;font-size:14px;font-weight:800;color:'+(n===5?'#15793F':'#A32D2D')+';margin:4px 0 12px">'+n+' / 5 \uC120\uD0DD\uB428</div>'
-      +'<button id="sp2Go" '+(n===5?'':'disabled')+' style="width:100%;background:'+(n===5?'#185FA5':'#94A3B8')+';color:#fff;border:none;border-radius:12px;padding:12px;font-size:16px;font-weight:800;cursor:'+(n===5?'pointer':'not-allowed')+'">'+(n===5?'\uC120\uD0DD \uC644\uB8CC':'5\uACFC\uBAA9\uC744 \uC120\uD0DD\uD558\uC138\uC694')+'</button>';
+       +'<div class="cl-paired-actions"><button id="sp2X">닫기</button><button id="sp2Go" '+(n===5?'':'disabled')+'>선택 완료</button></div>';
     ov.querySelectorAll('input[type=checkbox]').forEach(function(chk){ chk.onchange=function(){ var c=chk.getAttribute('data-c'); if(chk.checked){ if(cnt()>=5){ chk.checked=false; return; } sel[c]=true; } else { delete sel[c]; } render(); }; });
     var sx=document.getElementById('sp2X'); if(sx) sx.onclick=function(){ ov.remove(); };
     var go=document.getElementById('sp2Go'); if(go) go.onclick=function(){ var arr=Object.keys(sel).filter(function(k){return sel[k];}); if(arr.length!==5) return; _sp2Set(arr); ov.remove(); if(typeof cb==='function') cb(); };
@@ -731,7 +731,7 @@ async function editExamDate(cert){
   if(_officialExamMs(cert)!=null){ if(typeof clToast==='function') clToast('공식 시험일이 등록된 시험이에요'); return; }
   if(typeof currentUser==='undefined' || !currentUser){ if(typeof showLoginPopup==='function') showLoginPopup('exam_date'); return; }
   var old = (typeof srExamOverride!=='undefined' && srExamOverride[cert]) || '';
-  var v = prompt('시험일을 입력하세요 (YYYY-MM-DD)', old);
+  var v = await clInput('시험일을 입력해 주세요 (YYYY-MM-DD)', old, '저장');
   if(!v) return;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ alert('날짜 형식이 올바르지 않습니다. 예: 2026-06-23'); return; }
   var ms=new Date(v+'T23:59:59').getTime();
@@ -905,11 +905,10 @@ function closePassPlan(){ var el=document.getElementById('passPlanOverlay'); if(
 function _planUpsell(){
   var w=document.createElement('div'); w.style.cssText='position:fixed;inset:0;z-index:9200;background:rgba(20,14,8,.45);display:flex;align-items:center;justify-content:center;padding:0 24px';
   w.innerHTML='<div style="background:#fff;border-radius:16px;padding:20px;text-align:center;max-width:300px;width:100%">'
-    +'<button class="popup-x" id="_pupX" aria-label="닫기">✕</button>'
     +'<div class="popup-hero"><img src="icons/shield_lock.png" alt="" class="popup-hero-ico"></div>'
     +'<div style="font-size:16px;font-weight:800;color:#0C447C;margin-bottom:6px">맞춤 합격 플랜은 멤버십</div>'
     +'<div style="font-size:14px;color:#5F5A52;line-height:1.6;margin-bottom:14px">오늘의 1순위 학습, 과목별 약점 전체,<br>무제한 문제풀이까지 — 멤버십으로 합격까지 한 번에.</div>'
-    +'<button id="_pupBuy" style="border:none;background:#0C447C;color:#fff;font-size:14px;font-weight:800;padding:12px 0;border-radius:12px;width:100%;cursor:pointer">멤버십 구매하기</button>'
+    +'<div class="cl-paired-actions"><button id="_pupX">다음에</button><button id="_pupBuy">멤버십 보기</button></div>'
     +'</div>';
   document.body.appendChild(w);
   w.querySelector('#_pupBuy').onclick=function(){ document.body.removeChild(w); if(typeof showPlanPopup==='function') showPlanPopup(true); };
@@ -1247,11 +1246,10 @@ function _ltShowGateModal(cert){
     p=document.createElement('div');
     p.className='auth-popup hidden'; p.id='ltGatePopup';
     p.innerHTML='<div class="auth-sheet" style="text-align:center;max-width:340px">'
-      +'<button class="popup-x" onclick="_ltCloseGate()" aria-label="닫기">✕</button>'
        +'<div class="popup-hero"><img src="icons/target.png" alt="" class="popup-hero-ico"></div>'
       +'<div class="auth-sheet-title">레벨 테스트가 필요해요</div>'
       +'<div class="auth-sheet-sub">먼저 레벨 테스트로 약점을 측정해야 맞춤 학습이 시작돼요.<br><span style="color:#8A7D6E;font-size:12px">한 번만 · 이어풀기 가능</span></div>'
-       +'<button class="btn-google-login" onclick="_ltGateGo()" style="text-decoration:none;justify-content:center;background:#185FA5;color:#fff;border:none;width:100%">레벨 테스트 하러가기</button>'
+       +'<div class="cl-paired-actions"><button onclick="_ltCloseGate()">닫기</button><button onclick="_ltGateGo()">레벨 테스트 하기</button></div>'
       +'</div>';
     document.body.appendChild(p);
     p.addEventListener('click', function(e){ if(e.target===p) _ltCloseGate(); });
@@ -1418,14 +1416,14 @@ function luRenderPopup(changes){
     var loc=_luTopicConceptLoc(mqCert, main.subCode, main.tcode);
     if(loc) side='<button onclick="_luToConcept(\''+main.subCode+'\','+loc.si+','+loc.idx+')" style="flex:1;padding:12px;border-radius:12px;font-size:14px;font-weight:800;border:none;background:#EEF4FC;color:#0C447C;cursor:pointer"><img src="icons/book.png" alt="" class="ic-img ic-in"> 개념 다지기</button>';
   }
-  root.innerHTML='<div class="mcq-result" style="text-align:center;padding:28px 20px"><div class="popup-hero"><img src="icons/'+em+'.png" alt="" class="popup-hero-ico"></div><div style="font-size:20px;font-weight:800;margin:8px 0 4px">'+ti+'</div>'+chg+'<div style="font-size:14px;color:#5F5E5A">'+desc+'</div>'+extra+'<div style="display:flex;gap:8px;margin-top:20px;max-width:320px;margin-left:auto;margin-right:auto">'+side+'<button onclick="luLoadRound(false)" style="flex:1;padding:12px;border-radius:12px;font-size:14px;font-weight:800;border:none;background:#0C447C;color:#fff;cursor:pointer">계속 풀기</button></div></div>';
+  root.innerHTML='<div class="mcq-result" style="text-align:center;padding:28px 20px"><div class="popup-hero"><img src="icons/'+em+'.png" alt="" class="popup-hero-ico"></div><div style="font-size:20px;font-weight:800;margin:8px 0 4px">'+ti+'</div>'+chg+'<div style="font-size:14px;color:#5F5E5A">'+desc+'</div>'+extra+'<div class="cl-paired-actions" style="max-width:320px;margin-left:auto;margin-right:auto">'+side+'<button onclick="luLoadRound(false)" style="flex:1;padding:12px;border-radius:12px;font-size:14px;font-weight:800;border:none;background:#0C447C;color:#fff;cursor:pointer">계속 풀기</button></div></div>';
   window.scrollTo(0,0);
 }
 function _infoModal(html){
   return new Promise(function(res){
     var ov=document.createElement('div');
     ov.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px';
-    ov.innerHTML='<div style="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:24px 20px;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.25)"><button class="popup-x" aria-label="닫기">✕</button>'+html+'<button style="margin-top:16px;width:100%;padding:12px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer">확인</button></div>';
+     ov.innerHTML='<div style="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:24px 20px;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.25)">'+html+'<button class="cl-info-close">닫기</button></div>';
     ov.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); res(); }; });
     document.body.appendChild(ov);
   });
@@ -1448,12 +1446,7 @@ async function _eloInfoPopups(qs, wasTimeUp){
   }catch(_){}
 }
 function _luToast(msg){
-  if(!msg) return;
-  var t=document.createElement('div');
-  t.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:#2C2C2A;color:#fff;padding:14px 20px;border-radius:12px;font-size:14px;font-weight:700;max-width:300px;text-align:center;line-height:1.55;box-shadow:0 10px 34px rgba(0,0,0,.3)';
-  t.textContent=msg;
-  document.body.appendChild(t);
-  setTimeout(function(){ t.style.transition='opacity .4s'; t.style.opacity='0'; setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },420); }, 2300);
+  if(msg && typeof clToast==='function') clToast(msg);
 }
 function luFinish(msg){ mqLevelUp=false; mqStopTimer(); mqStopOverTimer(); if(currentUser && typeof srFlush==='function') srFlush(); luResumeClear(mqCert); _luRound=null; mqScreen='home'; mqList=null; renderMCQ(); if(msg) setTimeout(function(){ _luToast(msg); },80); }
 
@@ -1515,8 +1508,8 @@ function renderLuRound(root){ var R=_luRound; if(!R){ luLoadRound(false); return
     '<div style="font-size:18px;font-weight:900;margin:6px 0 2px">이번 라운드 '+R.correct+' / '+R.total+'</div>'+
     '<div style="font-size:14px;color:#888780">'+mqEsc(R.subName||'')+' · 정답률 '+pct+'%</div></div>'+
     chgHTML+wrongHTML+
-    '<div style="display:flex;flex-direction:column;gap:8px;padding:16px 14px 0"><button onclick="luLoadRound(false)" style="border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:800;background:#0C447C;color:#fff;cursor:pointer">계속 풀기 (다음 5문제)</button>'+
-    '<button onclick="luSessionEnd()" style="border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:800;background:#F1F5F9;color:#475569;cursor:pointer">그만하기</button></div></div>';
+    '<div class="cl-paired-actions" style="padding:16px 14px 0"><button onclick="luSessionEnd()">그만하기</button>'+
+    '<button onclick="luLoadRound(false)">계속 풀기</button></div></div>';
   window.scrollTo(0,0);
 }
 function luRoundReview(){ var R=_luRound; if(!R) return; mqResultQs=R.qs.slice(); mqResultAns=Object.assign({},R.ans); _luReviewReturn='luround'; mqOpenReview('wrong',0); }
@@ -1541,8 +1534,8 @@ function renderLuSummary(root){ var cert=mqCert;
     '<div style="background:#fff;border:1px solid #EDE6DD;border-radius:12px;padding:6px 14px;margin:0 14px;text-align:left">'+
     '<div style="display:flex;justify-content:space-between;padding:8px 0;'+(predHTML?'border-bottom:1px solid #F3EEE7;':'')+'font-size:14px"><span>푼 문제</span><b>'+luSessTotal+'문제 ('+rounds+'라운드)</b></div>'+
     predHTML+'</div>'+chgHTML+
-    '<div style="display:flex;flex-direction:column;gap:8px;padding:16px 14px 0"><button onclick="luLoadRound(false)" style="border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:800;background:#0C447C;color:#fff;cursor:pointer">더 풀기</button>'+
-    '<button onclick="luFinish(\'\')" style="border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:800;background:#F1F5F9;color:#475569;cursor:pointer">홈으로</button></div></div>';
+    '<div class="cl-paired-actions" style="padding:16px 14px 0"><button onclick="luFinish(\'\')">홈으로</button>'+
+    '<button onclick="luLoadRound(false)">더 풀기</button></div></div>';
   window.scrollTo(0,0);
 }
 // 기록 페이지

@@ -273,7 +273,7 @@ function mqOpenReview(mode,idx){
   if(mode==='wrong') list = mqResultQs.filter(q=>mqResultAns[q.id]!==undefined && !isCorr(q.ans,mqResultAns[q.id]));
   else if(mode==='unans') list = mqResultQs.filter(q=>mqResultAns[q.id]===undefined);
   else list = mqResultQs.slice();
-  if(!list.length){ alert(mode==='unans'?'미응답 문항이 없습니다. 모두 푸셨어요!':'오답이 없습니다. 모두 맞히셨어요!'); return; }
+  if(!list.length){ alert(mode==='unans'?'모든 문제를 풀었어요!':'모두 맞혔어요!'); return; }
   mqReviewList=list; mqReviewMode=mode; mqInReview=true;
   mqAns=Object.assign({},mqResultAns);
   mqShow={}; list.forEach(q=>{ mqShow[q.id]=true; });   // 정답·해설 항상 펼침
@@ -296,7 +296,7 @@ function mqRetry(){
   mqOXClearList(all);   // 다시 풀기 → O/X 해제(동기화 부활 방지 포함)
   if(mqMode==='wrong') mqList=all.filter(q=>appWrong[q.id]);
   else mqList=all;
-  if(!mqList.length){ alert('다시 풀 문항이 없습니다.'); mqBackHome(); return; }
+  if(!mqList.length){ alert('다시 풀 문제가 없어요.'); mqBackHome(); return; }
   mqAns={}; mqShow={}; mqIdx=0; mqTimeLeft=_sessionSecs(mqList, mqCert); mqScreen='exam'; renderMCQ(); mqStartTimer(); window.scrollTo(0,0);
 }
 
@@ -1290,8 +1290,8 @@ function clOpenOverlay(){
 function clToast(msg){
   var t=document.getElementById('clToast');
   /* [2026-10-15] UIUX_모바일 5부 나-1 — 길면 잘리던 한 줄(nowrap)을 풀고, 누르면 닫히고, 3초 띄운다 */
-  if(!t){ t=document.createElement('div'); t.id='clToast'; t.style.cssText='position:fixed;left:50%;bottom:66px;transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;box-sizing:border-box;background:rgba(20,20,24,.92);color:#fff;padding:10px 16px;border-radius:16px;font-size:14px;font-weight:700;line-height:1.5;text-align:center;z-index:100000;opacity:0;transition:opacity .2s;pointer-events:none'; t.onclick=function(){ t.style.opacity='0'; t.style.pointerEvents='none'; }; document.body.appendChild(t); }
-  t.textContent=msg; t.style.opacity='1'; t.style.pointerEvents='auto';
+  if(!t){ t=document.createElement('div'); t.id='clToast'; t.className='cl-toast'; t.setAttribute('role','status'); t.onclick=function(){ t.style.opacity='0'; t.style.pointerEvents='none'; }; document.body.appendChild(t); }
+  t.textContent=msg; t.classList.toggle('cl-toast-error',/오류|실패|못했|안 됐|안됐/.test(msg)); t.style.opacity='1'; t.style.pointerEvents='auto';
   clearTimeout(t._h); t._h=setTimeout(function(){ t.style.opacity='0'; t.style.pointerEvents='none'; },3000);
 }
 // 글/댓글 작성 후 서버(Cloud Function) 적립분을 폴링해 +NP 토스트 + 잔액 캐시 갱신
@@ -1432,7 +1432,7 @@ function _pushShowBanner(){
   wrap.innerHTML='<div id="pushBanner"><div class="pb-top"><div class="pb-ic"><img src="icons/repeat.png" alt="" class="ic-img"></div>'
     +'<div style="flex:1;min-width:0"><div class="pb-title">복습 알림 받을까요?</div>'
     +'<div class="pb-desc">복습할 문제가 쌓이면 알려드려요. 까먹기 전에 콕 짚어 챙겨드릴게요.</div></div>'
-    +'<button class="pb-x" onclick="_pushDismiss()">×</button></div>'
+     +'</div>'
     +'<div class="pb-btns"><button class="pb-later" onclick="_pushDismiss()">나중에</button>'
     +'<button class="pb-allow" onclick="_pushEnable()">알림 받기</button></div></div>';
   document.body.appendChild(wrap);
@@ -1596,7 +1596,7 @@ function closePrintSheet(){document.getElementById('printSheet').classList.add('
 function prSetScope(s){prScope=s;renderPrintSheet();}
 function prToggleSub(s){let p=prSubjectsPresent();if(prSubsSel===null){prSubsSel={};p.forEach(x=>{prSubsSel[x]=true;});}prSubsSel[s]=!prSubsSel[s];renderPrintSheet();}
 function prToggleOpt(w){if(w==='mn')prMnemonic=!prMnemonic;else if(w==='fold')prFold=!prFold;renderPrintSheet();}
-function renderPrintSheet(){let present=prSubjectsPresent();let allCnt=prCardsFor('all').length,wrongCnt=prCardsFor('wrong').length;let subs=prSelectedSubs();let sel=prCardsFor(prScope).filter(c=>subs.indexOf(c.s)>=0);let chips=present.map(s=>{let on=(prSubsSel===null)||prSubsSel[s];return '<span class="pr-chip'+(on?' on':'')+'" onclick="prToggleSub(\''+prJsStr(s)+'\')">' +s+'</span>';}).join('');let html='<button class="page-back" onclick="closePrintSheet()" aria-label="뒤로">←</button><h3>🖨️ 시험장용 인쇄</h3><p class="pr-desc">폰 반납 대비, 종이로 들고 갈 자료를 만듭니다.</p>'+'<div class="pr-lbl">범위</div><div class="pr-seg">'+'<button class="'+(prScope==='all'?'on':'')+'" onclick="prSetScope(\'all\')">전체 과목<span class="pr-cnt">'+allCnt+'문항</span></button>'+'<button class="'+(prScope==='wrong'?'on':'')+'" onclick="prSetScope(\'wrong\')">오답 복습<span class="pr-cnt">'+wrongCnt+'문항</span></button></div>'+'<div class="pr-lbl">과목 (탭하여 켜고 끄기)</div><div class="pr-chips">'+chips+'</div>'+'<div class="pr-lbl">옵션</div><div class="pr-opts">'+'<label class="pr-opt"><input type="checkbox" '+(prMnemonic?'checked':'')+' onchange="prToggleOpt(\'mn\')"> 암기코드 포함</label>'+'<label class="pr-opt"><input type="checkbox" '+(prFold?'checked':'')+' onchange="prToggleOpt(\'fold\')"> 접지형(질문↔답, 접어서 셀프테스트)</label></div>';if(sel.length===0){html+='<div class="pr-empty">'+(prScope==='wrong'?'오답(미숙·학습중) 카드가 아직 없습니다. 카드를 풀어 복습 이력이 쌓이면 채워집니다.':'선택한 과목에 카드가 없습니다.')+'</div>'+'<button class="pr-go" disabled style="opacity:.5">인쇄할 카드 없음</button>';}else{html+='<button class="pr-go" onclick="doPrint()">인쇄 / PDF로 저장 ('+sel.length+'문항)</button>';}html+='<button class="pr-cancel" onclick="closePrintSheet()">취소</button>';document.getElementById('printSheetBody').innerHTML=html;}
+function renderPrintSheet(){let present=prSubjectsPresent();let allCnt=prCardsFor('all').length,wrongCnt=prCardsFor('wrong').length;let subs=prSelectedSubs();let sel=prCardsFor(prScope).filter(c=>subs.indexOf(c.s)>=0);let chips=present.map(s=>{let on=(prSubsSel===null)||prSubsSel[s];return '<label class="pr-sub-row"><input type="checkbox" '+(on?'checked':'')+' onchange="prToggleSub(\''+prJsStr(s)+'\')">' +s+'</label>';}).join('');let html='<button class="page-back" onclick="closePrintSheet()" aria-label="뒤로">←</button><h3>🖨️ 시험장용 인쇄</h3><p class="pr-desc">폰 반납 대비, 종이로 들고 갈 자료를 만듭니다.</p>'+'<div class="pr-lbl">범위</div><div class="pr-seg">'+'<button class="'+(prScope==='all'?'on':'')+'" onclick="prSetScope(\'all\')">전체 과목<span class="pr-cnt">'+allCnt+'문항</span></button>'+'<button class="'+(prScope==='wrong'?'on':'')+'" onclick="prSetScope(\'wrong\')">오답 복습<span class="pr-cnt">'+wrongCnt+'문항</span></button></div>'+'<div class="pr-lbl">과목 (탭하여 켜고 끄기)</div><div class="pr-chips">'+chips+'</div>'+'<div class="pr-lbl">옵션</div><div class="pr-opts">'+'<label class="pr-opt"><input type="checkbox" '+(prMnemonic?'checked':'')+' onchange="prToggleOpt(\'mn\')"> 암기코드 포함</label>'+'<label class="pr-opt"><input type="checkbox" '+(prFold?'checked':'')+' onchange="prToggleOpt(\'fold\')"> 접지형(질문↔답, 접어서 셀프테스트)</label></div>';if(sel.length===0){html+='<div class="pr-empty">'+(prScope==='wrong'?'오답(미숙·학습중) 카드가 아직 없습니다. 카드를 풀어 복습 이력이 쌓이면 채워집니다.':'선택한 과목에 카드가 없습니다.')+'</div>'+'<button class="pr-go" disabled>인쇄 / PDF로 저장</button>';}else{html+='<button class="pr-go" onclick="doPrint()">인쇄 / PDF로 저장 </button>';}document.getElementById('printSheetBody').innerHTML=html;}
 function doPrint(){let subs=prSelectedSubs();let list=prCardsFor(prScope).filter(c=>subs.indexOf(c.s)>=0);if(!list.length)return;let groups={};subs.forEach(s=>{groups[s]=[];});list.forEach(c=>{if(!groups[c.s])groups[c.s]=[];groups[c.s].push(c);});let scopeLbl=prScope==='wrong'?'오답 복습':'전체 과목';let n=new Date();let ds=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');let body='<div class="pa-h"><span class="t">스포츠지도사 실기·구술 · '+scopeLbl+'</span><span class="m">CertLab · '+ds+'</span></div>';if(prFold)body+='<div class="pa-foldnote">✂ 가운데 점선을 따라 접으면 오른쪽 답이 가려집니다 — 질문을 보고 답해 본 뒤 펴서 확인하세요.</div>';subs.forEach(s=>{let g=groups[s];if(!g||!g.length)return;body+='<div class="pa-sub">'+s+' ('+g.length+')</div><div class="pa-cols">';g.forEach((c,i)=>{let mn=prMnemonic?prMnHTML(c):'';if(prFold){body+='<div class="pa-qa"><div class="pa-qcell"><span class="no">'+(i+1)+'.</span> '+(c.q||'')+'</div>'+'<div class="pa-acell"><div class="pa-a">'+(c.a||'')+'</div>'+mn+'</div></div>';}else{body+='<div class="pa-qa"><p class="pa-q"><span class="no">'+(i+1)+'.</span>'+(c.q||'')+'</p><p class="pa-a">'+(c.a||'')+'</p>'+mn+'</div>';}});body+='</div>';});let pa=document.getElementById('printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa);}pa.className=prFold?'pa-fold':'';pa.innerHTML=body;closePrintSheet();setTimeout(()=>{window.print();},60);}
 
 
@@ -1866,11 +1866,11 @@ function mpRenderHome(){
     + _mpRow('결제 내역', '', 'mpShowPayments()', 'go')
     + _mpRow('내가 쓴 글', '', 'mpShowMyPosts()', 'go')
     + _mpRow('내가 쓴 댓글', '', 'mpShowMyComments()', 'go')
-    + (bn ? _mpRow('닉네임', cmEsc(bn)+' · 변경 불가', '', 'still') : _mpRow('닉네임', '설정하기', 'mpChangeNick()', 'go'))
+     + (bn ? _mpRow('닉네임', cmEsc(bn)+' · 변경 불가', '', 'still') : _mpRow('닉네임', '설정', 'mpChangeNick()', 'go'))
     + '<div class="mp-alert-group">기본 알림</div>'
     /* [2026-10-13 크리스] 복습 알림 — 끄면 userData.pushOff=true(서버 runReviewPush 가 건너뜀) · 브라우저 권한은 안 건드린다 */
-    + '<div class="my-row-static my-push"><span>복습 알림<small>복습할 때가 된 문제를 알려 드려요</small></span>'
-    +   '<button type="button" class="dg-switch" id="mpPushSw" onclick="mpTogglePush()"><i class="dg-switch-knob"></i><span id="mpPushState">확인 중…</span></button></div>'
+     + ((typeof CL_IOS_APP!=='undefined' && CL_IOS_APP) ? '' : '<div class="my-row-static my-push"><span>복습 알림<small>복습할 때가 된 문제를 알려 드려요</small></span>'
+     +   '<button type="button" class="dg-switch" id="mpPushSw" onclick="mpTogglePush()"><i class="dg-switch-knob"></i><span id="mpPushState">확인 중…</span></button></div>')
     + '<div class="mp-alert-group">마케팅 알림</div>'
     + '<div class="my-row-static my-push"><span>이벤트·할인 소식(메일·푸시)<small id="mpAdDate"></small></span>'
     +   '<button type="button" class="dg-switch" id="mpAdSw" onclick="mpToggleAd()"><i class="dg-switch-knob"></i><span id="mpAdState">꺼짐</span></button></div>'
@@ -1992,10 +1992,10 @@ function mpShowEnts(){
       var 날 = s.exp ? new Date(s.exp) : null;
       var 까지 = 날 ? (날.getFullYear()+'.'+(날.getMonth()+1)+'.'+날.getDate()) : '-';
       var 남음 = (s.글==='이용중' && s.exp) ? Math.ceil((s.exp - Date.now())/86400000) : 0;
-      h += '<div style="margin:0 16px 10px;padding:12px 14px;border:1px solid #E8E2DA;border-radius:12px;background:#fff">'
+       h += '<div class="mp-ent-row">'
         +   '<div style="display:flex;align-items:center;gap:8px">'
         +     '<span style="font-size:16px;font-weight:700;color:#2B3A4B">'+cmEsc(certFull(x.cert)||x.cert)+'</span>'
-        +     '<span style="padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;color:'+s.색+';background:'+s.바탕+'">'+s.글+'</span>'
+         +     '<span style="font-size:14px;font-weight:700;color:'+s.색+'">'+s.글+'</span>'
         +   '</div>'
         +   '<div style="margin-top:6px;font-size:14px;color:#5A6B7C">'
         +     cmEsc(mpPlanLabel(x.days)) + ' · ' + 까지 + ' 까지'
@@ -2005,13 +2005,12 @@ function mpShowEnts(){
     });
   }
   /* [2026-10-15] 플레이 결제가 붙은 앱(TWA)에선 이 단추를 보인다 — 숨기면 앱 안에서 이용권 창을 열 길이 무료 한도뿐이다(크리스 「결제창이 안뜬다」) */
-  var _payCls = (typeof _playReady === 'function' && _playReady()) ? '' : ' class="web-pay-only"';
-  h += '<div'+_payCls+' style="margin:14px 16px 0"><button onclick="showPlanPopup()" '
+   var _payCls = ((typeof CL_IOS_APP!=='undefined' && CL_IOS_APP) || (typeof _playReady === 'function' && _playReady())) ? '' : ' class="web-pay-only"';
+   h += '<div'+_payCls+' style="margin:14px 16px 0"><div class="mp-buy-note">지금 보고 있는 시험의 이용권이에요.</div><button onclick="showPlanPopup()" '
     +  'style="width:100%;padding:12px;background:#185FA5;color:#fff;'
     +  'border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer">'
     +  '<img src="icons/card.png" alt="" class="ic-img ic-in"> ' + cmEsc(certFull(activeCertId())||'') + ' 이용권 구매·연장</button>'
-    +  '<div style="margin-top:6px;font-size:12px;color:#8A7D6E;text-align:center">'
-    +  '지금 보고 있는 시험의 이용권을 삽니다. 다른 시험은 그 시험으로 옮긴 뒤 눌러 주세요.</div></div>';
+     +  '</div>';
   box.innerHTML = h;
 }
 /* 2026-11-07 크리스 「마이페이지에 개인/보안 메뉴 만들고 이안에 탈퇴 만들고 이 안에 탈퇴 버튼 넣자」
@@ -2085,14 +2084,14 @@ function mpExpiryText(p){
 }
 function mpPayStatus(p){
   var s=p.status;
-  if(s==='revoked') return '<span style="font-size:12px;font-weight:700;color:#A32D2D;background:#FCEBEB;padding:2px 8px;border-radius:12px">철회</span>';
-  if(s==='rejected') return '<span style="font-size:12px;font-weight:700;color:#A89C8E;background:#F0F0F0;padding:2px 8px;border-radius:12px">거절</span>';
-  if(s==='pending') return '<span style="font-size:12px;font-weight:700;color:#A8650A;background:#FFF4E0;padding:2px 8px;border-radius:12px">승인대기</span>';
+   if(s==='revoked') return '<span class="mp-pay-status">철회</span>';
+   if(s==='rejected') return '<span class="mp-pay-status">거절</span>';
+   if(s==='pending') return '<span class="mp-pay-status">승인대기</span>';
   var ent=(window._cmUserDoc&&window._cmUserDoc.entitlements&&window._cmUserDoc.entitlements[p.certType])||null;
   var now=Date.now();
   var exp=ent&&ent.expireAt?(ent.expireAt.toDate?ent.expireAt.toDate().getTime():new Date(ent.expireAt).getTime()):0;
-  if(ent&&ent.plan==='ACTIVE'&&exp>now) return '<span style="font-size:12px;font-weight:700;color:#15793F;background:#E7F6EC;padding:2px 8px;border-radius:12px">이용중</span>';
-  return '<span style="font-size:12px;font-weight:700;color:#A89C8E;background:#F0F0F0;padding:2px 8px;border-radius:12px">만료</span>';
+   if(ent&&ent.plan==='ACTIVE'&&exp>now) return '<span class="mp-pay-status on">이용중</span>';
+   return '<span class="mp-pay-status">만료</span>';
 }
 function mpFmtDate(d){ return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate(); }
 async function mpShowMyPosts(){
@@ -2126,7 +2125,7 @@ async function mpChangeNick(){
   if(!currentUser) return;
   if(window._cmUserDoc && window._cmUserDoc.boardNick){ alert('닉네임은 한 번 정하면 바꿀 수 없어요.'); return; }
   var cur=cmGetNick(); if(cur==='익명') cur='';
-  var nv=prompt('새 닉네임을 입력하세요 (20자 이내)', cur);
+  var nv=await clInput('새 닉네임을 입력해 주세요 (20자 이내)', cur, '저장');
   if(nv==null) return; nv=nv.trim();
   if(!nv){ alert('닉네임을 입력해 주세요.'); return; }
   if(nv.length>20){ alert('닉네임은 20자 이내로 해주세요.'); return; }

@@ -57,9 +57,9 @@ async function submitReport() {
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     closeReport();
-    alert('✅ 신고가 접수되었습니다. 감사합니다!');
+    alert('신고했어요. 확인 후 조치할게요.');
   } catch(e) {
-    alert('오류가 발생했습니다: ' + e.message);
+    alert('오류가 났어요: ' + e.message);
   }
 }
 
@@ -78,9 +78,9 @@ function selectCSType(el, type) {
   el.classList.add('selected');
 }
 async function submitCS() {
-  if (!selectedCSType) { alert('카테고리를 선택해주세요.'); return; }
+  if (!selectedCSType) { alert('종류를 골라 주세요.'); return; }
   const detail = document.getElementById('csDetail').value.trim();
-  if (!detail) { alert('내용을 입력해주세요.'); return; }
+  if (!detail) { alert('내용을 적어 주세요.'); return; }
   try {
     await db.collection('reports').add({
       question: '[고객센터]',
@@ -95,9 +95,9 @@ async function submitCS() {
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     closeCS();
-    alert('✅ 접수되었습니다. 소중한 의견 감사합니다!');
+    alert('문의를 보냈어요.');
   } catch(e) {
-    alert('오류가 발생했습니다: ' + e.message);
+    alert('오류가 났어요: ' + e.message);
   }
 }
 
@@ -1265,9 +1265,9 @@ function checkMilestone(n){
   document.getElementById('milestoneBox').classList.remove('hidden');
 }
 function closeMilestone(){document.getElementById('milestoneBox').classList.add('hidden');}
-function srEditExam(){
+async function srEditExam(){
   const cur=srExamOverride[SR_CERT]||SR_DEFAULT_EXAM[SR_CERT]||'';
-  const v=prompt('시험일을 입력하세요 (YYYY-MM-DD)',cur);
+  const v=await clInput('시험일을 입력해 주세요 (YYYY-MM-DD)',cur,'저장');
   if(!v) return;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ alert('날짜 형식이 올바르지 않습니다. 예: 2026-06-23'); return; }
   srExamOverride[SR_CERT]=v; srFlush(); refresh();
@@ -1376,7 +1376,7 @@ function shuffle(){
   current=0;isFlipped=false;learnOpen=false;refresh();
 }
 async function resetWrong(){
-  if(!(await clConfirm('오답 표시를 모두 초기화할까요?', '초기화')))return;
+  if(!(await clConfirm('오답 표시를 모두 초기화할까요?', '초기화하기')))return;
   cards.forEach(c=>c.w=false);
   if(reviewMode){reviewMode=false;document.getElementById('btnReview').classList.remove('review-on');document.getElementById('modePill').className='mode-pill';document.getElementById('modePill').textContent='전체';}
   current=0;isFlipped=false;learnOpen=false;refresh();

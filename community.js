@@ -218,6 +218,7 @@ async function cmSubmitPost(){
 }
 var cmCurPost=null, cmMyVote=0;
 async function cmOpenDetail(id){
+  var actionMenu=document.getElementById('cmActionMenu'); if(actionMenu) actionMenu.classList.add('hidden');
   var _cv=document.getElementById('communityView');
   if(_cv && _cv.classList.contains('hidden')){ ['homeView','bodybuildingView','mcqView','myPageView'].forEach(function(x){var el=document.getElementById(x); if(el) el.classList.add('hidden');}); _cv.classList.remove('hidden'); var _cs=document.getElementById('certSwitch'); if(_cs) _cs.classList.remove('hidden'); }
   document.getElementById('cmListWrap').classList.add('hidden');
@@ -248,6 +249,11 @@ async function cmOpenDetail(id){
     if(p.board!=='notice') cmLoadComments();
   }catch(e){ console.warn('cmOpenDetail',e); box.innerHTML='<div class="cm-empty">글을 불러오지 못했어요.</div>'; }
 }
+function cmToggleActions(){
+  var menu=document.getElementById('cmActionMenu'), btn=document.querySelector('.cm-more-btn');
+  if(!menu) return; menu.classList.toggle('hidden');
+  if(btn) btn.setAttribute('aria-expanded', menu.classList.contains('hidden')?'false':'true');
+}
 function cmIsMobileShare(){
   try{
     if(!navigator.share) return false;
@@ -268,7 +274,7 @@ function cmSharePost(){
 }
 function cmCopyFallback(url){
   try{ var i=document.createElement('input'); i.value=url; i.style.position='fixed'; i.style.opacity='0'; document.body.appendChild(i); i.select(); document.execCommand('copy'); document.body.removeChild(i); if(typeof clToast==='function') clToast('링크가 복사되었어요'); }
-  catch(_){ try{ prompt('아래 링크를 복사하세요', url); }catch(__){} }
+  catch(_){ if(typeof clInput==='function') clInput('아래 링크를 복사해 주세요', url, '복사하기'); }
 }
 function cmCloseDetail(){
   document.getElementById('cmDetail').classList.add('hidden');
@@ -376,7 +382,7 @@ async function cmAddComment(){
 }
 async function cmDeleteComment(cid){
   if(!cmCurPost) return;
-  if(!(await clConfirm('댓글을 삭제할까요?', '삭제'))) return;
+  if(!(await clConfirm('댓글을 삭제할까요?', '삭제하기'))) return;
   var pref=db.collection('posts').doc(cmCurPost._id);
   try{
     await pref.collection('comments').doc(cid).delete();
@@ -387,7 +393,7 @@ async function cmDeleteComment(cid){
 }
 async function cmDeletePost(){
   if(!cmCurPost) return;
-  if(!(await clConfirm('이 글을 삭제할까요? 삭제하면 되돌릴 수 없어요.', '삭제'))) return;
+  if(!(await clConfirm('이 글을 삭제할까요? 삭제하면 되돌릴 수 없어요.', '삭제하기'))) return;
   var _prevBal=(typeof mileageBalance==='function')?mileageBalance(myMileageLots):0;
   try{
     await db.collection('posts').doc(cmCurPost._id).delete(); cmInvalidateCache();
@@ -532,7 +538,7 @@ function cmTodayHTML(p){
 async function cmReport(){
   if(!currentUser){ alert('신고하려면 로그인이 필요해요.'); return; }
   if(!cmCurPost) return;
-  var reason=prompt('신고 사유를 적어주세요 (욕설 · 광고 · 도배 등)');
+  var reason=await clChoice('신고 사유를 골라 주세요', ['욕설·비방','광고·홍보','도배·스팸','잘못된 정보','기타'], '신고하기');
   if(reason==null) return; reason=(reason||'').trim().slice(0,1000);   // [2026-11-16] 규칙이 1000자까지만 받는다
   try{
     await db.collection('reports').add({
@@ -540,6 +546,6 @@ async function cmReport(){
       reason:(reason||'(사유 없음)'), reporterUid:currentUser.uid, reporterNick:cmGetNick(),
       status:'open', createdAt:firebase.firestore.FieldValue.serverTimestamp()
     });
-    alert('신고가 접수됐어요. 검토 후 조치할게요.');
+    alert('신고했어요. 검토 후 조치할게요.');
   }catch(e){ console.warn('cmReport',e); alert('신고 중 오류가 났어요.'); }
 }

@@ -135,8 +135,44 @@ function _clDlg(msg, okTxt, noTxt){
     try{ ok.focus(); }catch(_){}
   });
 }
-function clNotice(msg){ return _clDlg(msg, '확인'); }
-function clConfirm(msg){ return _clDlg(msg, '확인', '취소'); }   // 2026-11-07 크리스 「좌측 취소 우측 확인」 — 단추 글자는 늘 취소·확인
+function clNotice(msg){ return _clDlg(msg, '닫기'); }
+function clConfirm(msg, okTxt){ return _clDlg(msg, okTxt||'진행하기', '닫기'); }
+function clInput(title, value, action){
+  return new Promise(function(resolve){
+    var ov=document.createElement('div'); ov.className='cl-dlg-ov';
+    ov.innerHTML='<div class="cl-dlg" role="dialog" aria-modal="true"><label class="cl-dlg-msg" for="clInputValue"></label><input id="clInputValue" class="cl-dlg-input" type="text"><div class="cl-dlg-btns"><button type="button" class="cl-dlg-no">닫기</button><button type="button" class="cl-dlg-ok"></button></div></div>';
+    ov.querySelector('label').textContent=title; var input=ov.querySelector('input'); input.value=value||'';
+    ov.querySelector('.cl-dlg-ok').textContent=action||'저장';
+    function done(v){ document.removeEventListener('keydown',key,true); ov.remove(); resolve(v); }
+    function key(e){ if(e.key==='Escape') done(null); else if(e.key==='Enter'){ e.preventDefault(); done(input.value); } }
+    ov.querySelector('.cl-dlg-no').onclick=function(){done(null);};
+    ov.querySelector('.cl-dlg-ok').onclick=function(){
+      if(action==='복사하기'){
+        input.select();
+        try{ if(!document.execCommand('copy')) return; }catch(_){ return; }
+      }
+      done(input.value);
+    };
+    ov.onclick=function(e){if(e.target===ov) done(null);};
+    document.addEventListener('keydown',key,true); document.body.appendChild(ov); input.focus(); input.select();
+  });
+}
+function clChoice(title, options, action){
+  return new Promise(function(resolve){
+    var ov=document.createElement('div'); ov.className='cl-dlg-ov';
+    ov.innerHTML='<div class="cl-dlg" role="dialog" aria-modal="true"><div class="cl-dlg-msg"></div><div class="cl-choice-list"></div><div class="cl-dlg-btns"><button type="button" class="cl-dlg-no">닫기</button><button type="button" class="cl-dlg-ok"></button></div></div>';
+    ov.querySelector('.cl-dlg-msg').textContent=title;
+    var list=ov.querySelector('.cl-choice-list');
+    options.forEach(function(label,i){ var row=document.createElement('label'); row.className='cl-choice-row'; var radio=document.createElement('input'); radio.type='radio'; radio.name='clChoice'; radio.value=label; radio.checked=i===0; row.appendChild(radio); row.appendChild(document.createTextNode(label)); list.appendChild(row); });
+    ov.querySelector('.cl-dlg-ok').textContent=action||'저장';
+    function done(v){ document.removeEventListener('keydown',key,true); ov.remove(); resolve(v); }
+    function key(e){ if(e.key==='Escape') done(null); }
+    ov.querySelector('.cl-dlg-no').onclick=function(){done(null);};
+    ov.querySelector('.cl-dlg-ok').onclick=function(){ var pick=ov.querySelector('input:checked'); done(pick?pick.value:null); };
+    ov.onclick=function(e){if(e.target===ov) done(null);};
+    document.addEventListener('keydown',key,true); document.body.appendChild(ov);
+  });
+}
 window.alert=function(m){ clNotice(m); };
 /* ★★ [2026-10-15] 저절로 뜨는 팝업은 한 번에 하나만 — 크리스 「동시에 뜰때는 우선순위 정해서 하나만 뜨게하고
  *   그거 뜨고 문제를 몇문제 더 풀면 팝업 뜨도록 시간텀을 둬」(로그인 뒤 환급 안내와 다른 안내가 위아래로 같이 떴다).
@@ -186,8 +222,8 @@ function maybeInvitePrompt(){
   ov.innerHTML='<div style="background:#fff;border-radius:16px;max-width:360px;width:100%;padding:16px 16px 12px;text-align:center">'
     + '<div style="font-size:16px;font-weight:800;color:#2B3A4B;margin-bottom:4px">벌써 '+REF_SOLVE_NEED+'문제 넘게 푸셨어요 👏</div>'
     + '<div style="font-size:14px;color:#5A6B7C;line-height:1.6">같이 공부할 친구를 부르면 한 달이 무료예요</div>'
-    + _refShareBlockHTML('solve30')
-    + '<button onclick="document.getElementById(\'invitePromptOv\').remove()" style="background:none;border:none;color:#8A7D6E;font-size:14px;padding:6px 10px;cursor:pointer">다음에 할게요</button>'
+    + '<div class="cl-invite-actions"><button onclick="document.getElementById(\'invitePromptOv\').remove()">다음에</button>'
+    + '<button onclick="shareReferral(\'solve30\')">친구에게 보내기</button></div>'
     + '</div>';
   document.body.appendChild(ov);
 }
@@ -509,7 +545,7 @@ async function loadUserPlan(user) {
       userJoinedAt = { seconds: Math.floor(Date.now()/1000) };   // 방금 만든 문서 = 오늘 가입 → 첫날 몰아주기
       userEnt = ent; syncPlanMirror(); updateAuthBar(); _marketingConsentUid = user.uid;
       try{ localStorage.setItem('marketingConsentPending_'+user.uid,'1'); }catch(_){}
-      showWelcomePopup(); loadUserData();
+      document.getElementById('marketingConsentPopup').classList.remove('hidden'); loadUserData();
       if(typeof pwaSignupBanner==='function') pwaSignupBanner();
       return;
     }
@@ -968,7 +1004,7 @@ function toggleRefundNotice(){
   if(!m||!b) return;
   var 펼침 = m.hasAttribute('hidden');
   if(펼침) m.removeAttribute('hidden'); else m.setAttribute('hidden','');
-  b.textContent = 펼침 ? '접기 ▴' : '더보기 ▾';
+  b.textContent = 펼침 ? '▴' : '▾'; b.setAttribute('aria-label', 펼침 ? '접기' : '펼치기');
 }
 function _emailAuthSay(msg){
   var m=document.getElementById('emailAuthMsg'); if(!m) return;
@@ -1056,7 +1092,7 @@ function signInWithKakao(){
   }
 }
 async function signOut() {
-  if (await clConfirm('로그아웃 하시겠어요?', '로그아웃')) {
+  if (await clConfirm('로그아웃할까요?', '로그아웃')) {
     auth.signOut();
   }
 }
@@ -1241,7 +1277,7 @@ function showLoginPopup(mode='default') {
   var loginRow=popup.querySelector('.login-row'); if(loginRow) loginRow.style.display='';
   var emailWrap=document.getElementById('emailAuthWrap'); if(emailWrap) emailWrap.style.display='';
   var later=popup.querySelector('.auth-sheet-close'); if(later){ later.textContent='나중에'; later.style.background=''; later.style.color=''; }
-  title.innerHTML = '<img src="icons/gift.png" alt="" class="ic-img ic-in"> CertLab';
+  title.textContent = '로그인';
   if (mode === 'guest_limit') {
     /*
      * '내일 오세요' 로 끝내지 않는다.
@@ -1252,7 +1288,7 @@ function showLoginPopup(mode='default') {
      */
     sub.textContent = _limitMsg('가입하면 오늘 '+(typeof _firstDayDaily==='function'?_firstDayDaily():50)+'문제까지 이어서 풀 수 있고, 학습 기록도 남아요.');
   } else {
-    sub.textContent = '로그인하시면 모든 기능을 쓰실 수 있습니다.';
+    sub.textContent = '로그인하면 이어서 풀 수 있어요.';
   }
   if(typeof updateEventBanner==='function') updateEventBanner();
   _hideNudges();   // 떠 있는 잔소리 배너를 치우고 이 팝업만 남긴다
@@ -1278,7 +1314,7 @@ function hideLoginPopup() {
   var popup=document.getElementById('loginPopup');
   var welcome=popup.classList.contains('welcome-mode');
   popup.classList.add('hidden');
-  if(welcome && _marketingConsentUid===currentUser?.uid) document.getElementById('marketingConsentPopup').classList.remove('hidden');
+  if(welcome) popup.classList.remove('welcome-mode');
 }
 async function saveMarketingConsent(allow) {
   if(!currentUser || _marketingConsentUid!==currentUser.uid) return;
@@ -1328,7 +1364,7 @@ function _delSyncView() {
 }
 async function deleteMyAccount() {
   if (!firebaseReady || !db || !currentUser) { alert('로그인 상태에서만 탈퇴할 수 있어요.'); return; }
-  if (!(await clConfirm('정말 계정을 영구 삭제할까요?\n삭제된 학습 기록·이용권·마일리지는 되돌릴 수 없습니다.', '영구 삭제'))) return;
+  if (!(await clConfirm('계정을 영구 삭제할까요?\n삭제된 학습 기록·이용권·포인트는 되돌릴 수 없어요.', '삭제하기'))) return;
   var btn = document.getElementById('delGoBtn');
   if (btn) { btn.disabled = true; btn.textContent = '삭제 중…'; }
   var uid = currentUser.uid;
@@ -1607,6 +1643,7 @@ function _togglePayUI(show){
   if(!show){ var m=document.querySelector('.discount-msg'); if(m) m.style.display='none'; }
 }
 function showAppWebPay(){
+  document.getElementById('planPopup').classList.add('app-brief');
   _togglePayUI(false);
   var t=document.getElementById('planSheetTitle'); if(t) t.innerHTML='<img src="icons/target.png" alt="" class="ic-img ic-in"> 멤버십 이용권';
   var sub=document.getElementById('planSub'); if(sub) sub.textContent='맞춤 합격플랜과 무제한 문제풀이는 멤버십에서 이용할 수 있어요.';
@@ -1614,17 +1651,19 @@ function showAppWebPay(){
   /* [2026-10-14] 플레이 정책 — 앱 안에서 바깥(웹) 결제로 이끄는 말을 쓰지 않는다(안티 스티어링).
    *   크리스 「앱스토어 결제 가잖아 · 일구미처럼」 → 구글 플레이 결제를 붙일 때까지 앱에서는 안내만 한다. */
   if(st) st.innerHTML='<div style="text-align:center;padding:16px 8px;font-size:14px;color:#3A4A5E;line-height:1.9">이용권이 있으면 모든 문제와 해설을<br>제한 없이 볼 수 있어요.<br><span style="font-size:12px;color:#8A7D6E">앱 안 결제는 곧 열려요.</span></div>'
-    +'<button onclick="hidePlanPopup()" style="width:100%;padding:12px;margin-top:6px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer">확인</button>';
+    +'<button onclick="hidePlanPopup()" style="width:100%;padding:12px;margin-top:6px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer">닫기</button>';
   _planPopupShow();
 }
 function showAppDailyDone(){
+  document.getElementById('planPopup').classList.add('app-brief');
   _togglePayUI(false);
   var t=document.getElementById('planSheetTitle'); if(t) t.innerHTML='<img src="icons/checklist.png" alt="" class="ic-img ic-in"> 오늘 무료 학습 완료!';
   var sub=document.getElementById('planSub'); if(sub) sub.textContent=_limitMsg('내일 다시 오면 새 문제로 이어서 풀 수 있어요.');
-  var st=document.getElementById('planStats'); if(st) st.innerHTML='<div style="text-align:center;padding:20px 8px;font-size:14px;color:#3A4A5E;line-height:1.9"><img src="icons/check.png" alt="" class="ic-img ic-in"> 매일 꾸준히가 합격의 지름길!<br>오늘도 수고했어요</div>'+_refShareBlockHTML()+'<button onclick="hidePlanPopup()" style="width:100%;padding:12px;margin-top:6px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer">확인</button>';
+  var st=document.getElementById('planStats'); if(st) st.innerHTML='<div style="text-align:center;padding:20px 8px;font-size:14px;color:#3A4A5E;line-height:1.9"><img src="icons/check.png" alt="" class="ic-img ic-in"> 매일 꾸준히가 합격의 지름길!<br>오늘도 수고했어요</div>'+_refShareBlockHTML()+'<button onclick="hidePlanPopup()" style="width:100%;padding:12px;margin-top:6px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer">닫기</button>';
   _planPopupShow();
 }
 function showPlanPopup(membership) {
+  document.getElementById('planPopup').classList.remove('app-brief');
   const cert = activeCertId();
   const _inApp = (typeof pwaStandalone==='function' && pwaStandalone());
   if (_inApp && !_playReady()) {   // 설치앱: Play 정책 — 구글 결제가 안 붙은 판이면 가격/결제 노출 금지
@@ -1776,9 +1815,9 @@ function recalcPay(){
   const card=document.getElementById('btnCardPay');
   const price0=selectedPlanPrice||0, applied0=_pointsFor(price0), payable0=price0-applied0;
   if(card && !card.disabled){
-    card.innerHTML = '<img src="icons/card.png" alt="" class="ic-img ic-in"> '+((price0>0 && payable0<=0) ? '포인트 '+applied0.toLocaleString()+'P로 바로 시작'
-      : applied0>0 ? payable0.toLocaleString()+'원 카드 결제 (포인트 '+applied0.toLocaleString()+'P 사용)'
-      : '카드로 결제');
+    card.innerHTML = '<img src="icons/card.png" alt="" class="ic-img ic-in"> 결제하기';
+    var detail=document.getElementById('payAmountDetail');
+    if(detail) detail.textContent='낼 금액 '+payable0.toLocaleString()+'원'+(applied0>0?' · 포인트 '+applied0.toLocaleString()+'P 사용':'');
   }
 }
 
@@ -1932,7 +1971,7 @@ async function startCardPayment(){
     else if(/보유 포인트가 부족/.test(m) && mileApplyOn) alert('조금 전에 연 결제창이 포인트를 잡아 두고 있어요(30분 뒤 풀려요).\n지금 바로 결제하려면 「보유 포인트 사용」을 끄고 다시 눌러 주세요.');
     else alert('결제를 시작하지 못했어요.\n' + m);
   }finally{
-    if(btn){ btn.disabled=false; btn.innerHTML='<img src="icons/card.png" alt="" class="ic-img ic-in"> 카드로 결제'; recalcPay(); }
+    if(btn){ btn.disabled=false; btn.innerHTML='<img src="icons/card.png" alt="" class="ic-img ic-in"> 결제하기'; recalcPay(); }
   }
 }
 
@@ -2009,6 +2048,8 @@ var AICREDIT_DEFAULT={ grade:[{n:10,p:29000},{n:30,p:79000},{n:50,p:120000},{n:1
 function _aiPacks(kind){ var c=(_pricingCfg&&_pricingCfg.aiCredits&&_pricingCfg.aiCredits[kind]); var a=Array.isArray(c)?c:AICREDIT_DEFAULT[kind]; a=a.filter(function(x){return x&&+x.n>0;}); return a.length?a:AICREDIT_DEFAULT[kind]; }
 var _aiBuyKind='grade', _aiBuyIdx=0;
 function openAiBuy(kind){
+  /* [2026-12-24 크리스 「ai기능은 안써 숨겨」「입금받는 형태도 안해」] AI 충전(계좌 입금) 창은 어디서도 열지 않는다 */
+  if(typeof AI_OFF!=='undefined'&&AI_OFF) return;
   if(!currentUser){ if(typeof showLoginPopup==='function') showLoginPopup(); return; }
   _aiBuyKind=(kind==='explain'?'explain':'grade'); _aiBuyIdx=0;
   var isG=_aiBuyKind==='grade', packs=_aiPacks(_aiBuyKind);
@@ -2026,7 +2067,7 @@ function openAiBuy(kind){
       +'<b style="font-size:14px;color:#6D28D9">'+pr.toLocaleString()+'원</b></label>';
   }).join(''); }
   var nm=document.getElementById('aiBuyName'); if(nm) nm.value=(currentUser&&currentUser.displayName)||'';
-  var ov=document.getElementById('aiBuyOv'); if(ov) ov.classList.remove('hidden');
+  var ov=document.getElementById('aiBuyOv'); if(ov && !(typeof CL_IOS_APP!=='undefined' && CL_IOS_APP)) ov.classList.remove('hidden');
 }
 function _aiPickPack(i){ _aiBuyIdx=i; openAiBuy(_aiBuyKind); }
 function closeAiGradeBuy(){ var ov=document.getElementById('aiBuyOv'); if(ov) ov.classList.add('hidden'); }
@@ -2111,6 +2152,8 @@ function mountSubjExam(id){
 // 주관식 화면 상단: 크레딧 잔액 + 첨삭 기록 버튼
 var _subjHeaderCert=null;
 function renderSubjHeader(cert){ _subjHeaderCert=cert; var el=document.getElementById('subjHeader'); if(!el) return;
+  /* [2026-12-24 크리스 「ai기능은 안써 숨겨」「어디든 안나오게」] 첨삭·해설 충전·기록 머리줄을 통째로 숨긴다 */
+  if(typeof AI_OFF!=='undefined'&&AI_OFF){ el.innerHTML=''; return; }
   el.innerHTML='<div class="subj-hdrbar">'
     +((typeof AI_OFF!=='undefined'&&AI_OFF)?'':'<span class="subj-bal">🤖 첨삭 <b id="subjBalG">'+gradeBal().toLocaleString()+'</b>회 · 해설 <b id="subjBalE">'+explainBal().toLocaleString()+'</b>회</span>')
     +'<span style="flex:1"></span>'
@@ -2162,7 +2205,8 @@ function showPaySuccess(info){
   document.getElementById('psuccSub').textContent = info.sub || (pointOnly ? '포인트로 결제 완료! 즉시 활성화되었습니다.' : '이용권이 즉시 활성화되었습니다.');
   document.getElementById('psuccPlan').innerHTML = '<b>['+cmEsc(info.certName)+'] '+cmEsc(info.planLabel)+'</b>'+(info.expireAt?('<br>만료일: '+info.expireAt.toLocaleDateString('ko-KR')):'');
   var wrap=document.getElementById('psuccDepositWrap');
-  if(pointOnly){ wrap.style.display='none'; }
+  /* [2026-12-24 크리스 「입금받는 형태도 안해」] 계좌 입금 안내는 늘 숨긴다 — 카드 결제만 받는다 */
+  if(true){ wrap.style.display='none'; }
   else {
     wrap.style.display='';
     document.getElementById('psuccAmt').innerHTML = '입금액: <b>'+(info.payable||0).toLocaleString()+'원</b>';
@@ -2184,7 +2228,7 @@ function showPtModal(kind, points, certLabel){
    *   링크는 새 창 대신 앱 안에서 열려 게시글이 문제 화면 밑에 붙었다(크리스 폰 2026-10-15). */
   var _app=(typeof pwaStandalone==='function' && pwaStandalone()) || (typeof CL_IOS_APP!=='undefined' && CL_IOS_APP);   /* 2026-11-15 아이폰 앱도 「포인트로 전액 결제」 안내를 뺀다(애플 3.1.1) */
   var _use=_app ? '' : ' 이용권 결제에 전액 쓸 수 있어요.';
-  var _gl=ov.querySelector('a[onclick="ptGoGuide()"]'); if(_gl && _gl.parentNode) _gl.parentNode.style.display=_app?'none':'';
+  var _gl=ov.querySelector('button[onclick="ptGoGuide()"]'); if(_gl) _gl.style.display=_app?'none':'';
   if(kind==='referral'){
     ti.textContent='추천 보상 '+points.toLocaleString()+'포인트!';
     sub.textContent='친구 초대 보상이에요.'+_use+' (1P = 1원 · 유효기간 1년)';
@@ -2202,7 +2246,7 @@ function showPtModal(kind, points, certLabel){
     if(certLabel && points>1000){
       sub.textContent='합격 후기 보상! '+certLabel+' 결제금액 '+points.toLocaleString()+'원 전액 환급이에요. (유효기간 1년)';
     } else {
-      sub.textContent='이용권 결제에 사용할 수 있어요. (1P = 1원 · 유효기간 1년)';
+       sub.textContent=(_app?'':'이용권 결제에 쓸 수 있어요. ')+'(1P = 1원 · 유효기간 1년)';
     }
   } else {
     ti.textContent=points.toLocaleString()+'포인트가 차감되었어요';

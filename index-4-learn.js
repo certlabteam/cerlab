@@ -1649,8 +1649,8 @@ function renderSaExam(root, q, qs, pct, examName, examSet){
     '<div class="qcard">'+(jaryo?'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_qUl(q,_jr3Strip(jaryo,q))))),q)).replace(/ \/ /g,'<br>')))/* [2026-10-19] 분류형 머리표 「[유량변수 / 저량변수]」는 「 / 」 줄바꿈에 갈려 두 줄로 보였다 — 「[유량변수] / [저량변수]」 한 줄로(크리스 「[유량변수]/[저량변수] 이렇게 표시되어야지 문제보기에」 intro25_7) */+'</div>':'')+imgBlock(q)+
     '<div class="sa-list">'+inputs+'</div>'+
     '<div class="mcq-foot"><button class="mbtn mbtn-prev" '+(mqIdx===0?'disabled':'')+' onclick="mqNav(-1)">\u25C0 \uC774\uC804</button>'+
-    '<button class="mbtn mbtn-exp" onclick="mqToggleExp(\''+qid+'\')">'+(showExp?'\uC815\uB2F5 \uC228\uAE30\uAE30':'\uC815\uB2F5\u00B7\uD574\uC124')+'</button>'+
-    '<button class="mbtn mbtn-next" onclick="mqNav(1)">'+(mqIdx>=qs.length-1?(mqInReview?'\uACB0\uACFC\uB85C \u2713':'\uCC44\uC810 \u2713'):'\uB2E4\uC74C \u25B6')+'</button></div>'+
+    '<button class="mbtn mbtn-exp'+(showExp?' on':'')+'" onclick="mqToggleExp(\''+qid+'\')">해설</button>'+
+    '<button class="mbtn mbtn-next" onclick="mqNav(1)">'+(mqIdx>=qs.length-1?(mqInReview?'결과로':'채점'):'다음')+'</button></div>'+
     expHTML+'</div>';
   resolveImages(root); if(typeof fmtJaryo==='function') fmtJaryo(root);
 }
@@ -1905,7 +1905,7 @@ function renderMcqExam(root){
     const _learnHTML=
       '<div class="exam-sticky">'+
       '<div class="exam-hd">'+   // [spike-basics] 닫기는 오른쪽 위 X 하나(UIUX 모바일 5-1부)
-        '<div class="exam-ti"><div class="nm">선행학습</div><div class="st">'+(sets[mqSet]?sets[mqSet].label:'')+'</div></div><button type="button" class="bs-x" onclick="mqBackHome()" aria-label="닫기">✕</button></div>'+
+        '<button class="exam-back" onclick="mqBackHome()" aria-label="뒤로">'+BACK_ARROW+'</button><div class="exam-ti"><div class="nm">선행학습</div><div class="st">'+(sets[mqSet]?sets[mqSet].label:'')+'</div></div></div>'+
       '<div class="mq-prog"><div class="row"><span>'+(mqIdx+1)+' / '+qs.length+' 개념</span><span></span></div><div class="track"><div class="bar" style="width:'+pct+'%"></div></div></div>'+
       '</div>'+
       '<div class="learn-hd"><span class="learn-step"><img class="mq-ico" src="icons/book.png" alt=""> 선행학습</span><span class="learn-num">'+(mqIdx+1)+' / '+qs.length+'</span></div>'+
