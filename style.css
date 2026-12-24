@@ -2125,3 +2125,6 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 #delPopup .del-actions .del-no{background:#F2F4F6;color:#4E5968}
 #delPopup .del-actions .del-go{background:#E53935;color:#fff}
 #delPopup .del-actions .del-go:disabled{background:#F4C7C5;color:#fff;cursor:default}
+
+/* [2026-12-24 크리스] 식처럼 넓고 낮은 문제 그림(가로 4배 이상)은 틀 너비는 그대로 두고 그림만 78%(양옆 여백) — 글자가 문제 글자보다 커지지 않게 */
+.qimg img.qimg-wide{width:100%;max-width:100%;box-sizing:border-box;padding:8px 11%}

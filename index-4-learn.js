@@ -264,6 +264,13 @@ function imgBlock(q){
   if(q.imgnote) h += '<p class="imgnote">'+mqEsc(q.imgnote)+'</p>';
   return h;
 }
+/* [2026-12-24 크리스 「그 기호 부분이 너무 큰데 글씨가?」 메뉴 「식처럼 넓고 낮은 그림 전부」] PDF 에서 잘라 낸 식·한 줄 자료 그림(가로가 세로의 4배 이상)은
+   폭에 꽉 차면 글자가 문제 글자보다 커진다 → 폭을 78%로 줄인다(gov9safety saf22_s5_19 Safe-T-Score 식) */
+document.addEventListener('load', function(e){
+  var t = e.target;
+  if(!t || t.tagName !== 'IMG' || !t.closest || !t.closest('.qimg') || !t.naturalHeight) return;
+  t.classList.toggle('qimg-wide', t.naturalWidth / t.naturalHeight >= 4);
+}, true);
 /* [2026-10-22] 그림이 느리다(크리스 「문제보기 이미지 뜨는게 느리다」 한국사) — 한 장씩 차례로 받던 것을 한꺼번에 받고,
    같은 그림을 두 번 부르지 않게 받는 중인 것을 묶고, 다음 문항 셋의 그림을 미리 받아 둔다. */
 const _imgInflight={};
