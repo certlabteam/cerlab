@@ -1319,6 +1319,7 @@ function _delSyncView() {
   var logged = (typeof currentUser !== 'undefined' && currentUser);
   if (inBox) inBox.style.display = logged ? '' : 'none';
   if (outBox) outBox.style.display = logged ? 'none' : '';
+  var acts = document.getElementById('delActions'); if (acts) acts.style.display = logged ? '' : 'none';
   if (sub) sub.textContent = logged
     ? ((currentUser.email || '내') + ' 계정을 삭제합니다.')
     : '아래 내용을 확인하신 뒤 진행해 주세요.';
@@ -1346,7 +1347,7 @@ async function deleteMyAccount() {
     });
     if (!_a || !(_a['토큰'] || _a.token)) {
       alert('Apple 확인을 마치지 못해 탈퇴를 멈췄어요. 다시 시도해 주세요.');
-      if (btn) { btn.disabled = false; btn.textContent = '영구 삭제하기'; }
+      if (btn) { btn.disabled = false; btn.textContent = '탈퇴하기'; }
       return;
     }
     try {
@@ -1355,7 +1356,7 @@ async function deleteMyAccount() {
       _appleFresh = true;
     } catch (eR) {
       alert('Apple 본인 확인을 마치지 못했어요. 다시 시도해 주세요.');
-      if (btn) { btn.disabled = false; btn.textContent = '영구 삭제하기'; }
+      if (btn) { btn.disabled = false; btn.textContent = '탈퇴하기'; }
       return;
     }
   }
@@ -1366,7 +1367,7 @@ async function deleteMyAccount() {
     var _iosApp = (typeof CL_IOS_APP !== 'undefined' && CL_IOS_APP);
     if (!isGoogle || _iosApp) {
       alert('안전을 위해 한 번 더 로그인해 주세요.\n로그인한 뒤 바로 마이페이지 → 회원 탈퇴를 누르면 삭제됩니다.');
-      if (btn) { btn.disabled = false; btn.textContent = '영구 삭제하기'; }
+      if (btn) { btn.disabled = false; btn.textContent = '탈퇴하기'; }
       try { await auth.signOut(); } catch(_){}
       if (typeof hideDeletePopup === 'function') hideDeletePopup();
       if (typeof showLoginPopup === 'function') showLoginPopup();
@@ -1378,7 +1379,7 @@ async function deleteMyAccount() {
         await currentUser.reauthenticateWithRedirect(googleProvider); return;
       }
       alert('본인 확인을 마치지 못했어요. 다시 시도해 주세요.');
-      if (btn) { btn.disabled = false; btn.textContent = '영구 삭제하기'; }
+      if (btn) { btn.disabled = false; btn.textContent = '탈퇴하기'; }
       return;
     }
   }
@@ -1427,7 +1428,7 @@ async function deleteMyAccount() {
   } catch (e) {
     console.error('계정 삭제 오류:', e);
     alert('삭제 중 오류가 발생했습니다: ' + (e && e.message || e) + '\n잠시 후 다시 시도하거나 문의해 주세요.');
-    if (btn) { btn.disabled = false; btn.textContent = '영구 삭제하기'; }
+    if (btn) { btn.disabled = false; btn.textContent = '탈퇴하기'; }
   }
 }
 // #account-delete 진입 시 팝업 오픈 (Play Console 삭제 링크용)

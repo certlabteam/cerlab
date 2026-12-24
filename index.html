@@ -91,7 +91,7 @@ gtag('config', 'G-RPZRZQ779J', {
      dynamic-subset 이라 쓰는 글자만 내려받는다 (CSS 53KB). -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript><!-- 2026-10-22 글꼴 목록이 첫 화면 그리기를 막지 않게 — 받는 대로 바꿔 끼운다 -->
-<link rel="stylesheet" href="style.css?v=3420695d">
+<link rel="stylesheet" href="style.css?v=c4d009b0">
 <link rel="stylesheet" href="subjective-responsive.css?v=8f0f9a1e">
 <!-- Meta Pixel Code -->
 <!-- [2026-09-02] 메타 픽셀을 뺐다. 광고를 다 껐으므로 값을 안 하는데
@@ -892,7 +892,7 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
     <div id="delLoggedIn" style="display:none">
       <div style="background:#FDF2F0;border:1px solid #F3D3CC;border-radius:12px;padding:14px;font-size:14px;color:#334155;line-height:1.75;margin:14px 0">
         <b style="color:#C0392B">삭제되는 항목 (복구 불가)</b><br>
-        1. 계정(Google 로그인 정보)<br>
+        1. 계정(로그인 정보)<br>
         2. 학습 기록·Elo 점수·레벨업 기록<br>
         3. 이용권·마일리지·추천 정보<br>
         <div style="margin-top:10px;color:#64748B;font-size:12px">
@@ -903,12 +903,10 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
         <input type="checkbox" id="delAgree" onchange="document.getElementById('delGoBtn').disabled=!this.checked" style="margin-top:2px">
         <span>위 내용을 이해했으며, 계정과 관련 데이터의 영구 삭제에 동의합니다.</span>
       </label>
-      <button class="btn-google-login" id="delGoBtn" disabled onclick="deleteMyAccount()" style="background:#C0392B;color:#fff;justify-content:center;opacity:1">
-        영구 삭제하기
-      </button>
     </div>
 
-    <button class="auth-sheet-close" onclick="hideDeletePopup()">취소</button>
+    <!-- [2026-12-24 크리스 시안 ㅌ] 토스 기준 — 아래 맨 끝 한 줄에 닫기(약한 회색)·탈퇴하기(빨강) 같은 크기, 동의해야 켜짐 (아이폰방 「영구 삭제하기는 크고 취소는 얇고 작아요」) -->
+    <div class="del-actions" id="delActions"><button type="button" class="del-no" onclick="hideDeletePopup()">닫기</button><button type="button" class="del-go" id="delGoBtn" disabled onclick="deleteMyAccount()">탈퇴하기</button></div>
   </div>
 </div>
 
@@ -1014,7 +1012,7 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
 <script defer src="https://www.gstatic.com/firebasejs/12.15.0/firebase-storage-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-check-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/12.15.0/firebase-messaging-compat.js"></script>
-<script defer src="index-1-auth.js?v=d47fd554"></script>
+<script defer src="index-1-auth.js?v=653c585d"></script>
 <script defer src="index-2-engine.js?v=c85c02b1"></script>
 <!-- [2026-08-05] 인터랙티브 전체 템플릿(T_cvp·T_eps·T_risk_return 등 16종).
      엔진의 itv 구역을 통째로 덮어쓰는 상위호환 모듈이라 반드시 index-2-engine.js 뒤에 온다. -->

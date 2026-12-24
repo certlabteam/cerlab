@@ -2117,3 +2117,11 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 .lp-exam-links a::after{content:'›';color:#185FA5;font-size:20px;margin-left:8px}
 .lp-exam-links a:hover,.lp-exam-links a:focus-visible{background:#EEF4FC;color:#185FA5;outline:2px solid #185FA5}
 @media(max-width:600px){.lp-exam-section{padding:32px 20px 48px}.lp-exam-section h2{font-size:22px;line-height:31px}.lp-exam-intro{font-size:15px;line-height:22.5px;margin-bottom:24px}.lp-exam-links{grid-template-columns:1fr;gap:8px}.lp-exam-links a{font-size:17px;line-height:25.5px}}
+
+/* [2026-12-24 크리스 시안 ㅌ] 회원 탈퇴 — 아래 한 줄 닫기·탈퇴하기 같은 크기(토스 기준) */
+#delPopup .auth-sheet{display:flex;flex-direction:column}
+#delPopup .del-actions{margin-top:auto;position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:#fff}
+#delPopup .del-actions button{flex:1;height:52px;border-radius:12px;border:none;font-size:16px;font-weight:700;cursor:pointer}
+#delPopup .del-actions .del-no{background:#F2F4F6;color:#4E5968}
+#delPopup .del-actions .del-go{background:#E53935;color:#fff}
+#delPopup .del-actions .del-go:disabled{background:#F4C7C5;color:#fff;cursor:default}
