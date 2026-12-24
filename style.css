@@ -504,8 +504,9 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .tbl-broken{color:#A32D2D;font-size:14px;font-weight:700;background:#FBF6F5;border:1px solid #F1D9A8;border-radius:8px;padding:8px 10px;margin:8px 0}
 .grp-box{margin:8px 0;text-align:center}
 .grp-box svg{max-width:100%;height:auto}
-.grp-photo{position:relative}
-.grp-source-btn{position:absolute;right:8px;bottom:8px;width:28px;height:28px;padding:0;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+/* [2026-12-24] ⓘ가 그림 오른쪽 아래 글자를 덮었다 — 그림 바깥 아래 오른쪽으로 뺌(크리스 「출처 느낌표랑 글씨랑 겹쳐서」) */
+.grp-photo{position:relative;padding-bottom:32px}
+.grp-source-btn{position:absolute;right:0;bottom:0;width:28px;height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:#8B95A1;font-size:18px;line-height:1;cursor:pointer}
 .grp-source{margin:8px 0;padding:8px 12px;border-radius:8px;background:#F4F6F8;color:#64748B;font-size:12px;line-height:1.6;text-align:left;word-break:break-all}
 .grp-source[hidden]{display:none}
 .grp-source a{color:inherit;text-decoration:underline}
