@@ -2939,18 +2939,18 @@
     "출처": [
       {
         "이름": "국사편찬위원회 시험 요강",
-        "url": "https://www.historyexam.go.kr/pageLink.do?link=examGuideline"
+        "url": "https://www.historyexam.go.kr/web/info/introduce/guide"
       },
       {
         "이름": "국사편찬위원회 응시 안내",
-        "url": "https://www.historyexam.go.kr/pageLink.do?link=apyexmInfo"
+        "url": "https://www.historyexam.go.kr/web/info/guide"
       },
       {
         "이름": "국사편찬위원회 시험 일정",
-        "url": "https://www.historyexam.go.kr/pageLink.do?link=examSchedule"
+        "url": "https://www.historyexam.go.kr/web/info/introduce/schedule"
       }
     ],
-    "확인일": "2026-12-11"
+    "확인일": "2026-12-26"
   },
   "hesm": {
     "주관·시행": "국민체육진흥공단",
