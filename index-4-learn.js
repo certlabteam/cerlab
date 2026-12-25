@@ -1017,7 +1017,7 @@ function splitJaryo(qt, explicitJaryo){
   const qm=qt.indexOf('?');
   if(qm>0 && qm<qt.length-1){
     let head=qt.slice(0,qm+1); let rest=qt.slice(qm+1);
-    const m=rest.match(/^\s*(\([^)]*\))/);
+    const m=rest.match(/^\s*(\((?:[^()]|\([^()]*\))*\))/); /* [2026-12-25 기출2] 단서 안 한 겹 괄호(h(t) 등)에서 안 끊기게 */
     if(m){ head+=' '+m[1]; rest=rest.slice(m[0].length); }
     rest=rest.trim();
     if(rest.length>=10) return {q:head.trim(), jaryo:rest};
