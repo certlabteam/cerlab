@@ -1176,8 +1176,7 @@ function _conceptCards(q){
 }
 /* [2026-11-30] 개념카드 실제 사진 — 카드에 img:{src,cap,cr} 가 있으면 정의(d) 밑에 사진·한 줄 설명·출처를 붙인다.
    크리스 「천궁 같은 거 실제 생긴 모양을 개념에다가 보여주면 안 되나」 → 경매사 약용·화훼·양곡. 사진은 cptimg/ (위키미디어 공용 CC0·CC BY·CC BY-SA). */
-/* [2026-12-25] 카드 사진 순서 미리보기 — 주소에 cco=1 이면 개념 → 상세 개념 → 사진(크리스 「개념, 상세 개념, 그 밑에 사진」 시안) */
-var _CCO=(function(){ try{ return /[?&]cco=1/.test(location.search||''); }catch(e){ return false; } })();
+/* [2026-12-25] 카드 사진은 상세 개념(cx·ex) 밑, 표 위 — 개념 → 상세 개념 → 사진(크리스 「개념, 상세 개념, 그 밑에 사진」 → 미리보기 cco=1 보고 「바꿔」). 표·그래프 사진(12-23)과 같은 자리 */
 function _ccImg(it){
   var m=it&&it.img; if(!m||!m.src) return '';
   var src=String(m.src); if(!/^cptimg\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/.test(src)) return '';
@@ -1270,11 +1269,11 @@ function conceptCardHTML(q){
     const cs=_conceptCards(q);
     if(!cs.length){ body+='<div class="lsum">이 문제의 개념 설명이 아직 준비 중입니다. 바로 문제를 풀어볼까요?</div>'; }
     cs.forEach((c,i)=>{
-      var sec='<div class="lsec"><div class="lsec-t"><span class="lico">'+(i+1)+'</span>'+rm(c.t||'',q)+'</div><div class="lsec-d">'+rm(_ccD(c.d),q)+'</div>'+(_CCO?'':_ccImg(c));
+      var sec='<div class="lsec"><div class="lsec-t"><span class="lico">'+(i+1)+'</span>'+rm(c.t||'',q)+'</div><div class="lsec-d">'+rm(_ccD(c.d),q)+'</div>';
       if(c.cx && String(c.cx).trim()) sec+='<div class="cc-ex">'+rm(String(c.cx).trim(),q)+'</div>';
       else if(mqCert==='bodybuilding' && c.exd && String(c.exd).trim()) sec+='<div class="cc-exd"><img class="mq-ico" src="icons/bulb.png" loading="lazy" alt=""> '+rm(String(c.exd).trim(),q)+'</div>';
       if(c.ex && String(c.ex).trim()) sec+='<div class="cc-ex">'+rm(String(c.ex).trim(),q)+'</div>';
-      if(_CCO) sec+=_ccImg(c);
+      sec+=_ccImg(c);
       sec+=_ccT(c.d,q);
       body+=sec+'</div>';
     });
@@ -1628,10 +1627,10 @@ function renderSaExam(root, q, qs, pct, examName, examSet){
       body+=tipBlockHTML(q);   // SA: 개념설명 앞 → ⚡ 시험 포인트
       body+='<div class="concept-box"><div class="concept-ti">\uAC1C\uB150\uC124\uBA85</div>'+_cc.map(function(it){
         if(!it||!it.t) return '';
-        var row='<div class="concept-row"><div style="font-weight:500;color:#0C447C;margin-bottom:6px">'+rm(it.t,q)+'</div>'+(_ccD(it.d)?'<div>'+rm(_ccD(it.d),q)+'</div>':'')+(_CCO?'':_ccImg(it))+'</div>';
+        var row='<div class="concept-row"><div style="font-weight:500;color:#0C447C;margin-bottom:6px">'+rm(it.t,q)+'</div>'+(_ccD(it.d)?'<div>'+rm(_ccD(it.d),q)+'</div>':'')+'</div>';
         if(it.cx && String(it.cx).trim()) row+='<div class="cc-ex">'+rm(String(it.cx).trim(),q)+'</div>';
         if(it.ex && String(it.ex).trim()) row+='<div class="cc-ex">'+rm(String(it.ex).trim(),q)+'</div>';
-        if(_CCO) row+=_ccImg(it);
+        row+=_ccImg(it);
         row+=_ccT(it.d,q);
         if(it._grp) row+=(Array.isArray(it._grp)?it._grp:[it._grp]).map(grpResolve).filter(Boolean).join('');   // [2026-12-06] 개념 사진은 그 개념 밑
         return row;
@@ -1849,10 +1848,10 @@ function mqCptOpen(q, ci){
   var hit=_mqCptHit(q, ci); if(!hit) return;
   var fq={id:q.id, exp:{cpt:hit.ref?[hit.ref]:[]}};
   var rows=hit.cards.map(function(it,i){ if(!it||!it.t) return '';
-    var r='<div class="concept-row'+(i===hit.at?' mq-cpt-hit':'')+'"><div class="mq-cpt-name">'+rm(it.t,q)+'</div>'+(_ccD(it.d)?'<div>'+rm(_ccD(it.d),q)+'</div>':'')+(_CCO?'':_ccImg(it))+'</div>';
+    var r='<div class="concept-row'+(i===hit.at?' mq-cpt-hit':'')+'"><div class="mq-cpt-name">'+rm(it.t,q)+'</div>'+(_ccD(it.d)?'<div>'+rm(_ccD(it.d),q)+'</div>':'')+'</div>';
     if(it.cx && String(it.cx).trim()) r+='<div class="cc-ex">'+rm(String(it.cx).trim(),q)+'</div>';
     if(it.ex && String(it.ex).trim()) r+='<div class="cc-ex">'+rm(String(it.ex).trim(),q)+'</div>';
-    if(_CCO) r+=_ccImg(it);
+    r+=_ccImg(it);
     r+=_ccT(it.d,q);
     return r; }).join('');
   var body='<div class="concept-box"><div class="concept-ti">개념</div>'+rows+'</div>';
@@ -2164,12 +2163,12 @@ function renderMcqExam(root){
       body+='<div class="concept-box"><div class="concept-ti">개념</div>'+_cc.map(function(it,ci){
         if(!it||!it.t) return '';
         var _aiOff=(typeof AI_OFF!=='undefined' && AI_OFF);
-        var row='<div class="concept-row"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px"><span class="mq-cpt-t" data-ci="'+ci+'" style="font-weight:500;color:#0C447C">'+rm(it.t,q)+'</span>'+(_aiOff?'':'<button class="ai-copy" onclick="aiAskInsert(\''+q.id+'\','+ci+')" style="flex:none;margin:0;font-size:12px;padding:2px 8px;border:1px solid #C7DBF2;background:#EAF2FB;color:#0C447C;border-radius:6px;cursor:pointer;white-space:nowrap">📋 복사</button>')+'</div>'+(_ccD(it.d)?'<div>'+rm(_ccD(it.d),q)+'</div>':'')+(_CCO?'':_ccImg(it))+'</div>';
+        var row='<div class="concept-row"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px"><span class="mq-cpt-t" data-ci="'+ci+'" style="font-weight:500;color:#0C447C">'+rm(it.t,q)+'</span>'+(_aiOff?'':'<button class="ai-copy" onclick="aiAskInsert(\''+q.id+'\','+ci+')" style="flex:none;margin:0;font-size:12px;padding:2px 8px;border:1px solid #C7DBF2;background:#EAF2FB;color:#0C447C;border-radius:6px;cursor:pointer;white-space:nowrap">📋 복사</button>')+'</div>'+(_ccD(it.d)?'<div>'+rm(_ccD(it.d),q)+'</div>':'')+'</div>';
         // cx 있으면 파란 예시박스. 💡(exd)는 생체(보디빌딩)에서만 표시, 나머지 과목 폐지
         if(it.cx && String(it.cx).trim()) row+='<div class="cc-ex">'+rm(String(it.cx).trim(),q)+'</div>';
         else if(mqCert==='bodybuilding' && it.exd && String(it.exd).trim()) row+='<div class="cc-exd"><img class="mq-ico" src="icons/bulb.png" loading="lazy" alt=""> '+rm(String(it.exd).trim(),q)+'</div>';
         if(it.ex && String(it.ex).trim()) row+='<div class="cc-ex">'+rm(String(it.ex).trim(),q)+'</div>';
-        if(_CCO) row+=_ccImg(it);
+        row+=_ccImg(it);
         row+=_ccT(it.d,q);
         if(it._grp) row+=(Array.isArray(it._grp)?it._grp:[it._grp]).map(grpResolve).filter(Boolean).join('');   // [2026-12-06] 개념 사진은 그 개념 밑
         // 🤖 이 개념 AI 심화설명 (같은 크레딧 지갑) — 복사버튼은 타이틀 우측으로 이동(2026-07-17)
