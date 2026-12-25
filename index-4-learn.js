@@ -619,6 +619,8 @@ function isEconQ(q){
 function _dropNonFinalDot(h){ try{ h=String(h==null?'':h);
   return h.replace(/([^\s>.])((?:<\/[a-zA-Z]+>)*)\.(?=\s|$|<)/g, function(m, c, tags, off){
     if(c==='다'||c==='요') return m;
+    // [2026-12-26] 「…고 하자. 건물이」처럼 다·요 말고 다른 끝말(자·라·까·지·네·죠·오)로 끝난 문장 뒤에 글이 더 이어지면 점을 남긴다 — 두 문장이 붙어 보였다(기출2 techadvisor2025_s1_015). 맨 끝 「정답은 2번.」은 지금대로 뺀다
+    if('자라까지네죠오'.indexOf(c)>=0 && /[가-힣A-Za-z0-9]/.test(h.slice(off+m.length).replace(/<[^>]*>/g,''))) return m;
     // [2026-11-17] 날짜 「2024. 2. 1」의 연·월 점은 지우지 않는다 — 「2024 2 1」로 나왔다(크리스 변리사 patent2026_ip_003)
     if(/[0-9]/.test(c)){ var _bf=h.slice(0, off+1).replace(/<[^>]*>/g,''), _af=h.slice(off+m.length).replace(/<[^>]*>/g,'');
       if((/(^|[^\d])\d{4}$/.test(_bf) || /\d{4}\.\s?\d{1,2}$/.test(_bf)) && /^\s?\d{1,2}(?!\d)/.test(_af)) return m; }   // 연·월 뒤 점만 남기고 일 뒤 끝 점은 뺀다(크리스 「끝 점은 빼고」) · [2026-11-18] 일 뒤 끝 점이 없어도 연·월 점은 남긴다(ip2026_005 그래프)
