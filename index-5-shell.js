@@ -1766,6 +1766,8 @@ function clRouteFromHash(){
     var _k=(typeof mqList!=='undefined'&&mqList)?mqList.findIndex(function(x){return x&&x.id===qid;}):-1;
     if(_k<0){ var _q2=qbOf(cs.cert), _s2=_q2&&_q2[cs.sub]; var _si2=_s2&&_s2.sets?_s2.sets.findIndex(function(st){ return (st.questions||[]).some(function(x){return x&&x.id===qid;}); }):-1;
       if(_si2>=0){ resumeMcqExam(cs.sub, _si2); _k=(mqList||[]).findIndex(function(x){return x&&x.id===qid;}); } }
+    /* [2026-12-25] 검토 링크는 해설이 펼쳐진 채로 — 주소에 &exp=1 이 있으면 그 문제 해설을 펼친다(크리스 「링크 줄 때는 항상 그 해설 눌린 상태의 링크로」). 공유·광고 링크(exp 없음)는 그대로 */
+    try{ if(/[?&]exp=1/.test(location.search||'') && typeof mqShow!=='undefined' && mqShow) mqShow[qid]=true; }catch(_){}
     mqIdx=_k>=0?_k:qi; renderMCQ(); try{ window.scrollTo(0,0); }catch(_){}
     /* [2026-11-25] 링크로 바로 열면 출제분석 지도를 안 받아 ★중요도·단원 이름이 빠졌다(크리스 「중요도는 어디갔나」) — 문제를 띄운 뒤 그 과목 지도를 받아 같은 문제면 다시 그린다 */
     try{ if(typeof loadAdaptiveSubject==='function'){ var _sv=cs.sub; loadAdaptiveSubject(cs.cert,_sv).then(function(b){ if(b && mqSub===_sv && mqList && mqList[mqIdx] && mqList[mqIdx].id===qid) renderMCQ(); }).catch(function(){}); } }catch(_){}
