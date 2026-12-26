@@ -1794,7 +1794,8 @@ function clRouteFromHash(){
           if(ok==='bad') return;
           /* 쿼리로 들어왔으면 열린 뒤 주소를 해시 형태로 정리한다 —
              ?q= 가 남아 있으면 앱이 앞으로 나올 때마다 이 문항으로 되돌아간다. */
-          if(ok && _viaQuery){ try{ history.replaceState(null,'',location.pathname+'#q/'+encodeURIComponent(w.cert)+'/'+encodeURIComponent(w.qid)); }catch(_){} }
+          // [2026-12-26] 쿼리 딥링크의 exp=1을 해시 주소에도 남겨 새로고침·재시도 때 해설을 펼친다.
+          if(ok && _viaQuery){ try{ history.replaceState(null,'',location.pathname+(new URLSearchParams(location.search||'').get('exp')==='1'?'?exp=1':'')+'#q/'+encodeURIComponent(w.cert)+'/'+encodeURIComponent(w.qid)); }catch(_){} }
           if(!ok){ _retry(); return; }
           var _t0=_again;
           [1000,3000,6000,10000].forEach(function(ms){ setTimeout(function(){ if(_again===_t0 && _gone()) _retry(); }, ms); });
