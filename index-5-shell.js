@@ -1484,8 +1484,10 @@ var _lpSeen=false;
  *   크리스 「한번 볼께」로 켠 채 둔다. 의견을 받아 고치는 동안 내려야 하면 false. */
 var LP_ON=true;
 function lpSync(){
+  if(LP_ON===undefined) return;   // 이 파일이 다 돌기 전에 불리면 랜딩을 잘못 숨겨 깜빡였다(12-27)
   var w=document.getElementById('lpWrap'), h=document.getElementById('homeHero'); if(!w) return;
   var guest=!(typeof currentUser!=='undefined' && currentUser) && (LP_ON || /[?&]lp=1/.test(location.search));
+  if(typeof currentUser!=='undefined' && currentUser){ try{ localStorage.setItem('cl_in','1'); }catch(_){} }   // 다음에 열 때 랜딩을 건너뛴다(index.html)
   w.classList.toggle('hidden', !guest);
   if(h) h.classList.toggle('hidden', guest);   // 랜딩 히어로가 같은 말을 하니 옛 히어로는 숨긴다
   if(guest) lpChips();
@@ -1551,7 +1553,8 @@ function lpSampleInit(){
   }
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',lpSampleInit); else lpSampleInit();
-document.addEventListener('DOMContentLoaded', function(){ setTimeout(lpSync, 0); });
+/* 로그인했던 사람은 로그인 확인이 끝난 뒤 updateAuthBar 가 부른다 — 랜딩이 잠깐 보였다 사라지지 않게(12-27) */
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ if(document.documentElement.classList.contains('cl-guest')) lpSync(); }, 0); });
 // 프로필 메뉴: 홈 화면에 추가
 async function addToHome(e){
   if(e){ e.stopPropagation(); }

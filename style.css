@@ -1687,6 +1687,9 @@ html.fs1 .lp-chips,html.fs2 .lp-chips{grid-template-columns:repeat(2,1fr)}   /* 
 #lpWrap .mk-shots figcaption{font-size:14px;color:var(--muted)}
 #lpWrap .ex-card .ex-review img,#lpWrap .mk-cmp thead img{vertical-align:middle}
 #lpWrap .lp-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+#lpWrap .lp-chips:not(:has(button)){min-height:158px;align-content:start}   /* 시험 칸이 오기 전 자리(12-27) */
+html.cl-guest.cl-boot #homeHero{display:none}
+html.cl-boot .cert-card .tag.soon{visibility:hidden}   /* 시험 목록을 받기 전에는 「준비 중」을 보이지 않는다(12-27) */
 #lpWrap .lp-chips span{grid-column:1/-1;font-size:12px;color:#8A7D6E;text-align:center}
 #lpWrap .lp-chips button{width:100%;min-width:0;border:1.5px solid #B5D4F4;background:#fff;color:#185FA5;border-radius:12px;padding:8px 4px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:20px}
 #lpWrap .lp-chips button small{display:block;font-size:12px;font-weight:800;color:#C2620C;line-height:16px}

@@ -91,7 +91,7 @@ gtag('config', 'G-RPZRZQ779J', {
      dynamic-subset 이라 쓰는 글자만 내려받는다 (CSS 53KB). -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript><!-- 2026-10-22 글꼴 목록이 첫 화면 그리기를 막지 않게 — 받는 대로 바꿔 끼운다 -->
-<link rel="stylesheet" href="style.css?v=608ffc82">
+<link rel="stylesheet" href="style.css?v=081eccee">
 <link rel="stylesheet" href="subjective-responsive.css?v=8f0f9a1e">
 <!-- Meta Pixel Code -->
 <!-- [2026-09-02] 메타 픽셀을 뺐다. 광고를 다 껐으므로 값을 안 하는데
@@ -234,6 +234,20 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
   </div>
   <!-- 로그인 전 랜딩. 회원 상태와 시험 칸은 lpSync()/lpChips()가 관리한다. -->
   <section class="lp hidden" id="lpWrap">
+<script>
+/* [2026-12-27 크리스 「랜딩을 빠르게」 「옛날 화면 나오는 것도 고쳐」] 느린 폰은 앱 코드를 다 받는 7초 동안 옛 첫 화면이 보였다.
+   손님이면 여기서 바로 랜딩을 보인다(로그인했던 사람은 cl_in 으로 구분, 옛 회원은 appIntro_ 기록). 정식 판단은 lpSync() 가 다시 한다. */
+(function(){
+  var d=document.documentElement; d.classList.add('cl-boot'); setTimeout(function(){ d.classList.remove('cl-boot'); },20000);
+  var m=false; try{ var f=localStorage.getItem('cl_in'); m=f==='1' || (f===null && Object.keys(localStorage).some(function(k){ return k.indexOf('appIntro_')===0; })); }catch(_){}
+  if(!m){ d.classList.add('cl-guest'); document.getElementById('lpWrap').classList.remove('hidden'); }
+  /* 앱 코드가 오기 전에 누른 단추: 목록으로 가기는 바로, 시험 열기·로그인은 기억했다가 코드가 오면 연다 */
+  var want=null; function keep(n){ window[n]=function(){ want=[n,[].slice.call(arguments)]; if(window.clLoading) clLoading.on(); }; }
+  keep('enterCert'); keep('showLoginPopup');
+  window.lpGoList=function(w){ if(window.clTrackCustom) clTrackCustom('LandingCTA',{which:w}); var t=document.getElementById('homeExamList'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); };
+  document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ if(!want) return; if(window.clLoading) clLoading.off(); var g=want; want=null; window[g[0]].apply(window,g[1]); },50); });
+})();
+</script>
     <div class="landing mk2">
   <!-- 랜딩 안 머리줄(로고)은 뺐다 — 앱 머리줄 certlab 로고가 바로 위에 있어 두 번 보였다(10-31) -->
   <section class="lp-hero">
@@ -1004,14 +1018,14 @@ window.clLeadOnce = function(cert){ if(window._clLeadFired) return; window._clLe
 <script defer src="https://www.gstatic.com/firebasejs/12.15.0/firebase-storage-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-check-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/12.15.0/firebase-messaging-compat.js"></script>
-<script defer src="index-1-auth.js?v=13d6196f"></script>
+<script defer src="index-1-auth.js?v=c0858d01"></script>
 <script defer src="index-2-engine.js?v=4c7ed007"></script>
 <!-- [2026-08-05] 인터랙티브 전체 템플릿(T_cvp·T_eps·T_risk_return 등 16종).
      엔진의 itv 구역을 통째로 덮어쓰는 상위호환 모듈이라 반드시 index-2-engine.js 뒤에 온다. -->
 <script defer src="itv-render.js?v=f9189f25"></script>
 <script defer src="index-3-mcq.js?v=e698e1cf"></script>
 <script defer src="index-4-learn.js?v=bcc09ae9"></script>
-<script defer src="index-5-shell.js?v=0cefe603"></script>
+<script defer src="index-5-shell.js?v=c1f2519f"></script>
 <script defer src="basics-story-data.js?v=ac420e3e"></script>
 <script defer src="basics-spike.js?v=c27ea223"></script>
 <script defer src="tour.js?v=65c818bb"></script>
