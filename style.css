@@ -510,6 +510,7 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .grp-card .grp-box svg{display:block;width:100%}
 .grp-t{padding:10px 12px 0;font-size:15px;line-height:1.5;color:#191F28;text-align:left}
 .grp-note,.grp-card .grp-box .grp-note,.grp-card .grp-source + .grp-note{margin:0;padding:8px 12px 12px;font-size:13px;line-height:1.65;color:#333D4B;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+.gn-p,.gn-ex,.gn-n{margin-top:4px}.gn-n{display:flex;gap:4px}.gn-n>span:first-child{flex:none}   /* [2026-12-27] 그림 설명 문단 — 다른 이야기·예시·번호마다 줄을 나누고, 번호 뒤 글만 줄이 바뀌어도 같은 자리에서 시작, 「예)」는 들여쓰지 않고 꽉 채움(크리스) */
 .grp-card .grp-source{margin:0 12px 12px}
 /* [2026-12-24] ⓘ가 그림 오른쪽 아래 글자를 덮었다 — 그림 바깥 아래 오른쪽으로 뺌(크리스 「출처 느낌표랑 글씨랑 겹쳐서」) */
 .grp-photo{position:relative;padding-bottom:32px}

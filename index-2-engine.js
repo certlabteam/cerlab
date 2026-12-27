@@ -536,13 +536,20 @@ function grpSanitizeSvg(svg){
   s=s.replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi,'');
   return s;
 }
+/* [2026-12-27] 그림 설명은 줄마다 문단으로 — 첫 줄 「읽는 법」(gn-h) · 예시 「예)」(gn-ex, 앞에서 늘 줄을 바꾸고 「예:」도 「예)」로) · 번호 줄(gn-n) · 나머지(gn-p). 간격·들여쓰기는 style.css .gn-* 에서 고친다(크리스 「다른 내용의 시작인데 개행」「예시도 개행하고 예)」) */
+function grpNoteHTML(t){
+  return tblEsc(String(t||'').trim().replace(/\s*(?:^|\s)\uC608(?:\)|:) ?(?=\S)/g,'\n\uC608) ')).split(/\r?\n/).filter(function(s){ return s.trim(); }).map(function(s){
+    s=s.trim(); var c=s==='\uC77D\uB294 \uBC95'?'gn-h':/^\uC608\) /.test(s)?'gn-ex':/^\d+\. /.test(s)?'gn-n':'gn-p', m=c==='gn-n'?s.indexOf(' '):-1;
+    return '<div class="'+c+'">'+(m>0?'<span>'+s.slice(0,m)+'</span><span>'+s.slice(m+1)+'</span>':s)+'</div>';
+  }).join('');
+}
 function grpRenderOne(g){
   /* [2026-10-18] 그래프 「읽는 법」은 그림(SVG) 안 9.5px 글이라 폰에서 너무 작았다 — g.note 가 있으면 그림 밖 글(문제 글씨 크기)로 그린다(크리스 「그래프 읽는법 글씨 너무 작아」) */
   if(g && g.svg && String(g.svg).indexOf('<svg')>=0){
     /* [2026-12-11] 사진 그래프는 note 의 「사진:」부터를 출처로 떼어 ⓘ 단추 안에 접는다(크리스 「누르면 펼쳐진다든지」) */
     var svg=grpSanitizeSvg(g.svg), note=String(g.note||''), photo=note.match(/사진(?:\s*출처)?:/);
     /* [2026-12-27] 그림·그래프 설명은 상세 개념(파란 상자)과 다르게 음영 없이 옅은 회색 테두리 하나에, params.t 가 있으면 제목도 그림 밖 왼쪽에(크리스 「설명 넣는 방식, 형태 한번 다 통일」「그래프도 음영 빼고」「옅은 회색 테두리」) */
-    if(!photo) return '<div class="grp-card">'+((g.params&&g.params.t&&g.name)?'<div class="grp-t">'+tblEsc(g.name)+'</div>':'')+'<div class="grp-box">'+svg+(g.note?'<div class="grp-note">'+tblEsc(note).split(String.fromCharCode(10)).join('<br>')+'</div>':'')+'</div></div>';
+    if(!photo) return '<div class="grp-card">'+((g.params&&g.params.t&&g.name)?'<div class="grp-t">'+tblEsc(g.name)+'</div>':'')+'<div class="grp-box">'+svg+(g.note?'<div class="grp-note">'+grpNoteHTML(note)+'</div>':'')+'</div></div>';
     var desc=note.slice(0,photo.index).trim();
     var credit=photo[0]+' '+note.slice(photo.index+photo[0].length).trim().replace(/\s+(?=(?:출처|라이선스):)/g,'\n');
     var safe=tblEsc(credit).replace(/https?:\/\/[^\s<>"']*[^\s<>"'.,;)]/g,function(url){ return '<a href="'+url+'" target="_blank" rel="noopener">'+url+'</a>'; }).replace(/\r?\n/g,'<br>');
@@ -551,7 +558,7 @@ function grpRenderOne(g){
     if(band) svg='<div style="overflow:hidden">'+svg.replace('<svg','<svg style="display:block;margin-top:-10%"')+'</div>';
     return '<div class="grp-card">'+(band?'<div class="grp-photo-t" style="margin:0;padding:10px 12px 8px;font-size:15px;line-height:1.5;color:#191F28">'+tblEsc(g.name)+'</div>':'')+'<div class="grp-box grp-photo">'+svg+'<button type="button" class="grp-source-btn" aria-label="사진 출처" aria-expanded="false" onclick="var s=this.parentNode.nextElementSibling;s.hidden=!s.hidden;this.setAttribute(\'aria-expanded\',String(!s.hidden))">ⓘ</button></div>'
       +'<div class="grp-source" hidden>'+safe+'</div>'
-      +(desc?'<div class="grp-note">'+tblEsc(desc).split(String.fromCharCode(10)).join('<br>')+'</div>':'')+'</div>';
+      +(desc?'<div class="grp-note">'+grpNoteHTML(desc)+'</div>':'')+'</div>';
   }
   return '';   // 파라미터형(type/params)은 렌더러 추후 — 지금은 표시 안 함
 }
