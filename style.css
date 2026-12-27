@@ -504,6 +504,13 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 .tbl-broken{color:#A32D2D;font-size:14px;font-weight:700;background:#FBF6F5;border:1px solid #F1D9A8;border-radius:8px;padding:8px 10px;margin:8px 0}
 .grp-box{margin:8px 0;text-align:center}
 .grp-box svg{max-width:100%;height:auto}
+/* [2026-12-27] 사진·그래프·흐름도 설명을 한 모양으로 — 옅은 회색 테두리 안에 제목 → 그림 → 설명, 음영 없음 */
+.grp-card{margin:8px 0;border:1px solid #E2E8F0;border-radius:12px;background:#fff;overflow:hidden}
+.grp-card .grp-box{margin:0}
+.grp-card .grp-box svg{display:block;width:100%}
+.grp-t{padding:10px 12px 0;font-size:15px;line-height:1.5;color:#191F28;text-align:left}
+.grp-note,.grp-card .grp-box .grp-note,.grp-card .grp-source + .grp-note{margin:0;padding:8px 12px 12px;font-size:13px;line-height:1.65;color:#333D4B;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+.grp-card .grp-source{margin:0 12px 12px}
 /* [2026-12-24] ⓘ가 그림 오른쪽 아래 글자를 덮었다 — 그림 바깥 아래 오른쪽으로 뺌(크리스 「출처 느낌표랑 글씨랑 겹쳐서」) */
 .grp-photo{position:relative;padding-bottom:32px}
 .grp-source-btn{position:absolute;right:0;bottom:0;width:28px;height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:#8B95A1;font-size:18px;line-height:1;cursor:pointer}
@@ -528,7 +535,7 @@ body{background:#FDF8F5;color:#2C2C2A;font-family:'Pretendard Variable',Pretenda
 #mcqView .concept-row b,#subjectiveView .concept-row b,.subj-view .concept-row b{color:#0C447C}
 #mcqView .cc-exd,.subj-view .cc-exd{margin:8px 0 0;padding:8px 10px;background:#FFF6E9;border:1px solid #F1D9A8;border-radius:8px;font-size:14px;line-height:1.65;color:#5E4A2A}
 #mcqView .cc-ex,.subj-view .cc-ex{margin:8px 0 0;padding:8px 10px 8px 12px;background:#EEF4FC;border-left:3px solid #2E6FBE;border-radius:6px;font-size:14px;line-height:1.65;color:#28425E}
-.tr-pair{padding:8px 10px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px}.tr-sent{font-weight:600;line-height:1.6}.tr-sent-ko{margin-top:4px;line-height:1.6;color:#334155}.tr-lab{margin-top:12px}.tr-chunks{margin-top:2px;padding-left:8px;border-left:2px solid #E2E8F0}.tr-chunks>div{padding:2px 0;line-height:1.6}.cc-img{margin:10px 0 0}.cc-img img{display:block;width:100%;max-width:360px;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid #E2E8F0;background:#F8FAFC}.cc-img figcaption{max-width:360px;margin-top:6px;font-size:14px;line-height:1.6;color:#64748B}.cc-img-cr{display:block;font-size:12px;color:#94A3B8}
+.tr-pair{padding:8px 10px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px}.tr-sent{font-weight:600;line-height:1.6}.tr-sent-ko{margin-top:4px;line-height:1.6;color:#334155}.tr-lab{margin-top:12px}.tr-chunks{margin-top:2px;padding-left:8px;border-left:2px solid #E2E8F0}.tr-chunks>div{padding:2px 0;line-height:1.6}.cc-img{margin:10px 0 0;max-width:360px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;overflow:hidden}.cc-img img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}.cc-img figcaption{padding:8px 12px 12px;font-size:13px;line-height:1.65;color:#333D4B}.cc-img figcaption:empty{display:none}.cc-img-cr{display:block;font-size:12px;color:#94A3B8}
 #mcqView .cc-ex svg,.subj-view .cc-ex svg{display:block;width:100%;max-width:320px;height:auto;margin:10px auto 4px}
 /* [2026-08-04] 관계도 블록 [dia]…[/dia] → renderMath 가 <pre class="cc-dia"> 로 바꾸는데 지금껏 규칙이 없어
    기본 <pre>(monospace·white-space:pre·overflow-x:visible)로 떨어져 넘친 부분이 잘렸다.

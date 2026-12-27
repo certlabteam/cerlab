@@ -1183,7 +1183,7 @@ function _ccImg(it){
   var m=it&&it.img; if(!m||!m.src) return '';
   var src=String(m.src); if(!/^cptimg\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/.test(src)) return '';
   var es=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
-  return '<figure class="cc-img"><img src="'+src+'" loading="lazy" alt="'+es(m.cap||it.t||'')+'"><figcaption>'+es(m.cap||'')+(m.cr?'<span class="cc-img-cr">'+es(m.cr)+'</span>':'')+'</figcaption></figure>';
+  return '<figure class="cc-img"><img src="'+src+'?v=1227" loading="lazy" alt="'+es(m.cap||it.t||'')+'"><figcaption>'+es(m.cap||'')+(m.cr?'<span class="cc-img-cr">'+es(m.cr)+'</span>':'')+'</figcaption></figure>';
 }
 function _hasConcept(e){ return !!(e && ((Array.isArray(e.cpt)&&e.cpt.length) || (Array.isArray(e.c)&&e.c.length))); }
 // 개념(exp.cpt)이 묶은 하위 마스터 참조(mn/tbl/grp) 수집 — "개념=마스터의 마스터" 체인

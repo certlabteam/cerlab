@@ -541,16 +541,17 @@ function grpRenderOne(g){
   if(g && g.svg && String(g.svg).indexOf('<svg')>=0){
     /* [2026-12-11] 사진 그래프는 note 의 「사진:」부터를 출처로 떼어 ⓘ 단추 안에 접는다(크리스 「누르면 펼쳐진다든지」) */
     var svg=grpSanitizeSvg(g.svg), note=String(g.note||''), photo=note.match(/사진(?:\s*출처)?:/);
-    if(!photo) return '<div class="grp-box">'+svg+(g.note?'<div class="cc-ex grp-note">'+tblEsc(note).split(String.fromCharCode(10)).join('<br>')+'</div>':'')+'</div>';
+    /* [2026-12-27] 그림·그래프 설명은 상세 개념(파란 상자)과 다르게 음영 없이 옅은 회색 테두리 하나에, params.t 가 있으면 제목도 그림 밖 왼쪽에(크리스 「설명 넣는 방식, 형태 한번 다 통일」「그래프도 음영 빼고」「옅은 회색 테두리」) */
+    if(!photo) return '<div class="grp-card">'+((g.params&&g.params.t&&g.name)?'<div class="grp-t">'+tblEsc(g.name)+'</div>':'')+'<div class="grp-box">'+svg+(g.note?'<div class="grp-note">'+tblEsc(note).split(String.fromCharCode(10)).join('<br>')+'</div>':'')+'</div></div>';
     var desc=note.slice(0,photo.index).trim();
     var credit=photo[0]+' '+note.slice(photo.index+photo[0].length).trim().replace(/\s+(?=(?:출처|라이선스):)/g,'\n');
     var safe=tblEsc(credit).replace(/https?:\/\/[^\s<>"']*[^\s<>"'.,;)]/g,function(url){ return '<a href="'+url+'" target="_blank" rel="noopener">'+url+'</a>'; }).replace(/\r?\n/g,'<br>');
     /* [2026-12-23] 크림 띠 사진(band:'cream10', 띠 높이 = 폭의 10%)은 사진 속 띠를 감추고 제목을 앱 글씨로(크리스 「사진 위에 타이틀만 CSS로」 「글씨 색깔만 검은색으로」) */
     var band=(g.band||(g.params&&g.params.band))==='cream10'&&g.name;   /* 그래프 넣기가 band 칸은 버리고 params 는 살려서 params.band 도 읽는다 */
     if(band) svg='<div style="overflow:hidden">'+svg.replace('<svg','<svg style="display:block;margin-top:-10%"')+'</div>';
-    return (band?'<div class="grp-photo-t" style="margin:12px 0 8px;font-size:14px;font-weight:500;line-height:1.5;color:#191F28">'+tblEsc(g.name)+'</div>':'')+'<div class="grp-box grp-photo">'+svg+'<button type="button" class="grp-source-btn" aria-label="사진 출처" aria-expanded="false" onclick="var s=this.parentNode.nextElementSibling;s.hidden=!s.hidden;this.setAttribute(\'aria-expanded\',String(!s.hidden))">ⓘ</button></div>'
+    return '<div class="grp-card">'+(band?'<div class="grp-photo-t" style="margin:0;padding:10px 12px 8px;font-size:15px;line-height:1.5;color:#191F28">'+tblEsc(g.name)+'</div>':'')+'<div class="grp-box grp-photo">'+svg+'<button type="button" class="grp-source-btn" aria-label="사진 출처" aria-expanded="false" onclick="var s=this.parentNode.nextElementSibling;s.hidden=!s.hidden;this.setAttribute(\'aria-expanded\',String(!s.hidden))">ⓘ</button></div>'
       +'<div class="grp-source" hidden>'+safe+'</div>'
-      +(desc?'<div class="cc-ex grp-note">'+tblEsc(desc).split(String.fromCharCode(10)).join('<br>')+'</div>':'');
+      +(desc?'<div class="grp-note">'+tblEsc(desc).split(String.fromCharCode(10)).join('<br>')+'</div>':'')+'</div>';
   }
   return '';   // 파라미터형(type/params)은 렌더러 추후 — 지금은 표시 안 함
 }
