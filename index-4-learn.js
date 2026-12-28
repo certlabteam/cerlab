@@ -412,6 +412,7 @@ function stripRepeatedOpt(exp, opt){
   var orig=e;   // 잘라내기 취소용 원본
   // 보기 끝의 마침표 유무 차이를 흡수
   var oNoDot=o.replace(/[.\s]+$/,'');
+  if(/^[\d.,]+$/.test(oNoDot) && e.indexOf(oNoDot)===0 && /^[가-힣]/.test(e.slice(oNoDot.length))) return orig;   // [2026-12-29] 보기가 숫자뿐이면 「84개는」에서 84만 떼지 않는다
   if(e.indexOf(o)===0){ e=e.slice(o.length); }
   else if(e.indexOf(oNoDot)===0){ e=e.slice(oNoDot.length); }
   if(e !== orig && /^\s*\(/.test(e)) return orig;   // [2026-12-23] 보기 「TEU」 + 해설 「TEU(Twenty-foot …)는」 → 「(Twenty-foot …)는」만 남던 것(검수사 tm2_lv_container_port_terms_c1_04, 크리스) — 괄호 풀이가 바로 붙으면 떼지 않는다
@@ -622,8 +623,8 @@ function _dropNonFinalDot(h){ try{ h=String(h==null?'':h);
     // [2026-12-26] 「…고 하자. 건물이」처럼 다·요 말고 다른 끝말(자·라·까·지·네·죠·오)로 끝난 문장 뒤에 글이 더 이어지면 점을 남긴다 — 두 문장이 붙어 보였다(기출2 techadvisor2025_s1_015). 맨 끝 「정답은 2번.」은 지금대로 뺀다
     if('자라까지네죠오'.indexOf(c)>=0 && /[가-힣A-Za-z0-9]/.test(h.slice(off+m.length).replace(/<[^>]*>/g,''))) return m;
     // [2026-11-17] 날짜 「2024. 2. 1」의 연·월 점은 지우지 않는다 — 「2024 2 1」로 나왔다(크리스 변리사 patent2026_ip_003)
-    if(/[0-9]/.test(c)){ var _bf=h.slice(0, off+1).replace(/<[^>]*>/g,''), _af=h.slice(off+m.length).replace(/<[^>]*>/g,'');
-      if((/(^|[^\d])\d{4}$/.test(_bf) || /\d{4}\.\s?\d{1,2}$/.test(_bf)) && /^\s?\d{1,2}(?!\d)/.test(_af)) return m; }   // 연·월 뒤 점만 남기고 일 뒤 끝 점은 뺀다(크리스 「끝 점은 빼고」) · [2026-11-18] 일 뒤 끝 점이 없어도 연·월 점은 남긴다(ip2026_005 그래프)
+    if(/[0-9]/.test(c)){ var _bf=h.slice(0, off+1).replace(/<\/?(?:td|th|tr|br|div|p|li)\b[^>]*>/gi,' ').replace(/<[^>]*>/g,''), _af=h.slice(off+m.length).replace(/<[^>]*>/g,'');
+      if((/(^|[^\d])(?:\d{4}|\d{2}[×xX]\d)$/.test(_bf) || /(?:\d{4}|\d{2}[×xX]\d)\.\s?\d{1,2}$/.test(_bf)) && /^\s?\d{1,2}(?!\d)/.test(_af)) return m; }   // 연·월 뒤 점만 남기고 일 뒤 끝 점은 뺀다(크리스 「끝 점은 빼고」) · [2026-11-18] 일 뒤 끝 점이 없어도 연·월 점은 남긴다(ip2026_005 그래프)
     var before=h.slice(0, off+1).replace(/<[^>]*>/g,'');
     // [2026-10-22] 영문 이름 머리글자 「N. Gilbert」「A. Bandura」의 점은 지우지 않는다 — 「(N Gilbert & H Specht)」로 나왔다(기출1번방 sw20_2_52)
     if(/[A-Z]/.test(c) && !tags && /(^|[^A-Za-z])[A-Z]$/.test(before)) return m;
@@ -1170,8 +1171,9 @@ function mnBoxHTML(mn){
 function _conceptCards(q){
   var e=q&&q.exp; if(!e) return [];
   if(Array.isArray(e.cpt) && e.cpt.length){
-    var out=[];
-    e.cpt.forEach(function(r){ var c=cptResolve(r); if(c&&Array.isArray(c.cards)) c.cards.forEach(function(cd,k){ /* [2026-12-06] 개념에 걸린 사진(grp)은 그 개념 마지막 카드의 설명·예시 밑에 — 크리스 「이미지는 해당 개념 설명, 상세 설명 밑에 이미지가 들어가야지」 */ out.push((k===c.cards.length-1 && c.grp && (!Array.isArray(c.grp)||c.grp.length)) ? Object.assign({}, cd, {_grp:c.grp}) : cd); }); });
+    var out=[], seenG={};   // [2026-12-29] 두 개념이 같은 그래프를 쓰면 처음 한 번만(부동산학 레벨업 26문항에서 두 번 나옴)
+    var fresh=function(g){ var l=(Array.isArray(g)?g:(g?[g]:[])).filter(function(r){ var k=(typeof r==='string')?r:JSON.stringify(r); if(seenG[k]) return false; seenG[k]=1; return true; }); return l.length?(Array.isArray(g)?l:g):null; };
+    e.cpt.forEach(function(r){ var c=cptResolve(r); if(c&&Array.isArray(c.cards)) c.cards.forEach(function(cd,k){ /* [2026-12-06] 개념에 걸린 사진(grp)은 그 개념 마지막 카드의 설명·예시 밑에 — 크리스 「이미지는 해당 개념 설명, 상세 설명 밑에 이미지가 들어가야지」 */ var _g=(k===c.cards.length-1)?fresh(c.grp):null; out.push(_g ? Object.assign({}, cd, {_grp:_g}) : cd); }); });
     if(out.length) return out;
   }
   return Array.isArray(e.c)?e.c:[];
@@ -1291,6 +1293,16 @@ function isCountType(q){
   return (String(q.q||'').match(/○/g)||[]).length>=2;
 }
 // q에서 ○ 또는 줄 첫머리 ·/• 마커로 진술 분리 → {head, stmts[]}. q 글자 불변(렌더타임 파서).
+/* [2026-12-29] 「몇 개」 문항의 해설이 진술(○)마다 쓰였는지, 보기(2개·3개…)마다 쓰였는지 가린다 — 보기마다 쓴 해설을 진술에 붙여
+   맞는 「상표권」에 「옳지 않음」, 끝줄 「1개 → 정답 5번(6개)」이 나왔다(공인중개사 intro23_37 등 29문항).
+   진술마다면 {n:개수, neg:틀린 것을 세는 문제인지}, 아니면 null(보통 보기별 해설로 그린다). */
+function cntByStmt(q, stmts, oArr, ansNo){
+  var want=parseInt((String((q.opts||[])[ansNo-1]||'').match(/\d+/)||[])[0],10); if(!stmts.length || !(want>=0)) return null;
+  var v=stmts.map(function(_,i){ return verdictIsO(splitVerdict(oArr[i]||'').v)===true; }), t=v.filter(Boolean).length;
+  var neg=/옳지\s*않|틀린|적절하지\s*않/.test(splitCountStmts(q.q).head), n=neg?stmts.length-t:t;
+  if(n!==want || (neg && t===1 && v[ansNo-1] && oArr.length===(q.opts||[]).length)) return null;
+  return {n:n, neg:neg};
+}
 function splitCountStmts(text){
   var s=String(text||''); var i=s.indexOf('○');
   if(i>=0){
@@ -1995,8 +2007,9 @@ function renderMcqExam(root){
     var _cntJ=!isCountType(q) && /몇\s*개/.test(String(q.q||'')) && (String(q.jaryo||'').match(/○/g)||[]).length>=2 && (String(q.jaryo||'').match(/○/g)||[]).length===oFilled;
     var _apairs=(!comboOK && !isCountType(q) && !_cntJ && !(blankStmts.length>=2 && oFilled===blankStmts.length)) ? _assignPairs(q) : null;
     var _asegs=_apairs ? _splitExpByMarker(oArr[(ansArr(q.ans)[0]||1)-1]||'', _apairs.map(function(p){return p.k;})) : null;
-    if(isCountType(q) || _cntJ){
-      var cStmts=splitCountStmts(_cntJ ? String(q.jaryo).replace(/<br\s*\/?>/gi,'\n') : q.q).stmts;
+    var cStmts=(isCountType(q) || _cntJ) ? splitCountStmts(_cntJ ? String(q.jaryo).replace(/<br\s*\/?>/gi,'\n') : q.q).stmts : [];
+    var _cnt=cStmts.length ? cntByStmt(q, cStmts, oArr, ansN[0]) : null;
+    if(_cnt){
       body+='<div class="exp-opts">'+cStmts.map(function(t,i){
         var raw=oArr[i]||'';
         var sv=splitVerdict(stripRepeatedOpt(raw, t));
@@ -2005,9 +2018,8 @@ function renderMcqExam(root){
         var a1= sv.rest ? ('<div class="eo-a">'+rm(sv.rest,q)+'</div>') : '';
         return '<div class="eo">'+q1+a1+'</div>';
       }).join('')+'</div>';
-      var trueCount=cStmts.reduce(function(acc,t,i){ var sv2=splitVerdict(oArr[i]||''); return acc+(verdictIsO(sv2.v)===true?1:0); },0);
       var ansOpt=(q.opts&&q.opts[ansN[0]-1])||'';
-      body+='<div class="exp-opts" style="margin-top:4px"><div class="eo" style="padding-top:10px;border-top:1px dashed #E2E8F0"><div class="eo-q">'+((/해당하는\s*것|해당되는\s*것/.test(String(q.q||'')) || (_cntJ && !/옳/.test(String(q.q||''))))?'해당하는 것 ':'옳은 것 ')   /* [2026-12-07] 자료 ○ 몇 개 문항은 「옳은」이 없으면 「해당하는 것」(범칙행위 등) */+trueCount+'개 → 정답 '+(ansN[0])+'번'+(ansOpt?'('+rm(ansOpt,q)+')':'')+'</div></div></div>';
+      body+='<div class="exp-opts" style="margin-top:4px"><div class="eo" style="padding-top:10px;border-top:1px dashed #E2E8F0"><div class="eo-q">'+(_cnt.neg?'옳지 않은 것 ':((/해당하는\s*것|해당되는\s*것/.test(String(q.q||'')) || !/옳|틀리|틀린|적절|맞/.test(splitCountStmts(q.q).head))?'해당하는 것 ':'옳은 것 '))   /* [2026-12-07] 자료 ○ 몇 개 문항은 「옳은」이 없으면 「해당하는 것」(범칙행위 등) */+_cnt.n+'개 → 정답 '+(ansN[0])+'번'+(ansOpt?'('+rm(ansOpt,q)+')':'')+'</div></div></div>';
     } else if(comboOK){
       // 콤보: ㄱㄴㄷㄹ 지문별 펼침 (exp.o는 지문 순서). 정답 지문에 ✅, 맨 아래 정답 보기 조합 줄.
       var ansLabels=ansN.map(function(n){ return (q.opts&&q.opts[n-1])?q.opts[n-1]:''; }).join(' ');  // 정답 보기에 포함된 지문 마커
