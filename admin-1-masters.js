@@ -4,7 +4,9 @@ const ADMIN_EMAILS = ['certlab.team@gmail.com','makeshiness@gmail.com'];
 // 집계·목록에서 제외할 테스트/관리자 계정 (소문자)
 const EXCLUDED_EMAILS = ['certlab.team@gmail.com','f45dodam@gmail.com','makeshiness@gmail.com'];
 function isExcludedMember(m){ return EXCLUDED_EMAILS.includes((m && m.email || '').toLowerCase()); }
-function isExcludedPay(p){ return EXCLUDED_EMAILS.includes((p && p.email || '').toLowerCase()); }
+// 새 결제(카드·애플·플레이)는 이메일이 없어 uid 로 회원을 찾는다. test = 애플·플레이 시험 결제
+function payEmailOf(p){ return (p && (p.email || ((typeof allMembers!=='undefined'?allMembers:[]).find(m=>m.id===p.uid)||{}).email)) || ''; }
+function isExcludedPay(p){ return !!(p && p.test) || EXCLUDED_EMAILS.includes(payEmailOf(p).toLowerCase()); }
 function _testBadge(email){ return EXCLUDED_EMAILS.includes((email||'').toLowerCase()) ? ' <span class="badge" style="background:#EEE;color:#888;font-size:10px">TEST</span>' : ''; }
 const firebaseConfig = {
   apiKey: "AIzaSyCSQlow8xzRsv0EMtIYJ6_WDRAFUECrw2Q",
@@ -32,9 +34,9 @@ try {
 
 // 결제 상태 헬퍼 — 앱은 즉시구매를 'auto_approved'로 저장한다
 const CERT_NAMES = { bodybuilding:'스포츠지도사 2급 실기·구술', appraiser:'감평사', realestate1:'중개사1차', realestate2:'중개사2차', koreanhistory:'한국사', housing:'주택관리사' };
-const isPaid = s => s === 'approved' || s === 'auto_approved';
+const isPaid = s => s === 'approved' || s === 'auto_approved' || s === 'paid';
 const statusBadge = s => isPaid(s) ? 'badge-approved' : (s === 'pending' ? 'badge-pending' : 'badge-revoked');
-const statusLabel = s => s === 'auto_approved' ? '자동승인' : s === 'approved' ? '승인' : s === 'pending' ? '승인대기' : s === 'revoked' ? '철회' : '거절';
+const statusLabel = s => s === 'auto_approved' ? '자동승인' : s === 'approved' ? '승인' : s === 'paid' ? '결제완료' : s === 'refunded' ? '환불' : s === 'pending' ? '승인대기' : s === 'revoked' ? '철회' : '거절';
 const certNameOf = p => p.certName || (typeof _certNameMap!=='undefined'&&_certNameMap&&_certNameMap[p.certType]) || CERT_NAMES[p.certType] || p.certType || '스포츠지도사 2급 실기·구술';
 
 // ===== 가입 시험 + 시험별 풀이 =====

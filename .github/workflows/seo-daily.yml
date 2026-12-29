@@ -63,4 +63,10 @@ jobs:
           git config user.name  'certlab-bot'
           git config user.email 'certlab.team@gmail.com'
           git commit -m "SEO 쪽 자동 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d'))"
-          git push
+          # 도는 6~7분 사이에 다른 배포가 먼저 올라가면 push 가 거절된다(12-29 실패).
+          # 그때는 새 main 을 받아 그 위에 붙이고 다시 올린다.
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main
+          done
+          exit 1

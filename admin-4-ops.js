@@ -471,7 +471,7 @@ function openMemberDetail(uid){
   const pays = allPayments.filter(p=>p.uid===uid).slice().sort((a,b)=>{ const da=(a.createdAt&&a.createdAt.toDate?a.createdAt.toDate():new Date(a.createdAt||0)); const db=(b.createdAt&&b.createdAt.toDate?b.createdAt.toDate():new Date(b.createdAt||0)); return db-da; });
   const payHTML = pays.length
     ? pays.map(p=>{
-        const amt = p.mileageUsed>0 ? `${(p.depositAmount||0).toLocaleString()}원+마일${(p.mileageUsed||0).toLocaleString()}` : `${(p.price||0).toLocaleString()}원`;
+        const amt = p.mileageUsed>0 ? `${(p.depositAmount||p.paidAmount||0).toLocaleString()}원+마일${(p.mileageUsed||0).toLocaleString()}` : `${(p.paidAmount!=null?p.paidAmount:p.price||0).toLocaleString()}원`;
         return `<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px solid #F3F0EC">
           <span>${fmtDateShort(p.approvedAt||p.createdAt)} · ${certNameOf(p)} ${planNames[p.planDays]||(p.planDays+'일')}</span>
           <span>${amt} <b style="color:${isPaid(p.status)?'#15793F':'#A32D2D'}">${statusLabel(p.status)}</b></span></div>`;

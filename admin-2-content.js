@@ -795,6 +795,7 @@ document.addEventListener('visibilitychange', ()=>{
 async function loadAll() {
   await Promise.all([loadPayments(), loadMembers(), loadReports(), loadCodes(), loadMileage()]);
   renderMembers(allMembers);   // 결제·쿠폰 로드 후 출처 배지 반영해 재렌더
+  renderPayments(allPayments); renderRecentPayments();   // 새 결제는 이메일이 없어 회원 로드 후 다시 그린다
   renderMileage();             // 회원·추천 로드 후 마일리지 재계산
   loadDashboard();
 }
@@ -1014,7 +1015,7 @@ function loadDashboard() {
       const d = ref.toDate ? ref.toDate() : new Date(ref);
       return d.getMonth() === thisMonth && d.getFullYear() === thisYear;
     })
-    .reduce((sum, p) => sum + (p.depositAmount!=null ? p.depositAmount : (p.price || 0)), 0);
+    .reduce((sum, p) => sum + (p.depositAmount!=null ? p.depositAmount : p.paidAmount!=null ? p.paidAmount-(p.canceledAmount||0) : (p.price || 0)), 0);
 
   document.getElementById('statTotal').textContent = total;
   document.getElementById('statFree').textContent = free;
@@ -1099,10 +1100,10 @@ function renderRecentPayments() {
       <thead><tr><th>이메일</th><th>자격증</th><th>플랜</th><th>금액</th><th>상태</th><th>신청일</th></tr></thead>
       <tbody>${recent.map(p => `
         <tr>
-          <td>${cmaEsc(p.email||'-')}${isExcludedPay(p)?' <span class="badge" style="background:#EEE;color:#888;font-size:10px">TEST</span>':''}</td>
+          <td>${cmaEsc(payEmailOf(p)||'-')}${isExcludedPay(p)?' <span class="badge" style="background:#EEE;color:#888;font-size:10px">TEST</span>':''}</td>
           <td style="font-size:11px">${certNameOf(p)}</td>
           <td>${p.kind==='aigrade'?'<span style="color:#7F4FD8;font-weight:700">🤖 '+(p.wallet==='explain'?'해설':'첨삭')+' '+(p.packSize||0)+'회</span>':(planNames[p.planDays]||p.planDays+'일')}</td>
-          <td>${p.mileageUsed>0 ? (p.depositAmount||0).toLocaleString()+'원<div style="font-size:11px;color:#C2611B">+마일리지 '+(p.mileageUsed||0).toLocaleString()+'</div>' : (p.price||0).toLocaleString()+'원'}</td>
+          <td>${p.mileageUsed>0 ? (p.depositAmount||p.paidAmount||0).toLocaleString()+'원<div style="font-size:11px;color:#C2611B">+마일리지 '+(p.mileageUsed||0).toLocaleString()+'</div>' : (p.paidAmount!=null?p.paidAmount:p.price||0).toLocaleString()+'원'}</td>
           <td><span class="badge ${statusBadge(p.status)}">${statusLabel(p.status)}</span></td>
           <td>${fmtDate(p.createdAt)}</td>
         </tr>`).join('')}
@@ -1117,18 +1118,18 @@ function renderPayments(list) {
       <thead><tr><th>이메일</th><th>입금자</th><th>자격증</th><th>플랜</th><th>금액</th><th>상태</th><th>신청일</th><th>처리</th></tr></thead>
       <tbody>${list.map(p => `
         <tr>
-          <td>${cmaEsc(p.email||'-')}${isExcludedPay(p)?' <span class="badge" style="background:#EEE;color:#888;font-size:10px">TEST</span>':''}</td>
+          <td>${cmaEsc(payEmailOf(p)||'-')}${isExcludedPay(p)?' <span class="badge" style="background:#EEE;color:#888;font-size:10px">TEST</span>':''}</td>
           <td><strong>${cmaEsc(p.depositorName||'-')}</strong></td>
           <td style="font-size:11px">${certNameOf(p)}</td>
           <td>${p.kind==='aigrade'?'<span style="color:#7F4FD8;font-weight:700">🤖 '+(p.wallet==='explain'?'해설':'첨삭')+' '+(p.packSize||0)+'회</span>':(planNames[p.planDays]||p.planDays+'일')}</td>
-          <td>${p.mileageUsed>0 ? (p.depositAmount||0).toLocaleString()+'원<div style="font-size:11px;color:#C2611B">+마일리지 '+(p.mileageUsed||0).toLocaleString()+'</div>' : (p.price||0).toLocaleString()+'원'}</td>
+          <td>${p.mileageUsed>0 ? (p.depositAmount||p.paidAmount||0).toLocaleString()+'원<div style="font-size:11px;color:#C2611B">+마일리지 '+(p.mileageUsed||0).toLocaleString()+'</div>' : (p.paidAmount!=null?p.paidAmount:p.price||0).toLocaleString()+'원'}</td>
           <td><span class="badge ${statusBadge(p.status)}">${statusLabel(p.status)}</span></td>
           <td>${fmtDate(p.createdAt)}</td>
           <td>${
             p.status==='pending' ? `
               <button class="btn-sm btn-approve" onclick="openApprove('${p.id}')">승인</button>
               <button class="btn-sm btn-reject" onclick="openReject('${p.id}')" style="margin-left:4px">거절</button>`
-            : isPaid(p.status) ? `
+            : isPaid(p.status) && p.channel!=='TOSS_CARD' ? `
               <button class="btn-sm btn-reject" onclick="openRevoke('${p.id}')">철회</button>`
             : '-'}
           </td>
