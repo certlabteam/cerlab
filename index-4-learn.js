@@ -998,7 +998,14 @@ function splitJaryo(qt, explicitJaryo){
     return {q:String(qt||'').trim(), jaryo:String(explicitJaryo).trim()};
   }
   if(!qt) return {q:qt||'', jaryo:''};
-  const b=qt.indexOf('[');
+  /* [2026-12-30 크리스 「문제가 맺은 말 없이 끝난 게 맞아?」] 물음 속 단위 「10 [dB] 증가한다는」의 [ 는 자료 머리가 아니다 → 건너뛴다 */
+  var b=-1, _br=/\[([^\[\]\n]{0,90})\]|\[/g, _bm;
+  while((_bm=_br.exec(qt))){
+    var _pre=qt.slice(0,_bm.index), _post=qt.slice(_br.lastIndex);
+    var _in=_bm[1]==null?null:_bm[1].replace(/<[^>]*>/g,'').trim();
+    if(_in!=null && (_in.length<=15 || (_in.length<=40 && !/[가-힣]/.test(_in))) && _pre && !/(?:\n|[.?!:：])\s*$/.test(_pre) && !/^\s*(?:\n|$)/.test(_post) && (_pre.indexOf('?')<0 || (_pre.match(/\(/g)||[]).length>(_pre.match(/\)/g)||[]).length)) continue;
+    b=_bm.index; break;
+  }
   if(b>0) return {q:qt.slice(0,b).trim(), jaryo:qt.slice(b).trim()};
   const nl=qt.indexOf('\n');
   if(nl>0) return {q:qt.slice(0,nl).trim(), jaryo:qt.slice(nl+1).trim()};
