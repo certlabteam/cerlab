@@ -2198,3 +2198,12 @@ body:not(#cl-never) .cl-paired-actions button:last-child,body:not(#cl-never) .cl
 body:not(#cl-never) #cmActionMenu button{display:block!important;width:100%!important;height:44px!important;min-height:44px!important;padding:0 12px!important;background:#fff!important;border:0!important;border-radius:8px!important;color:#191F28!important;font-size:16px!important;text-align:left!important}
 body:not(#cl-never) .cl-dlg-btns .cl-dlg-no{height:52px!important;min-height:52px!important;padding:0 12px!important;border:0!important;border-radius:12px!important;background:#F2F4F6!important;color:#4E5968!important;font-size:16px!important}
 body:not(#cl-never) .cl-paired-actions button:disabled{background:#D1D6DB!important;color:#fff!important;cursor:default}
+/* [2026-12-30] 폰에서 정답을 펼쳤을 때: 문제·자료 상자만 위에 붙이고 화면의 35%까지(크리스) — index-4-learn.js _pinAll */
+#mcqView .exam-sticky.pin-all{display:contents}
+#mcqView .pin-all .qstem{position:sticky;top:0;z-index:40;display:flex;flex-direction:column;max-height:35dvh;box-sizing:border-box;margin-bottom:12px}
+html.bs-preview #mcqView .pin-all .qstem{top:28px}
+#mcqView .pin-all .qstem>*{flex:0 0 auto}
+#mcqView .pin-all .qstem .qtext{flex:0 1 auto;min-height:0;max-height:none}
+#mcqView .pin-all .qtext .jaryo,#mcqView .pin-all .qtext .qimg{margin:12px 0 0!important}
+#mcqView .pin-all .qtext .jaryo table.jtbl{font-size:12px}
+#mcqView .pin-all .qtext .jaryo table.jtbl th,#mcqView .pin-all .qtext .jaryo table.jtbl td{padding:5px 2px}

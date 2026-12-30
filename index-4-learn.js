@@ -1662,15 +1662,17 @@ function renderSaExam(root, q, qs, pct, examName, examSet){
     body+=tblBlockHTML(q);   // → 표 (해설 순서: 암기코드→개념→그래프→표)
     expHTML='<div class="exp"><div class="exp-note-hd">\uD559\uC2B5 \uB178\uD2B8</div><div class="exp-hd"><span class="exp-ti">\uD574\uC124</span><span class="exp-st" style="color:'+statusCol+'">'+statusTxt+' \u00B7 '+g.n+'/'+g.m+' \uC815\uB2F5</span></div>'+body+'</div>';
   }
+  var _pinAll=!!showExp && !_mqWide();   // [2026-12-30] 객관식과 같은 위 고정 상자(renderMCQ _pinAll)
+  var _srcHTML=(jaryo?'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_qUl(q,_jr3Strip(jaryo,q))))),q)).replace(/ \/ /g,'<br>')))/* [2026-10-19] 분류형 머리표 「[유량변수 / 저량변수]」는 「 / 」 줄바꿈에 갈려 두 줄로 보였다 — 「[유량변수] / [저량변수]」 한 줄로(크리스 「[유량변수]/[저량변수] 이렇게 표시되어야지 문제보기에」 intro25_7) */+'</div>':'')+imgBlock(q);
   root.innerHTML=
-    '<div class="exam-sticky">'+
+    '<div class="exam-sticky'+(_pinAll?' pin-all':'')+'">'+
     '<div class="exam-hd"><button class="exam-back" onclick="'+(mqInReview?'mqBackToResult()':'mqBackHome()')+'" aria-label="\uB4A4\uB85C">'+BACK_ARROW+'</button>'+
       '<div class="exam-ti"><div class="nm">'+(mqInReview?'\uACB0\uACFC \uAC80\uD1A0':examName)+'</div><div class="st">'+(mqInReview?'\uC804\uCCB4 \uBB38\uD56D':examSet)+(curSubj?' \u00B7 '+curSubj:'')+'</div></div>'+
       (mqInReview?'':('<button class="etim-pause'+(mqPaused?' on':'')+'" onclick="mqTogglePause()" title="'+(mqPaused?'\uACC4\uC18D\uD558\uAE30':'\uC77C\uC2DC\uC815\uC9C0')+'">'+(mqPaused?'\u25B6':'\u23F8')+'</button><span class="etim'+(mqTimeUp?' over':(mqTimeLeft<=300?' red':''))+(mqPaused?' paused':'')+'" id="mqTimer">'+(mqTimeUp?('+'+mqFmt(mqOverElapsed())):mqFmt(mqTimeLeft))+'</span>'))+'</div>'+
     '<div class="mq-prog"><div class="row"><span id="mqProgNum">'+(mqIdx+1)+' / '+qs.length+' \uBB38\uD56D</span><span></span></div><div class="track prog-drag" onpointerdown="mqProgStart(event)"><div class="bar" style="width:'+pct+'%"></div></div></div>'+
-    '<div class="qstem"><div class="qhead"><div class="qnum">'+(mqIdx+1)+'</div>'+tags+mqReportBtn+guessToggle+'</div><div class="qtext">'+stemHTML(rm(stem,q))+'</div></div>'+
+    '<div class="qstem"><div class="qhead"><div class="qnum">'+(mqIdx+1)+'</div>'+tags+mqReportBtn+guessToggle+'</div><div class="qtext">'+stemHTML(rm(stem,q))+(_pinAll?_srcHTML:'')+'</div></div>'+
     '</div>'+
-    '<div class="qcard">'+(jaryo?'<div class="jaryo">'+_jaryoSections(_jaryoDots(_jrGaNaBreak(_jrRm(_jrHdr(_jrNumBreak(_jrGiven(q,_qUl(q,_jr3Strip(jaryo,q))))),q)).replace(/ \/ /g,'<br>')))/* [2026-10-19] 분류형 머리표 「[유량변수 / 저량변수]」는 「 / 」 줄바꿈에 갈려 두 줄로 보였다 — 「[유량변수] / [저량변수]」 한 줄로(크리스 「[유량변수]/[저량변수] 이렇게 표시되어야지 문제보기에」 intro25_7) */+'</div>':'')+imgBlock(q)+
+    '<div class="qcard">'+(_pinAll?'':_srcHTML)+
     '<div class="sa-list">'+inputs+'</div>'+
     '<div class="mcq-foot"><button class="mbtn mbtn-prev" '+(mqIdx===0?'disabled':'')+' onclick="mqNav(-1)">\u25C0 \uC774\uC804</button>'+
     '<button class="mbtn mbtn-exp'+(showExp?' on':'')+'" onclick="mqToggleExp(\''+qid+'\')">해설</button>'+
@@ -2233,16 +2235,19 @@ function renderMcqExam(root){
     /* [2026-12-22] ㄱㄴㄷ 진술(조합형)은 O·X 단추까지 붙어 위 고정칸이 화면 반을 덮는다 — 아래로 같이 스크롤(크리스 tourguide t24_16 「선지가 너무 넓어서 다 고정되니까 밑에 내용이 안 보이는데」) */
     && !/(^|[\n\s>])[ㄱㄴㄷㄹ][.)]\s/.test(String(jr.jaryo));
   const _mqWideNow=_mqWide();   // [2026-11-23] 넓은 화면이면 번호판 · 문제 · 해설 세 칸(폰은 아래 줄 그대로)
+  /* [2026-12-30] 폰에서 정답을 펼치면 문제·자료·그림을 한 상자에 넣어 위에 붙인다(화면의 35%까지, 상자 안에서 스크롤). 과목·시계·진행 막대는 같이 올라간다 — 크리스 「문제 자료를 같이 묶어서 스크롤로 · 위에가 35% 밑에가 65%」(hm29_acct_39). 풀 때와 넓은 화면은 그대로. */
+  const _pinAll=!!showExp && !_mqWideNow;
+  const _srcHTML=_jrHTML+_comboJaryoHTML+imgBlock(q);
   const _mqMainHTML=
-    '<div class="exam-sticky">'+
+    '<div class="exam-sticky'+(_pinAll?' pin-all':'')+'">'+
     '<div class="exam-hd"><button class="exam-back" onclick="'+(mqInReview?'mqBackToResult()':'mqBackHome()')+'" aria-label="뒤로">'+BACK_ARROW+'</button>'+
       '<div class="exam-ti"><div class="nm">'+(mqInReview?(mqReviewMode==='wrong'?'오답 보기':mqReviewMode==='unans'?'미응답 보기':'결과 검토'):((!mqGather&&!mqDiag&&!mqReview&&typeof certLabel==='function')?'<a class="exam-home-link" style="color:inherit;text-decoration:underline;cursor:pointer" data-c="'+mqCert+'" onclick="if(window.enterCert)enterCert(this.dataset.c)">'+certLabel(mqCert)+'</a> &gt; '+examName:examName))+'</div><div class="st"'+(mqInReview?' style="display:flex;align-items:center;gap:6px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">':'>')+(mqInReview?(mqReviewMode==='wrong'?'틀린 문항만':mqReviewMode==='unans'?'안 푼 문항만':'')+(function(){ /* 2026-10-21 결과 검토 머리에 「시험 > 과목」 — 공유 링크로 열면 무슨 시험인지 안 보였다(크리스 「무슨 시험인지 표시좀」 「시험 이랑 과목 둘다」 「시험 누르면 그시험 홈으로」 「감평사 > 회계학 이런식」) */ try{ var _cn=(typeof certLabel==='function')?certLabel(mqCert):''; var _sc=(q&&(q._subj||q.sub))||''; var _sn=curSubj||''; if(!_sn&&_sc){ try{ var _qb=qbOf(mqCert)[_sc]; _sn=(_qb&&_qb.name)||''; }catch(_){} } if(!_sn&&examName&&examName!=='오늘의 복습') _sn=examName; return _cn?((mqReviewMode==='wrong'||mqReviewMode==='unans')?' · ':'')+'<a class="exam-home-link" style="color:inherit;text-decoration:underline;cursor:pointer" data-c="'+mqCert+'" onclick="if(window.enterCert)enterCert(this.dataset.c)">'+_cn+'</a>'+(_sn?' &gt; '+_sn:''):''; /* 2026-12-05 레벨업 문항(id 에 _lv_)이면 경로 끝에 노란 표시 — 크리스 시안 승인 */ }catch(_){ return ''; } })():examSet+(curSubj?' · '+curSubj:''))+(mqInReview?qCtx.replace(/ · /g,' &gt; ')+'</span>'+((/_lv_/.test(String((q&&q.id)||''))||(q&&q.set==='variant'))?'<span class="lv-chip" role="img" aria-label="레벨업" title="레벨업" style="flex:none;display:inline-flex;align-items:center"><img class="cl-emoji-icon" src="icons/lightning.png?v=y2" alt="" aria-hidden="true" width="18" height="18"></span>':''):qCtx)+'</div></div>'+   /* [2026-12-23] 결과 검토 머리 「시험 > 과목 > 단원 ⚡ 레벨업」 — 레벨업 표시를 줄 맨 끝(단원 뒤)으로, 번개는 따로 감싸 점 말고 번개 그림으로(크리스) */
       (mqInReview?'':('<button class="etim-pause'+(mqPaused?' on':'')+'" onclick="mqTogglePause()" title="'+(mqPaused?'계속하기':'일시정지')+'">'+(mqPaused?'▶':'⏸')+'</button><span class="etim'+(mqTimeUp?' over':(mqTimeLeft<=300?' red':''))+(mqPaused?' paused':'')+'" id="mqTimer">'+(mqTimeUp?('+'+mqFmt(mqOverElapsed())):mqFmt(mqTimeLeft))+'</span>'))+'</div>'+
     '<div class="mq-prog"><div class="row"><span id="mqProgNum">'+(mqIdx+1)+' / '+qs.length+' 문항</span><span class="mq-prog-r">'+_luComboPin()+'</span></div><div class="track prog-drag" onpointerdown="mqProgStart(event)"><div class="bar" style="width:'+pct+'%"></div></div></div>'+
-    '<div class="qstem"><div class="qhead"><div class="qnum">'+(mqIdx+1)+'</div>'+tags+mqReportBtn+guessToggle+'</div><div class="qtext">'+(isCountType(q)?countStemHTML(q.q,q,!showExp&&!mqInReview&&mqAns[q.id]===undefined):tpSwap(_jaryoDots(stemHTML(rm(_stemQ,q))),q.id))+'</div>'+guessHint+'</div>'+
-    (_jrPin?_jrHTML:'')+
+    '<div class="qstem"><div class="qhead"><div class="qnum">'+(mqIdx+1)+'</div>'+tags+mqReportBtn+guessToggle+'</div><div class="qtext">'+(isCountType(q)?countStemHTML(q.q,q,!showExp&&!mqInReview&&mqAns[q.id]===undefined):tpSwap(_jaryoDots(stemHTML(rm(_stemQ,q))),q.id))+(_pinAll?_srcHTML:'')+'</div>'+guessHint+'</div>'+
+    (_jrPin&&!_pinAll?_jrHTML:'')+
     '</div>'+conceptGoBtn+
-    '<div class="qcard">'+(_jrPin?'':_jrHTML)+_comboJaryoHTML+imgBlock(q)+imgComboOXRow(q)+'<div class="opts">'+optHTML+'</div>'+
+    '<div class="qcard">'+(_pinAll?'':(_jrPin?'':_jrHTML)+_comboJaryoHTML+imgBlock(q))+imgComboOXRow(q)+'<div class="opts">'+optHTML+'</div>'+
     '<div class="mcq-foot"><button class="mbtn mbtn-prev" '+(mqIdx===0?'disabled':'')+' onclick="mqNav(-1)">◀ 이전</button>'+
     '<button class="mbtn mbtn-exp" onclick="mqToggleExp(\''+q.id+'\')">'+(showExp?'정답 숨기기':'정답·해설')+'</button>'+
     '<button class="mbtn mbtn-next" onclick="mqNav(1)">'+(mqIdx>=qs.length-1?(mqInReview?'결과로 ✓':'채점 ✓'):'다음 ▶')+'</button></div>';
@@ -2357,7 +2362,7 @@ function mqToggleGuess(qid){
   document.addEventListener('click', function(e){
     var m=e.target && e.target.closest && e.target.closest('.mk'); if(!m) return;
     if(m.closest('.jaryo') || !m.closest('.exp, .jr-sheet')) return;
-    var box=document.querySelector('.jr-sheet.on .jaryo') || document.querySelector('.qcard .jaryo'); if(!box) return;
+    var box=document.querySelector('.jr-sheet.on .jaryo') || document.querySelector('.qcard .jaryo, .pin-all .jaryo'); if(!box) return;
     var t=[].slice.call(box.querySelectorAll('.mk')).find(function(x){ return x.getAttribute('data-mk')===m.getAttribute('data-mk'); });
     if(!t) return;
     e.preventDefault(); e.stopPropagation();
@@ -2383,7 +2388,7 @@ function mqToggleGuess(qid){
   var curEx=false, curTr=false;
   function hasExp(){ return [].slice.call(document.querySelectorAll('.exp')).some(function(x){ return !x.closest('.mq-hold'); }); }
   function sync(){
-    var j=document.querySelector('.qcard .jaryo'), ex=hasExp(), qi=document.querySelector('.qcard .qimg');
+    var j=document.querySelector('.qcard .jaryo, .pin-all .jaryo'), ex=hasExp(), qi=document.querySelector('.qcard .qimg, .pin-all .qimg');
     if(qi && (!j || (j.textContent||'').length<150)) j=qi;   // [12-05 크리스 「이미지로 지문 들어갔어도 보여줘야지」] 지문이 그림이면 그림을 지문 창에 띄운다
     var _tr=ex && [].slice.call(document.querySelectorAll('.exp .jr-tr')).some(function(x){ return !x.closest('.mq-hold'); });
     if(j===cur && ex===curEx && _tr===curTr) return; cur=j; curEx=ex; curTr=_tr;   // [2026-12-05] 직독직해 칸이 해설보다 늦게 그려져도 단추를 다시 맞춘다
