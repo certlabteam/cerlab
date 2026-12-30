@@ -391,7 +391,7 @@ async function enterCert(id, noGate, noWait){
   document.getElementById('homeView').classList.add('hidden');
   var _hd2=document.querySelector('.header'); if(_hd2) _hd2.classList.add('hidden');
   document.getElementById('certSwitch').classList.remove('hidden');
-  try{ if(typeof clTourFor==='function') clTourFor(id); }catch(_){}   // 처음 쓰는 사람에게 버튼 말풍선 안내(tour.js · 기기당 한 번)
+  try{ if(typeof clTourFor==='function' && !_linkOpen()) clTourFor(id); }catch(_){}   // 처음 쓰는 사람에게 버튼 말풍선 안내(tour.js · 기기당 한 번)
   // 뷰 전환 먼저(사용자가 로딩을 보게)
   if(id === 'bodybuilding'){
     document.getElementById('bodybuildingView').classList.remove('hidden');
@@ -442,6 +442,18 @@ function goHome(){ if(typeof _cmReturn!=='undefined') _cmReturn=null; showHome()
 // 딥링크: 특정 생체 카드로 바로 이동 (?card=EP_72)
 /* [2026-12-23] 레벨업 문서를 REST 로 한 번만 받아 30초 나눠 쓴다 — 링크 열기(openQ)가 레벨업인지 먼저 알아보고, goToCard 가 같은 응답을 다시 쓴다 */
 window._lvGet=function(id){ var c=window._lvJ||(window._lvJ={}); if(!c[id]){ c[id]=fetch('https://firestore.googleapis.com/v1/projects/'+firebase.app().options.projectId+'/databases/(default)/documents/adaptive/'+encodeURIComponent(id)+'?key='+firebase.app().options.apiKey).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); setTimeout(function(){ delete c[id]; },30000); } return c[id]; };
+/* [2026-12-30] 링크로 연 문항은 문제 → 해설 → 개념 차례로 받고, 나머지(다른 과목·다른 회차·출제분석)는 그 뒤에 받는다 — 폰 LTE 에서 한꺼번에 받느라 문항도 개념도 늦었다(크리스 「엄청 느리게 열린다」 「개념 뜨는 것도 좀 느리거든」). 12초가 지나면 기다리지 않는다 */
+function _linkOpen(){ return /[?&]q=/.test(location.search||'') || (location.hash||'').indexOf('#q/')===0; }
+function _afterConcepts(q, fn){
+  var done=false, go=function(){ if(done) return; done=true; try{ fn(); }catch(_){} };
+  setTimeout(go,12000);
+  try{ Promise.resolve(typeof _mastersFor==='function'?_mastersFor(q,false):null).then(go,go); }catch(_){ go(); }
+}
+/* 문항 id 와 과목 코드가 맞는 정도 — ohs3_lv_… ↔ s3 · publiclaw23_3 ↔ re2_public. 받는 차례를 정하는 데만 쓴다(틀려도 다음 과목에서 찾는다) */
+function _subRank(qid, sub){
+  var id=String(qid), h=id.split('_')[0], t=String(sub).replace(/_/g,''), tail=String(sub).split('_').pop();
+  return t===h?3:(h.slice(-t.length)===t||id.replace(/_/g,'').indexOf(t)===0)?2:(id.indexOf('_'+sub+'_')>=0||(tail.length>=3&&h.indexOf(tail)===0))?1:0;
+}
 async function goToCard(qid, certHint){
   if(!qid) return;
   if(certHint && !_isKnownCert(certHint) && !(await _certOk(certHint))){ _badCertHome(); return; }   // [2026-11-16] 모르는 시험 id 는 홈으로(위 _isKnownCert)
@@ -479,7 +491,7 @@ async function goToCard(qid, certHint){
       /* 재어 보니 같은 문서를 SDK 로 두 번째 읽으면 4.3초(처음은 0.2초) — 자료 받기가 먼저 읽으면 문항 찾기가 늘 느린 쪽에 걸린다. 그래서 문항을 먼저 읽고 자료는 그 뒤에 받는다. */
       var _adAll=null;
       function _adStart(){ if(_adAll||typeof loadAdaptiveSubject!=='function') return _adAll; try{ _adAll=Promise.all(_subs.map(function(code){ return loadAdaptiveSubject(certHint, code).catch(function(){return null;}); })); }catch(_){} return _adAll; }
-      try{ var _qh=String(qid).split('_')[0]; _subs=_subs.slice().sort(function(x,y){ return (String(y).replace(/_/g,'')===_qh)-(String(x).replace(/_/g,'')===_qh); }); }catch(_){}
+      try{ _subs=_subs.slice().sort(function(x,y){ return _subRank(qid,y)-_subRank(qid,x); }); }catch(_){}
       // variantPool 전 과목에서 문항 찾기
       var _found=null, _foundSub=null, _poolInfo=[];
       // [2026-08-05] 딥링크는 '검수·공유용'이라 항상 최신을 보여 준다.
@@ -548,7 +560,7 @@ async function goToCard(qid, certHint){
         }
       }
       if(!_found){ try{ console.warn('[레벨업 딥링크] 문항 못찾음 qid='+qid+' cert='+certHint+' subs='+JSON.stringify(_subs)+' pools='+_poolInfo.join(' / ')); }catch(_){} }
-      if(_found){ try{ var _adP=_adStart(); if(_adP&&_adP.then) _adP.then(function(){ try{ if(mqInReview && mqList && mqList[0]===_found && typeof renderMCQ==='function') renderMCQ(); }catch(_){} }); }catch(_){} }   // 자료는 뒤에서 받는다(기다리지 않음) — [2026-12-23] 다 받으면 한 번 더 그려 머리에 단원 이름을 넣는다
+      if(_found) _afterConcepts(_found, function(){ try{ var _adP=_adStart(); if(_adP&&_adP.then) _adP.then(function(){ try{ if(mqInReview && mqList && mqList[0]===_found && typeof renderMCQ==='function') renderMCQ(); }catch(_){} }); }catch(_){} });   // 자료는 뒤에서 받는다(기다리지 않음) — [2026-12-23] 다 받으면 한 번 더 그려 머리에 단원 이름을 넣는다
       if(_found){   // 단독 1문항 리뷰로 띄움 (채점·레벨변동 없이 문항+해설 확인)
         mqSub=_foundSub; mqSet=0; mqMode='all';
         try{ if(!_found._subj) _found._subj=_foundSub; }catch(_){}   // [2026-12-23] 링크로 연 레벨업 문항 머리에 과목 이름이 빠졌다(감평 real_v_aprs_def, 크리스 「무슨 과목인 거야?」) — 찾은 과목을 문항에 적어 둔다
@@ -557,7 +569,7 @@ async function goToCard(qid, certHint){
         /* [2026-10-20] 링크가 빠른 길(_lv_)로 오면 시험 목록을 읽기 전에 enterCert 가 돌아 isMcqCert 가 거짓 — 문항은 그렸는데 화면이 숨김으로 남았다(크리스 「링크안떠」 hotelmgr/ht1_lv_basic_01). 띄울 때 화면을 직접 연다 */
         try{ document.getElementById('mcqView').classList.remove('hidden'); document.getElementById('homeView').classList.add('hidden'); mqCert=certHint; }catch(_){}
         mqScreen='exam'; renderMCQ(); window.scrollTo(0,0);
-        try{ if(!loadedExams[certHint] && typeof loadExam==='function') loadExam(certHint).catch(function(){}); }catch(_){}   // 문항을 띄운 뒤에 회차를 받는다 — 뒤로 가면 시험 화면이 비지 않게
+        _afterConcepts(_found, function(){ if(!loadedExams[certHint] && typeof loadExam==='function') loadExam(certHint).catch(function(){}); });   // 문항을 띄운 뒤에 회차를 받는다 — 뒤로 가면 시험 화면이 비지 않게
         return;
       }
       // 혹시 sets(기출)에 있으면 기존 경로로
@@ -1258,6 +1270,7 @@ function applyBank(ex,sub,doc){
  */
 function showDataError(err){
   console.error('문제 데이터 로드 실패',err);
+  if(window._dlLoad&&_dlLoad.on) return;   // 링크로 여는 중이면 불러오는 중 화면이 다시 해 보고, 안 되면 그 자리에 오류를 보인다(두 번 겹치지 않게)
   if(document.getElementById('dataErrBar')) return;      // 두 번 겹쳐 뜨지 않게
   var b=document.createElement('div');
   b.id='dataErrBar';
@@ -1708,7 +1721,7 @@ function clRouteFromHash(){
     return null;
   }
   async function openQ(cert, qid){
-    if(!_isKnownCert(cert) && !(await _certOk(cert))){ _badCertHome(); return 'bad'; }   // [2026-11-16] 모르는 시험 id 는 홈으로 — 다시 열기(_retry)도 안 한다
+    if(!_isKnownCert(cert) && !(await _certOk(cert))){ if(!MANIFEST) return false; /* [2026-12-30] 시험 목록을 못 받은 것 — 모르는 시험이 아니다 */ _badCertHome(); return 'bad'; }   // [2026-11-16] 모르는 시험 id 는 홈으로 — 다시 열기(_retry)도 안 한다
     /* [2026-10-17] 링크가 7~9초 걸렸다 — 시험 다섯 과목을 다 받은 뒤에 문제로 갔다(크리스 「링크 누르면 넘어가는데 왜 이리 오래걸리냐」 → 「고친다 — 그 회차만 먼저」).
        문항 id 에 과목 코드가 있으면(adm26_s1_1 → s1) 그 과목만 먼저 받아 띄우고, 나머지는 뒤에서 받는다. 과목을 모르면 종전대로 다 받는다. */
     var _fast=false;
@@ -1723,11 +1736,15 @@ function clRouteFromHash(){
       await loadManifest(); var _ex=(MANIFEST.exams||[]).find(function(e){return e.id===cert;});
       var _sb=_ex && (_ex.type||'mcq')==='mcq' && (_ex.subjects||[]).find(function(s){ return String(qid).indexOf('_'+s.code+'_')>=0; })
         /* [2026-10-19] id 가 과목 코드를 안 품는 시험(공인중개사 intro25_5 · 과목 re1_intro)은 빠른 길을 못 타 시험 전체를 받았다 — 판을 올릴 때마다 처음부터 다시 받아 링크가 안 넘어가는 듯 느렸다(크리스 「링크 눌러도 이동안해」 「느린걸지도」). 과목 코드 끝 마디(intro)로 id 머리를 맞춘다 */
-        || (_ex.subjects||[]).find(function(s){ var t=String(s.code||'').split('_').pop(); return t.length>=3 && new RegExp('^'+t+'\\d').test(String(qid)); });
+        || (_ex.subjects||[]).find(function(s){ var t=String(s.code||'').split('_').pop(); return t.length>=3 && new RegExp('^'+t+'[a-z]*\\d').test(String(qid)); });
       if(_sb){ await loadOneSubject(_ex,_sb); if(typeof rebuildQid==='function') rebuildQid(); _fast=!!(typeof MCQ_QID2CS!=='undefined' && MCQ_QID2CS[qid]); }
     } }catch(_){ _fast=false; }
-    var _full=null; try{ if(typeof loadExam==='function') _full=loadExam(cert); }catch(_){}
-    if(!_fast){ try{ await _full; }catch(_){} }
+    /* [2026-12-30] 과목을 알면 시험 전체는 문제·개념을 띄운 뒤에 받는다. 과목을 모르면 다 받기 시작하되, 이 문항이 든 회차가 오면 나머지를 안 기다린다 */
+    var _full=null;
+    if(!_fast){ try{ if(typeof loadExam==='function') _full=loadExam(cert); }catch(_){}
+      if(_full){ var _end=false; _full.then(function(){ _end=true; },function(){ _end=true; });
+        while(!_end && !(typeof MCQ_QID2CS!=='undefined' && MCQ_QID2CS[qid])) await new Promise(function(r){ setTimeout(r,100); });
+        _fast=!_end; } }
     var cs=(typeof MCQ_QID2CS!=='undefined')?MCQ_QID2CS[qid]:null;
     /* [2026-10-17] 회차가 뒤에서 조금씩 붙어 링크를 받는 순간엔 색인에 없을 때가 있다 — 그러면 레벨업 길(goToCard)로 빠져
        마스터 자료를 다 기다리느라 6~9초 걸렸다(크리스 「왜 못고쳐」 → 함수 시각을 재서 찾음). 기출 문항이면 곧 색인에 선다 — 0.15초마다 다시 보고, 5초 안에 안 서면 그때 레벨업 길로. */
@@ -1745,7 +1762,8 @@ function clRouteFromHash(){
       var _q=(typeof mqQuestions==='function')?mqQuestions():[];
       return !!(_q && _q.length===1 && _q[0] && _q[0].id===qid);
     }
-    try{ await enterCert(cs.cert); }catch(_){}
+    if(typeof _isSubjCert==='function' && _isSubjCert(cs.cert)) _fast=false;
+    try{ await enterCert(cs.cert, false, _fast); }catch(_){}
     if(!_fast){ try{ if(typeof loadExam==='function') await loadExam(cs.cert); }catch(_){} }
     var qb=(typeof qbOf==='function')?qbOf(cs.cert):null, sub=qb&&qb[cs.sub]; if(!sub||!sub.sets) return false;
     var si=sub.sets.findIndex(function(s){return s.label===cs.lab;});
@@ -1773,7 +1791,10 @@ function clRouteFromHash(){
     try{ if(/[?&]exp=1/.test(location.search||'') && typeof mqShow!=='undefined' && mqShow) mqShow[qid]=true; }catch(_){}
     mqIdx=_k>=0?_k:qi; renderMCQ(); try{ window.scrollTo(0,0); }catch(_){}
     /* [2026-11-25] 링크로 바로 열면 출제분석 지도를 안 받아 ★중요도·단원 이름이 빠졌다(크리스 「중요도는 어디갔나」) — 문제를 띄운 뒤 그 과목 지도를 받아 같은 문제면 다시 그린다 */
-    try{ if(typeof loadAdaptiveSubject==='function'){ var _sv=cs.sub; loadAdaptiveSubject(cs.cert,_sv).then(function(b){ if(b && mqSub===_sv && mqList && mqList[mqIdx] && mqList[mqIdx].id===qid) renderMCQ(); }).catch(function(){}); } }catch(_){}
+    _afterConcepts(mqList&&mqList[mqIdx], function(){
+      if(typeof loadAdaptiveSubject==='function'){ var _sv=cs.sub; loadAdaptiveSubject(cs.cert,_sv).then(function(b){ if(b && mqSub===_sv && mqList && mqList[mqIdx] && mqList[mqIdx].id===qid) renderMCQ(); }).catch(function(){}); }
+      if(!loadedExams[cs.cert] && typeof loadExam==='function') loadExam(cs.cert).catch(function(){});
+    });
     return true;
   }
   var _done=false;
@@ -1789,11 +1810,12 @@ function clRouteFromHash(){
          못 열면 끝이었고, 열린 뒤 로그인·자료 로드 쪽이 화면을 덮어써도 되돌리지 않았다.
          못 열었거나 10초 안에 문제 화면이 사라지면 다시 연다. 사람이 화면을 건드렸으면 그대로 둔다. */
       var _again=0, _touched=false;
-      try{ document.addEventListener('pointerdown', function(){ _touched=true; }, {once:true, capture:true}); }catch(_){}
-      function _retry(){ if(_again>=3 || _touched) return; _again++; setTimeout(_go, 1500); }
+      try{ document.addEventListener('pointerdown', function(){ if(!(window._dlLoad&&_dlLoad.on)) _touched=true; }, true);   /* 불러오는 중 화면을 건드린 것은 세지 않는다 */ }catch(_){}
+      function _retry(){ if(_again>=3 && window._dlLoad) _dlLoad.fail(); if(_again>=3 || _touched) return; _again++; setTimeout(_go, 1500); }
       function _gone(){ var c=qWanted(); return !_touched && c && c.cert===w.cert && c.qid===w.qid && typeof mqScreen!=='undefined' && (typeof activeCert==='undefined' || activeCert!==w.cert || (mqScreen!=='exam' && mqScreen!=='subjexam')); }
       function _go(){
         Promise.resolve(openQ(w.cert, w.qid)).catch(function(){ return false; }).then(function(ok){
+          if(ok && window._dlLoad) _dlLoad.done();
           if(ok==='bad') return;
           /* 쿼리로 들어왔으면 열린 뒤 주소를 해시 형태로 정리한다 —
              ?q= 가 남아 있으면 앱이 앞으로 나올 때마다 이 문항으로 되돌아간다. */

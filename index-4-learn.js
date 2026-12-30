@@ -316,11 +316,12 @@ function _mastersFor(q, rerender){
     var itvIds=_mIds(e.itv,'itv://');
     var putC=function(c,id){ if(!c) return; _cptCache[id]=c; var sub=[]; _mIds(c.mn,'mn://').forEach(function(m){ if(typeof _mnemCache!=='undefined' && !_mnemCache[m]) sub.push(_mRest('mnemonics',m).then(function(d){ if(d){ _mnemCache[m]=d; return 1; } })); });
       _mIds(c.tbl,'tbl://').forEach(function(t){ if(typeof _tblCache!=='undefined' && !_tblCache[t]) sub.push(_mRest('tables',t).then(function(d){ if(d){ if(typeof d.rows==='string'){ try{ d.rows=JSON.parse(d.rows); }catch(_){ d.rows=[]; } } _tblCache[t]=d; return 1; } })); });
+      _mIds(c.grp,'grp://').forEach(function(g){ if(typeof _grpCache!=='undefined' && !_grpCache[g]) sub.push(_mRest('graphs',g)); });   /* [2026-12-30] 그림도 카드와 같이 받는다 — 그린 뒤에야 받기 시작해 한 박자 더 늦었다 */
       return Promise.all(sub).then(function(){ return 1; }); };
     cptIds.forEach(function(id){ if(typeof _cptCache!=='undefined' && !_cptCache[id]) jobs.push(_mRest('concepts',id).then(function(c){ return putC(c,id); })); });
     itvIds.forEach(function(id){ if(typeof _itvCache!=='undefined' && !_itvCache[id]) jobs.push(_mRest('interactives',id).then(function(d){ if(d){ _itvCache[id]=d; return 1; } })); });
     if(!jobs.length) return;
-    Promise.all(jobs).then(function(r){ if(!rerender || !r.some(Boolean) || _mqRxBusy || (typeof mqScreen!=='undefined' && mqScreen!=='exam')) return; if(typeof mqCurId!=='undefined' && mqCurId===q.id && typeof renderMCQ==='function' && ((typeof mqShow!=='undefined' && mqShow[q.id]) || (typeof mqInReview!=='undefined' && mqInReview))) renderMCQ(); }).catch(function(){});
+    return Promise.all(jobs).then(function(r){ if(!rerender || !r.some(Boolean) || _mqRxBusy || (typeof mqScreen!=='undefined' && mqScreen!=='exam')) return; if(typeof mqCurId!=='undefined' && mqCurId===q.id && typeof renderMCQ==='function' && ((typeof mqShow!=='undefined' && mqShow[q.id]) || (typeof mqInReview!=='undefined' && mqInReview))) renderMCQ(); }).catch(function(){});
   }catch(_){}
 }
 function _imgPrefetch(qs, idx){ try{ for(var i=idx+1;i<=idx+3&&i<(qs||[]).length;i++) _imgKeysOf(qs[i]).forEach(function(k){ if(!imgCache[k]) _imgFetch(k); });
