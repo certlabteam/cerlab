@@ -1320,6 +1320,8 @@ function clHandleBack(){
       if(mqScreen==='lusummary'){ if(typeof mqBackHome==='function') mqBackHome(); return true; }
       if(mqScreen==='exam'){ if(typeof mqBackHome==='function') mqBackHome(); return true; }
       if(mqScreen==='subjexam'){ if(typeof mqBackHome==='function') mqBackHome(); return true; }
+      if(mqScreen==='bsquiz'){ if(typeof bsQuizBack==='function') bsQuizBack(); return true; }
+      if(mqScreen==='basics'){ if(typeof bsClose==='function') bsClose(); return true; }   // 기초학습에서 뒤로 가기 = X(시험 홈으로)
       if(mqScreen==='home'){ showHome(); return true; }
     }
     showHome(); return true;   // 플래시카드 등 기타 과목 → 메인 홈

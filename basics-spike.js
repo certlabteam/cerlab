@@ -327,13 +327,12 @@
     '마셜':'econ_marshall','쿠르노':'econ_cournot','애덤 스미스':'econ_smith','힉스':'econ_hicks','쿠즈네츠':'econ_kuznets','피셔':'econ_fisher','케인즈':'econ_keynes','프리드먼':'econ_friedman','카셀':'econ_cassel','라이프니츠':'econ_leibniz'};   // 경제 손님 경제학자(크리스 11-24)   // 자주 나오는 역할 인물 얼굴(크리스 11-24 「집주인은 캐릭터 없어?」)
   function cardsOf(key){ var S=(window.BS_STORY||{})[key]; if(!S) return [];
     return S['화'].map(function(e, i, all){
-      var L=e['장면'], left=null;
-      var sc=L.map(function(x, j){ if(!x['말']){ left=null; return x['글']; }
+      var L=e['장면'], says=L.filter(function(x){ return x['말']; }), left=says.some(function(x){ return x['말']==='甲'; })?'甲':(says[0]||{})['말'];
+      var sc=L.map(function(x){ if(!x['말']) return x['글'];
         var who=x['말'];
-        if(left===null){ left='?'; for(var k=j;k<L.length&&L[k]['말'];k++){ if(L[k]['말']==='甲'){ left='甲'; break; } } if(left==='?') left=who; }
         var pic=(PIC[key]&&PIC[key][who])||ROLE_PIC[who];   // 한자 인물은 과목별, 역할 인물은 모든 과목 같은 얼굴
         var face=pic ? '@'+pic : who.charAt(0);
-        return [who, x['글'], face, who===left?0:1]; });   // 대화 한 묶음에서 甲은 늘 왼쪽, 甲이 없으면 먼저 말한 사람이 왼쪽·상대는 오른쪽(크리스 11-24)
+        return [who, x['글'], face, who===left?0:1]; });   // 한 화 안에서 甲은 늘 왼쪽·다른 사람은 늘 오른쪽, 甲이 없는 화는 먼저 말한 사람이 왼쪽(크리스 11-24 · 12-31 묶음마다 자리가 바뀌던 것 고침)
       var last=(i===all.length-1);
       return { tag:e['화']+'화 · '+e['개념'], t:e['제목'], prev:e['지난이야기']||'', scene:sc,
         learn:[e['개념'], e['개념상자']], mn:e['암기']||[], next:last?e['다음화']:('다음 화 — '+e['다음화']), quiz:e['문제']||[], fig:(FIG[key]&&FIG[key][e['화']])||'' };
@@ -572,6 +571,32 @@
     return h;
   };
 
+
+  /* 새로고침해도 보던 화면 그대로(크리스 12-31 「새로고침하면 왜 감평사 메인으로 가지? 이 페이지가 나와야지」)
+     화면을 떠나는 순간 기초학습이면 과목·화·스크롤을 이 탭에만 적고, 다시 열리면 그 자리로. X 로 나간 뒤에는 적힌 게 없어 시험 홈 그대로 */
+  (function(){
+    var K='certlab_bs_open', w=null;
+    try{ w=JSON.parse(sessionStorage.getItem(K)||'null'); sessionStorage.removeItem(K); }catch(_){}
+    function save(){ try{
+      if(mqScreen==='basics'||mqScreen==='bsquiz') sessionStorage.setItem(K, JSON.stringify({cert:mqCert, sub:BS.sub, idx:BS.idx, y:mqScreen==='basics'?window.scrollY:0}));
+      else if(w) sessionStorage.setItem(K, JSON.stringify(w)); else sessionStorage.removeItem(K);   // 아직 되살리는 중에 또 새로고침하면 그대로 들고 간다
+    }catch(_){} }
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) save(); });
+    if(!w || /[?&](basics|q|cert)=/.test(location.search) || location.hash!=='#'+w.cert){ w=null; return; }
+    var opened=false, touched=false, t0=Date.now();
+    ['pointerdown','keydown','popstate'].forEach(function(ev){ window.addEventListener(ev, function(){ if(opened) touched=true; }, true); });   // 사람이 움직이면 더는 되살리지 않는다(X·뒤로 가기로 나간 것을 다시 열지 않게)
+    (function tick(){
+      if(touched || Date.now()-t0>20000){ w=null; return; }
+      try{
+        if(activeCert===w.cert && mqCert===w.cert && mqScreen==='home' && (!w.sub || (curQB()||{})[w.sub])){   // 로그인·자료 로드가 뒤늦게 홈으로 덮으면 다시 연다
+          if(w.sub) bsOpen(w.sub, w.idx); else bsPick();
+          opened=true; window.scrollTo(0, w.y||0);
+        }
+      }catch(_){}
+      setTimeout(tick, 200);
+    })();
+  })();
 
   // 바로가기 주소 — ?basics=econ | civil | acct | real | law | q (로그인 없이)
   var m=/[?&]basics=(econ|civil|acct|real|law|q2|q)\b/.exec(location.search); if(!m) return;

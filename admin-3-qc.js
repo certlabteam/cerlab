@@ -586,7 +586,7 @@ async function _buildReviewLines(items){
     if(!any) L.push('  (자동 위반 없음 — 구조·예시 게이트 통과)');
   }
   L.push('','━━━━━ ② 마스터 연결 검수 (참조 연결) ━━━━━');
-  try{ var M=await _mlaLoadMasters(false); L=L.concat(_mlaAuditLines(items, M)); }
+  try{ var M=await _mlaLoadMasters(items); L=L.concat(_mlaAuditLines(items, M)); }
   catch(e){ L.push('  ❌ 마스터 로드 실패: '+(e.message||e)+' (일반 검수만 표시)'); }
   L.push('','━━━━━ ③ 크리스 지적 (자유 입력) ━━━━━','  예) c2021_3 예시가 너무 길다 / 6번 관계도 방향이 반대다','  ','  ','','※ 규칙: 위에 지적된 항목만 수정한다. 통과한 문항·필드는 손대지 않는다.');
   return L;
@@ -675,10 +675,18 @@ var _qcCS=(typeof QC!=='undefined'&&QC.conceptSignals)?QC.conceptSignals:functio
  * 마스터를 저장·삭제하는 자리마다 _mlaBust() 로 캐시를 비운다.
  * 새로고침(F5)해도 초기화된다. */
 function _mlaBust(){ _mlaCache=null; }
-async function _mlaLoadMasters(force){
-  if(!force && _mlaCache && (Date.now()-_mlaCache.at)<6*60*60*1000) return _mlaCache;
-  var concepts={}, tables={}, mnems={}, graphs={}, images={}, itvs={};
-  (await db.collection('concepts').get()).forEach(function(d){ var r=d.data()||{}; var cards=Array.isArray(r.cards)?r.cards:[]; var empty=0, hasSvg=false, hasTbl=false;
+/* [2027-01-01] 모음을 통째로 읽지 않고(카드 7만 장) 검수할 문항이 가리키는 번호만 읽는다. 읽기가 실패하면 「없음」으로 오판하지 않게 그대로 오류를 낸다. 인터랙티브만 전체(개념 쪽에서 거꾸로 찾아야 해서). */
+async function _mlaGetIds(col, ids, have){
+  var need=Object.keys(ids).filter(function(x){ return x && x.indexOf('/')<0 && !have[x]; }), out=[];
+  for(var i=0;i<need.length;i+=60) (await Promise.all(need.slice(i,i+60).map(function(x){ return db.collection(col).doc(x).get(); }))).forEach(function(s){ if(s.exists) out.push(s); });
+  return out;
+}
+async function _mlaLoadMasters(items){
+  var C=(_mlaCache && (Date.now()-_mlaCache.at)<6*60*60*1000) ? _mlaCache : null;
+  var concepts=C?C.concepts:{}, tables=C?C.tables:{}, mnems=C?C.mnems:{}, graphs=C?C.graphs:{}, images=C?C.images:{}, itvs=C?C.interactives:{};
+  var w={cpt:{},tbl:{},img:{},mn:{},grp:{}};
+  (items||[]).forEach(function(it){ ((it.data&&it.data.questions)||[]).forEach(function(q){ var R=_mlaRefs(q); ['cpt','tbl','img'].forEach(function(k){ R[k].forEach(function(r){ w[k][r.id]=1; }); }); }); });
+  (await _mlaGetIds('concepts', w.cpt, concepts)).forEach(function(d){ var r=d.data()||{}; var cards=Array.isArray(r.cards)?r.cards:[]; var empty=0, hasSvg=false, hasTbl=false;
     var _txt=(r.name||''); cards.forEach(function(c){ var cx=String((c&&c.cx)||''); if(!cx.trim()) empty++; if(cx.indexOf('<svg')>=0) hasSvg=true; if(cx.indexOf('<table')>=0) hasTbl=true; _txt+=' '+((c&&c.t)||'')+' '+((c&&c.d)||'')+' '+cx; });
     var _sig=_qcCS(_txt);
     concepts[d.id]={ name:r.name||'', cards:cards.length, emptyCx:empty, hasCxSvg:hasSvg, hasCxTbl:hasTbl, cert:(Array.isArray(r.certs)&&r.certs[0])||'',
@@ -686,16 +694,17 @@ async function _mlaLoadMasters(force){
       tbl:(Array.isArray(r.tbl)?r.tbl:[]).map(_mlaClean),
       mn:(Array.isArray(r.mn)?r.mn:[]).map(_mlaClean),
       grp:(Array.isArray(r.grp)?r.grp:[]).map(_mlaClean) }; });
-  (await db.collection('tables').get()).forEach(function(d){ tables[d.id]=1; });
-  (await db.collection('mnemonics').get()).forEach(function(d){ mnems[d.id]=1; });
-  (await db.collection('graphs').get()).forEach(function(d){ graphs[d.id]=1; });
-  (await db.collection('images').get()).forEach(function(d){ images[d.id]=1; });
-  var itvCov={};
-  (await db.collection('interactives').get()).forEach(function(d){ itvs[d.id]=1; var r=d.data()||{};
+  Object.keys(w.cpt).forEach(function(id){ var c=concepts[id]; if(c) ['tbl','mn','grp'].forEach(function(k){ c[k].forEach(function(x){ w[k][x]=1; }); }); });
+  (await _mlaGetIds('tables', w.tbl, tables)).forEach(function(d){ tables[d.id]=1; });
+  (await _mlaGetIds('mnemonics', w.mn, mnems)).forEach(function(d){ mnems[d.id]=1; });
+  (await _mlaGetIds('graphs', w.grp, graphs)).forEach(function(d){ graphs[d.id]=1; });
+  (await _mlaGetIds('images', w.img, images)).forEach(function(d){ images[d.id]=1; });
+  var itvCov=C?C.itvCov:{};
+  if(!C) (await db.collection('interactives').get()).forEach(function(d){ itvs[d.id]=1; var r=d.data()||{};
     (Array.isArray(r.concepts)?r.concepts:[]).forEach(function(c){ if(c) itvCov[_mlaClean(c)]=1; });
     var _nd=(r.params&&(r.params.nodes||r.params.events||r.params.items))||[]; if(Array.isArray(_nd)) _nd.forEach(function(n){ if(n&&n.cpt) itvCov[_mlaClean(n.cpt)]=1; });
   });
-  _mlaCache={concepts:concepts,tables:tables,mnems:mnems,graphs:graphs,images:images,interactives:itvs,itvCov:itvCov,at:Date.now()};
+  _mlaCache={concepts:concepts,tables:tables,mnems:mnems,graphs:graphs,images:images,interactives:itvs,itvCov:itvCov,at:C?C.at:Date.now()};
   return _mlaCache;
 }
 function _mlaRefs(q){

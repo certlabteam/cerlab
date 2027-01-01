@@ -557,10 +557,11 @@ function renderMath(text, allowBareFraction){
      바깥 렌더가 이미 만든 태그를 다시 훑지 않게 한다. */
   s = s.replace(/\[eq\][ \t]*\r?\n?([\s\S]*?)\r?\n?[ \t]*\[\/eq\]/g, function(_m, inner){
     var _fr=[];
-    var body=String(inner).replace(/\{([^{}]*?)\s*\/\s*([^{}]*?)\}/g, function(_x,a,b){ _fr.push([a,b]); return '@@FR'+(_fr.length-1)+'@@'; });
+    /* [2027-01-01] 앞에서 빼 둔 √·밑줄 자리표시를 안쪽 renderMath 가 제 것으로 읽어 지웠다 → 다른 글자로 숨겼다가 되돌린다(chm24_s4_19) */
+    var body=String(inner).replace(/\u0007/g,'\uE001').replace(/\u0008/g,'\uE002').replace(/\{([^{}]*?)\s*\/\s*([^{}]*?)\}/g, function(_x,a,b){ _fr.push([a,b]); return '@@FR'+(_fr.length-1)+'@@'; });
     var out=renderMath(body, true).replace(/@@FR(\d+)@@/g, function(_x,i){
       return '<span class="frac"><span class="fn">'+renderMath(_fr[+i][0],true)+'</span><span class="fd">'+renderMath(_fr[+i][1],true)+'</span></span>'; });
-    return _st('<div class="cc-eq">'+out+'</div>');
+    return _st('<div class="cc-eq">'+out.replace(/\uE001/g,'\u0007').replace(/\uE002/g,'\u0008')+'</div>');
   });
   // (0) 절댓값 |…/…| → nowrap span(내부 / 는 \u0004). 통째로 보호(태그 슬래시가 분수로 오인되는 것 방지)
   s = s.replace(/\|([^|]*\/[^|]*)\|/g, function(m, inner){ return _st('<span style="white-space:nowrap">|'+inner.replace(/\//g,'\u0004')+'|</span>'); });
@@ -594,8 +595,8 @@ function renderMath(text, allowBareFraction){
      끊겨도 `+ 0.8(Y−200)` 처럼 온전한 조각으로 넘어간다.
      복원 직전에서 돌리는 이유: 진짜 태그는 모두 스태시로 빠져 있어 태그 속을 건드리지 않는다. */
   s = s.replace(/([=+−×÷])[ 	]+(?=\S)/g, '$1 ');   // 연산자+다음항 묶기(nbsp)
-  /* [2026-12-23] 숫자와 단위 묶기(nbsp) — 「15 ℃」「30.0 kL」가 줄 끝에서 갈라졌다(크리스 「15도 이것도 한 단어잖아 끊기지 않게 묶어서 개행해」). 모든 시험에 한 번에. */
-  s = s.replace(/(\d)[ \t]+(?=(?:℃|°C?|%|‰|㎡|㎥|[kKmMμµnGc]?(?:L|l|m|g|t|W|V|A|Hz|Pa|N|J|Wh|VA|bar|s|in|ft|lb|ppm|ppb|rpm|dB|lx|cal|mol|Ω|bps|B))(?:[²³]|\/[A-Za-z²³]+)?(?![A-Za-z]))/g, '$1 ');
+  /* [2026-12-23] 숫자와 단위 묶기(nbsp) — 「15 ℃」「30.0 kL」가 줄 끝에서 갈라졌다(크리스 「15도 이것도 한 단어잖아 끊기지 않게 묶어서 개행해」). 모든 시험에 한 번에. [2027-01-01] 빈칸 하나일 때만 — 표 보기 「100  A」의 A를 단위로 읽어 열 사이 두 칸이 줄어 표가 안 나왔다(dat24_s4_15) */
+  s = s.replace(/(\d)[ \t](?=(?:℃|°C?|%|‰|㎡|㎥|[kKmMμµnGc]?(?:L|l|m|g|t|W|V|A|Hz|Pa|N|J|Wh|VA|bar|s|in|ft|lb|ppm|ppb|rpm|dB|lx|cal|mol|Ω|bps|B))(?:[²³]|\/[A-Za-z²³]+)?(?![A-Za-z]))/g, '$1 ');
   /* [2026-10-17] 가운뎃점(ㆍ·) 뒤에서 줄을 바꿀 수 있게 — 크리스 「개행시 단어만 안 끊기게 꽉 채워야지」.
      word-break:keep-all 이라 「전기차충전ㆍ소규모전력중개ㆍ재생에너지전기공급을」이 한 낱말로 묶여 통째로 다음 줄로 넘어가 앞줄이 비었다. */
   s = s.replace(/([ㆍ·・])(?!\s)/g, '$1<wbr>');
@@ -638,8 +639,16 @@ function _dropNonFinalDot(h){ try{ h=String(h==null?'':h);
     if(/^\s*[0-9A-Za-z\u3131-\u314E\uAC00-\uD7A3]{1,2}$/.test(seg) || /^\s*[0-9A-Za-z\u3131-\u314E\uAC00-\uD7A3]{1,2}$/.test(line)) return m;
     return c+tags; });
 }catch(e){ return h; } }
-function rm(text, q){ text=String(text==null?'':text).replace(/\([  ]?\)/g,'(  )');   /* [2026-11-26] 빈칸 괄호 「()」가 들여올 때 붙어 버림 — 화면에서만 넓혀 보인다(크리스 「괄호가 너무 붙어 있어」 customs2026_trade_003). 글자는 그대로 */
-  return _dropNonFinalDot(renderMath(text, isEconQ(q)).replace(/(^|[^A-Za-z0-9_])(m|cm|km)([23])(?![0-9A-Za-z_])/g, '$1$2<sup>$3</sup>')); }   /* [2026-10-18] 원문 「145.450m2」 같은 넓이·부피 단위를 윗첨자로(크리스 「제곱미터 윗첨자가 없네」 「m2 말이야」 re2 taxreg23_4) — 숫자 바로 뒤 m2·m3·cm2·km2 만. 원문 글자는 그대로 둔다 */
+/* [2027-01-01] 프로그램 코드의 이름 속 밑줄(get_average·__init__)·^ 이 첨자로, 빈 괄호 main() 이 빈칸 괄호로 바뀌지 않게 잠깐 다른 글자로 바꿔 둔다(기출2 cmp22_s4_6·cmp24_s4_18). 코드가 아닌 글에서는 밑줄 든 함수 이름만 지킨다. */
+function _codeKeep(t){
+  var call=/\b(?!(?:while|if|for|switch|return)\()([A-Za-z_]\w*)\(\)/g, us=function(m){ return m.replace(/_/g,'\uE003'); };
+  if(/#include\b|\bprintf\s*\(|\bdef\s+\w+\s*\(|\bSystem\.out\.|\bpublic\s+(?:static|class|void|int)\b|\b(?:int|void)\s+main\s*\(/.test(t))
+    return t.replace(call,'$1\uE005').replace(/[A-Za-z0-9_]*_[A-Za-z0-9_]*/g, us).replace(/\^/g,'\uE004');
+  return t.replace(/\b[A-Za-z]{2,}(?:_[A-Za-z0-9]{2,})+(?=\()|\b__[a-z]+__\b|\b(?!MRTS_)(?=\w*[A-Z]{4})[A-Z]{2,}(?:_[A-Z]{2,})+\b/g, us).replace(/\b([A-Za-z_]\w*\.[A-Za-z_]\w*)\(\)/g,'$1\uE005').replace(/([A-Za-z]\uE003\w+)\(\)/g,'$1\uE005');
+}
+function _codeBack(h){ return h.replace(/\uE003/g,'_').replace(/\uE004/g,'^').replace(/\uE005/g,'()'); }
+function rm(text, q){ text=_codeKeep(String(text==null?'':text)).replace(/\([  ]?\)/g,'(  )');   /* [2026-11-26] 빈칸 괄호 「()」가 들여올 때 붙어 버림 — 화면에서만 넓혀 보인다(크리스 「괄호가 너무 붙어 있어」 customs2026_trade_003). 글자는 그대로 */
+  return _codeBack(_dropNonFinalDot(renderMath(text, isEconQ(q)).replace(/(^|[^A-Za-z0-9_])(m|cm|km)([23])(?![0-9A-Za-z_])/g, '$1$2<sup>$3</sup>'))); }   /* [2026-10-18] 원문 「145.450m2」 같은 넓이·부피 단위를 윗첨자로(크리스 「제곱미터 윗첨자가 없네」 「m2 말이야」 re2 taxreg23_4) — 숫자 바로 뒤 m2·m3·cm2·km2 만. 원문 글자는 그대로 둔다 */
 /* [2026-08-23] 해설(exp.o) 전용 — 줄바꿈을 살린다.
    데이터에는 ①②③ 단계마다 
  이 들어 있는데 rm 은 그대로 흘려 버려 한 문단으로 뭉쳤다.

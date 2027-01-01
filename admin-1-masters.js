@@ -138,12 +138,7 @@ function _cacheRec(rec){ return Object.assign({}, rec, { updatedAt:_kstISO(new D
 async function _loadExistingByIds(col, ids){
   var out={}, uniq=[], seen={};
   (ids||[]).forEach(function(x){ x=String(x||''); if(x&&!seen[x]){ seen[x]=1; uniq.push(x); } });
-  // 대량 업로드(전체 세트 등): 개별 수천 get은 컬렉션 1회 읽기보다 훨씬 느림 → 통째 1회 읽고 필요한 것만
-  if(uniq.length>400){
-    var need={}; uniq.forEach(function(x){ need[x]=1; });
-    try{ var snap=await db.collection(col).get(); snap.forEach(function(d){ if(need[d.id]) out[d.id]=d.data()||{}; }); }catch(e){}
-    return out;
-  }
+  // [2027-01-01] 400개가 넘어도 모음 전체(카드 7만 장)를 읽지 않고 필요한 번호만 읽는다 — 읽기 비용
   var CH=60;
   for(var i=0;i<uniq.length;i+=CH){
     var chunk=uniq.slice(i,i+CH);
