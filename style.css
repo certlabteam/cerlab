@@ -1843,6 +1843,7 @@ button.page-back-fixed{position:fixed;top:max(8px,env(safe-area-inset-top));left
 .footer-links .sep{display:none}
 .footer-links{column-gap:14px;row-gap:0}   /* 링크마다 누름 높이 44px(UIUX) — 줄 사이를 더 띄우지 않는다 */
 .ios-app .web-pay-only{display:none!important}
+.ios-app .cm-enter,.ios-app .cm-more-btn{display:none!important}
 /* ④ 커뮤니티 카드 아이콘 — 시험 카드 아이콘 칸(.cert-ic)과 같은 크기 */
 .cm-enter .ico{width:52px;height:52px;border-radius:12px;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
 .cm-enter .ico img{width:28px!important;height:28px!important}

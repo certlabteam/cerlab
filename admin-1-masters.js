@@ -1,13 +1,21 @@
 const ADMIN_EMAIL = 'certlab.team@gmail.com';
-// 관리자 허용 목록(소문자) — makeshiness는 Claude 자동화용 관리자 계정
-const ADMIN_EMAILS = ['certlab.team@gmail.com','makeshiness@gmail.com'];
-// 집계·목록에서 제외할 테스트/관리자 계정 (소문자)
-const EXCLUDED_EMAILS = ['certlab.team@gmail.com','f45dodam@gmail.com','makeshiness@gmail.com'];
-function isExcludedMember(m){ return EXCLUDED_EMAILS.includes((m && m.email || '').toLowerCase()); }
+// 집계·목록에서 뺄 계정 — 공식 계정, 관리자 표시(isAdmin), 시험 계정 표시(isTest)
+function isExcludedMember(m){ return !!m && (m.isAdmin===true || m.isTest===true || (m.email||'').toLowerCase()===ADMIN_EMAIL); }
+function isExcludedEmail(email){ const e=(email||'').toLowerCase(); return !!e && (e===ADMIN_EMAIL || isExcludedMember((typeof allMembers!=='undefined'?allMembers:[]).find(m=>(m.email||'').toLowerCase()===e))); }
 // 새 결제(카드·애플·플레이)는 이메일이 없어 uid 로 회원을 찾는다. test = 애플·플레이 시험 결제
 function payEmailOf(p){ return (p && (p.email || ((typeof allMembers!=='undefined'?allMembers:[]).find(m=>m.id===p.uid)||{}).email)) || ''; }
-function isExcludedPay(p){ return !!(p && p.test) || EXCLUDED_EMAILS.includes(payEmailOf(p).toLowerCase()); }
-function _testBadge(email){ return EXCLUDED_EMAILS.includes((email||'').toLowerCase()) ? ' <span class="badge" style="background:#EEE;color:#888;font-size:10px">TEST</span>' : ''; }
+function isExcludedPay(p){ return !!(p && p.test) || isExcludedEmail(payEmailOf(p)); }
+function _testBadge(email){ return isExcludedEmail(email) ? ' <span class="badge" style="background:#EEE;color:#888;font-size:10px">TEST</span>' : ''; }
+// 관리자 확인 — 메일 목록 대신 서버 규칙에 맡긴다. 관리자만 읽을 수 있는 기록(mailLog) 하나가 읽히면 관리자다.
+// true 관리자 · false 아님 · null 연결 문제로 확인 못 함. 거절은 한 번 더 물어보고 정한다(잠깐의 거절로 관리자를 내보내지 않게)
+async function isAdminAccount(){
+  for(let i=0;i<2;i++){
+    try{ await db.collection('mailLog').limit(1).get({source:'server'}); return true; }
+    catch(e){ if(!e || e.code!=='permission-denied') return null; }
+    if(!i) await new Promise(r=>setTimeout(r,2000));
+  }
+  return false;
+}
 const firebaseConfig = {
   apiKey: "AIzaSyCSQlow8xzRsv0EMtIYJ6_WDRAFUECrw2Q",
   authDomain: "certlab-c3bcb.firebaseapp.com",

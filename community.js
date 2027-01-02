@@ -25,7 +25,10 @@ function cmAwardToast(prevBal, mode, certLabel){
 }
 var CM_CERT_LABEL = {bodybuilding:'생체2급 구술', appraiser:'감평사', realestate1:'공인1', realestate2:'공인2', koreanhistory:'한국사', housing:'주택관리사', housing2:'주관2'};
 var cmBoard = 'review';
+/* [2027-01-02 크리스] 아이폰 앱에서는 커뮤니티를 숨긴다 — 목록·쓰기·후기·건의는 안 열리고 공지 글 읽기만 된다. 웹·안드로이드는 그대로 */
+function cmHidden(){ return /CertlabiOS\//.test(navigator.userAgent||''); }
 async function openCommunity(){
+  if(cmHidden()) return;   // 공지 글은 cmOpenDetail 이 직접 연다
   if(typeof mqStopTimer==='function') mqStopTimer();
   if(typeof mqStopOverTimer==='function') mqStopOverTimer();
   var ids=['homeView','bodybuildingView','mcqView','myPageView'];
@@ -106,6 +109,7 @@ async function cmLoadList(board){
 }
 var CM_CERTS=[['bodybuilding','생체2급(보디빌딩) 구술'],['appraiser','감정평가사'],['realestate1','공인중개사 1차'],['realestate2','공인중개사 2차'],['koreanhistory','한국사'],['housing','주택관리사'],['housing2','주택관리사 2차']];
 function cmOpenWrite(){
+  if(cmHidden()) return;
   if(!currentUser){ alert('글을 쓰려면 로그인이 필요해요.'); if(typeof showLoginPopup==='function') showLoginPopup(); return; }
   cmEditId=null;
   var _sb=document.getElementById('cmwSubmit'); if(_sb) _sb.textContent='등록하기';
@@ -220,7 +224,7 @@ var cmCurPost=null, cmMyVote=0;
 async function cmOpenDetail(id){
   var actionMenu=document.getElementById('cmActionMenu'); if(actionMenu) actionMenu.classList.add('hidden');
   var _cv=document.getElementById('communityView');
-  if(_cv && _cv.classList.contains('hidden')){ ['homeView','bodybuildingView','mcqView','myPageView'].forEach(function(x){var el=document.getElementById(x); if(el) el.classList.add('hidden');}); _cv.classList.remove('hidden'); var _cs=document.getElementById('certSwitch'); if(_cs) _cs.classList.remove('hidden'); }
+  if(_cv && _cv.classList.contains('hidden')){ ['homeView','bodybuildingView','mcqView','myPageView'].forEach(function(x){var el=document.getElementById(x); if(el) el.classList.add('hidden');}); _cv.classList.remove('hidden'); var _ft=document.querySelector('.footer'); if(_ft) _ft.classList.add('hidden'); var _cs=document.getElementById('certSwitch'); if(_cs) _cs.classList.remove('hidden'); }
   document.getElementById('cmListWrap').classList.add('hidden');
   var d=document.getElementById('cmDetail'); d.classList.remove('hidden');
   try{ document.querySelectorAll('#cmBody .cm-post').forEach(function(el){ el.classList.toggle('cm-post-cur', (el.getAttribute('onclick')||'').indexOf("'"+id+"'")>=0); }); }catch(_){}   // [2026-11-23] 넓은 화면은 목록이 옆에 남아 있어 지금 글을 표시한다
@@ -230,7 +234,9 @@ async function cmOpenDetail(id){
   try{
     var doc=await db.collection('posts').doc(id).get();
     if(!doc.exists){ box.innerHTML='<div class="cm-empty">삭제되었거나 없는 글이에요.</div>'; return; }
-    var p=doc.data(); p._id=id; cmCurPost=p; cmMyVote=0;
+    var p=doc.data(); p._id=id;
+    if(cmHidden() && p.board!=='notice'){ cmCloseDetail(); return; }
+    cmCurPost=p; cmMyVote=0;
     p.viewCount=cmN(p.viewCount)+1;
     try{ db.collection('posts').doc(id).update({viewCount:firebase.firestore.FieldValue.increment(1)}).catch(function(){}); }catch(_){}
     if(currentUser){
@@ -279,6 +285,7 @@ function cmCopyFallback(url){
 function cmCloseDetail(){
   document.getElementById('cmDetail').classList.add('hidden');
   try{ if((location.hash||'').indexOf('#post/')===0) history.replaceState(history.state, '', location.pathname+location.search); }catch(_){}
+  if(cmHidden()){ cmBack(); return; }   // 목록이 없으니 보던 곳이나 홈으로
   document.getElementById('cmListWrap').classList.remove('hidden');
   cmLoadList(cmBoard);
 }
@@ -454,10 +461,10 @@ async function cmLoadNoticeBar(){
   if(!firebaseReady||!db){ bar.classList.add('hidden'); var _rb=document.getElementById('cmReviewBar'); if(_rb) _rb.classList.add('hidden'); return; }
   try{
     // 공지글 최신 5개를 3초마다 회전(공지 외 글 없음)
-    _cmNbItems=[];
     try{
       // orderBy 빼서 색인 의존 제거 → 가져온 뒤 createdAt JS 정렬
       var qs=await db.collection('posts').where('board','==','notice').limit(20).get();
+      _cmNbItems=[];
       var arr=[]; qs.forEach(function(d){ var p=d.data(); arr.push({id:d.id, t:(p.title||''), at:(p.createdAt&&p.createdAt.seconds)||0}); });
       arr.sort(function(a,b){ return b.at-a.at; });
       /* [2026-10-15] 앱(TWA)에선 「포인트로 이용권 결제」 안내 공지를 빼고 돌린다 — 앱 결제는 구글 플레이라 포인트가 안 든다(에뮬레이터 검수) */
@@ -465,10 +472,10 @@ async function cmLoadNoticeBar(){
       /* 2026-12-22 아이폰 앱은 포인트·환급·결제 이벤트 공지를 빼고 돌린다(애플 3.1.1 · 아이폰방 재심사) */
       if(/CertlabiOS\//.test(navigator.userAgent)) arr=arr.filter(function(p){ return !/포인트|환급|결제|9,900P|이용권/.test(p.t||''); });
       arr.slice(0,5).forEach(function(p){ _cmNbItems.push({id:p.id, board:'notice', title:('\uD83D\uDCE2 '+p.t)}); });
-    }catch(_){}
+    }catch(_){ _cmNbItems=[]; }
     /* [2026-11-23 크리스] 합격후기는 공지 띠에 섞지 않고 공지 띠 아래 따로 한 줄(#cmReviewBar)로 돌린다 — 띠 순서: 공지 → 합격후기 (예전: 공지와 번갈아 섞음 · 10-12) */
     var ri=[];
-    try{
+    if(!cmHidden()) try{
       var rq=await db.collection('posts').where('board','==','review').limit(20).get();
       var rv=[]; rq.forEach(function(d){ var p=d.data(); rv.push({id:d.id, t:(p.title||''), c:p.cert, at:(p.createdAt&&p.createdAt.seconds)||0}); });
       rv.sort(function(a,b){ return b.at-a.at; });

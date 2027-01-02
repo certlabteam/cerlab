@@ -338,8 +338,9 @@ function _guestDayBump(cert){ var o=_guestDayGet(); o.counts=o.counts||{}; o.cou
 /* [2026-08-05] 관리자 계정은 이용권을 코드에서 열어 둔다.
  * users 문서의 entitlements 가 어떻게 되어 있든(만료·누락·새 자격증 추가) 링크로 바로 들어가면 다 풀리게 하려는 것.
  * 데이터를 고치는 게 아니라 메모리에서만 올려보므로 users 문서는 건드리지 않는다. */
-var CL_UNLOCK_EMAILS = ['makeshiness@gmail.com'];
-function clUnlockAll(){ try{ return !!(currentUser && CL_UNLOCK_EMAILS.indexOf(String(currentUser.email||'').toLowerCase())>=0); }catch(_){ return false; } }
+/* 계정의 관리자 표시(users.isAdmin)로 본다 — 이 칸은 서버(adminOp setAdmin)만 바꿀 수 있다 */
+var _clAdminUid = null;
+function clUnlockAll(){ return !!(currentUser && _clAdminUid && currentUser.uid===_clAdminUid); }
 function clApplyUnlock(ent){
   if(!clUnlockAll() || !ent) return ent;
   (typeof ALL_CERTS!=='undefined'?ALL_CERTS:Object.keys(ent)).forEach(function(c){
@@ -563,6 +564,7 @@ async function loadUserPlan(user) {
         else { _marketingConsentUid=user.uid; document.getElementById('marketingConsentPopup').classList.remove('hidden'); }
       }
     }catch(_){}
+    _clAdminUid = data.isAdmin===true ? user.uid : null;
     userJoinedAt = data.createdAt || null;   // 첫날 몰아주기 판정용
     /* [2026-09-01] 마지막으로 보던 시험을 서버에서 꺼내 둔다 (routeAfterAuth 가 쓴다).
      * localStorage 는 그 브라우저 안에서만 살아서, 폰을 바꾸거나 기록을 지우면

@@ -1652,7 +1652,7 @@ function cmGetNick(){
  *   #write/review[/시험id]                          후기 쓰기 화면(로그인 안 됐으면 로그인부터 · 시험을 미리 고름) */
 function clRouteBoard(){
   var h=location.hash||'', m=h.match(/^#(board|write)\/(review|sugg|notice)(?:\/([a-z0-9_]+))?$/);
-  if(!m || typeof openCommunity!=='function') return false;
+  if(!m || typeof openCommunity!=='function' || cmHidden()) return false;
   cmBoard=m[2]; openCommunity();
   if(m[1]==='write'){
     setTimeout(function(){
@@ -1885,21 +1885,22 @@ function mpRenderHome(){
   var cert=activeCertId(), e=(typeof userEnt!=='undefined' && userEnt && userEnt[cert])||{};
   var st={ACTIVE:'이용중', EXPIRED:'만료'}[e.plan]||'무료 체험';
   var bn=window._cmUserDoc && window._cmUserDoc.boardNick;
+  var _ents=(window._cmUserDoc && window._cmUserDoc.entitlements)||{}, _hasEnt=Object.keys(_ents).some(function(k){ var p=(_ents[k]||{}).plan; return p && p!=='FREE_TRIAL'; });
+  var _noCm=cmHidden();
   var _isApp=(typeof pwaStandalone==='function' && pwaStandalone());
   var _isAnd=/android/i.test(navigator.userAgent);
   box.innerHTML=
     '<section class="my-head">'+av+'<div><b>'+cmEsc(nick)+'</b><p>'+cmEsc(email)+'</p></div></section>'
     +'<nav class="my-list">'
-    + _mpRow('이용권', cmEsc(certLabel(cert)||'')+' · '+st, 'mpShowEnts()', 'go')
+    + (chosenCertId() || _hasEnt ? _mpRow('이용권', cmEsc(certLabel(cert)||'')+' · '+st, 'mpShowEnts()', 'go') : _mpRow('이용권', '시험 고르기', 'mpPickCert()', 'go'))
     + _mpRow('포인트', bal.toLocaleString()+'P', 'mpShowHistory()', 'go')
     + (/CertlabiOS\//.test(navigator.userAgent) ? '' : _mpRow('친구 초대', '친구도 나도 9,900P', 'mpShowInvite()', 'go'))   /* 2026-12-22 아이폰 앱 — 친구 초대 포인트 숨김(크리스) */
     + _mpRow('결제 내역', '', 'mpShowPayments()', 'go')
-    + _mpRow('내가 쓴 글', '', 'mpShowMyPosts()', 'go')
+    + (_noCm ? '' : _mpRow('내가 쓴 글', '', 'mpShowMyPosts()', 'go')
     + _mpRow('내가 쓴 댓글', '', 'mpShowMyComments()', 'go')
-     + (bn ? _mpRow('닉네임', cmEsc(bn)+' · 변경 불가', '', 'still') : _mpRow('닉네임', '설정', 'mpChangeNick()', 'go'))
-    + '<div class="mp-alert-group">기본 알림</div>'
+     + (bn ? _mpRow('닉네임', cmEsc(bn)+' · 변경 불가', '', 'still') : _mpRow('닉네임', '설정', 'mpChangeNick()', 'go')))
     /* [2026-10-13 크리스] 복습 알림 — 끄면 userData.pushOff=true(서버 runReviewPush 가 건너뜀) · 브라우저 권한은 안 건드린다 */
-     + ((typeof CL_IOS_APP!=='undefined' && CL_IOS_APP) ? '' : '<div class="my-row-static my-push"><span>복습 알림<small>복습할 때가 된 문제를 알려 드려요</small></span>'
+     + ((typeof CL_IOS_APP!=='undefined' && CL_IOS_APP) ? '' : '<div class="mp-alert-group">기본 알림</div><div class="my-row-static my-push"><span>복습 알림<small>복습할 때가 된 문제를 알려 드려요</small></span>'
      +   '<button type="button" class="dg-switch" id="mpPushSw" onclick="mpTogglePush()"><i class="dg-switch-knob"></i><span id="mpPushState">확인 중…</span></button></div>')
     + '<div class="mp-alert-group">마케팅 알림</div>'
     + '<div class="my-row-static my-push"><span>이벤트·할인 소식(메일·푸시)<small id="mpAdDate"></small></span>'
@@ -1912,6 +1913,8 @@ function mpRenderHome(){
     +'</nav>';
   mpPushStateLoad(); mpAdShow();
 }
+/* 시험을 아직 안 고른 계정 — 홈의 시험 목록으로 */
+function mpPickCert(){ goHome(); setTimeout(function(){ var el=document.getElementById('homeExamList'); if(el) el.scrollIntoView({block:'center'}); },60); }
 function mpAdShow(){
   var d=window._cmUserDoc||{}, c=d.mailConsent||{}, on=c.ad===true && !(d.mailOptOut||{}).ad;
   var sw=document.getElementById('mpAdSw'), st=document.getElementById('mpAdState'), dt=document.getElementById('mpAdDate');

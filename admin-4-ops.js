@@ -684,7 +684,7 @@ function openApprove(paymentId) {
   pendingPaymentData = p;
   const expireDate = new Date();
   expireDate.setDate(expireDate.getDate() + (p.planDays || 14));
-  document.getElementById('modalEmail').textContent = p.email + (EXCLUDED_EMAILS.includes((p.email||'').toLowerCase())?' (TEST)':'');
+  document.getElementById('modalEmail').textContent = p.email + (isExcludedEmail(p.email)?' (TEST)':'');
   document.getElementById('modalDepositor').textContent = p.depositorName || '-';
   document.getElementById('modalPlan').textContent = planNames[p.planDays] || p.planDays+'일';
   document.getElementById('modalPrice').textContent = p.mileageUsed>0
@@ -699,7 +699,7 @@ function openReject(paymentId) {
   if (!p) return;
   pendingPaymentId = paymentId;
   pendingPaymentData = p;
-  document.getElementById('rejectEmail').textContent = p.email + (EXCLUDED_EMAILS.includes((p.email||'').toLowerCase())?' (TEST)':'');
+  document.getElementById('rejectEmail').textContent = p.email + (isExcludedEmail(p.email)?' (TEST)':'');
   document.getElementById('rejectPlan').textContent = planNames[p.planDays] || p.planDays+'일';
   document.getElementById('rejectModal').classList.remove('hidden');
 }
@@ -710,7 +710,7 @@ function openRevoke(paymentId) {
   if (!p) return;
   pendingPaymentId = paymentId;
   pendingPaymentData = p;
-  document.getElementById('revokeEmail').textContent = p.email + (EXCLUDED_EMAILS.includes((p.email||'').toLowerCase())?' (TEST)':'');
+  document.getElementById('revokeEmail').textContent = p.email + (isExcludedEmail(p.email)?' (TEST)':'');
   document.getElementById('revokeCert').textContent = certNameOf(p);
   document.getElementById('revokePlan').textContent = planNames[p.planDays] || p.planDays+'일';
   document.getElementById('revokeModal').classList.remove('hidden');
@@ -1134,10 +1134,12 @@ async function lookupUserDetail(){
 
 // ===== 관리자 인증 게이트 =====
 if (firebaseReady && auth) {
-  auth.onAuthStateChanged(function(user){
+  auth.onAuthStateChanged(async function(user){
+    const ok = user ? await isAdminAccount() : false;
+    if (auth.currentUser !== user) return;   // 확인하는 동안 계정이 바뀌었으면 새 확인에 맡긴다
     const loginEl = document.getElementById('loginScreen');
     const wrapEl  = document.getElementById('adminWrap');
-    if (user && ADMIN_EMAILS.includes((user.email||'').toLowerCase())) {
+    if (ok) {
       if(loginEl) loginEl.style.display = 'none';
       if(wrapEl)  wrapEl.style.display  = 'flex';
       const em = document.getElementById('adminEmail');
@@ -1150,6 +1152,8 @@ if (firebaseReady && auth) {
          (지적서·업로드)에 들어가야 비로소 재정의가 반영돼 같은 파일의 숫자가 화면마다 달랐다.
          읽고 나면 이미 그려 둔 배지를 다시 센다. 실패해도 조용히 기본값으로 간다. */
       try{ if(typeof _qcLoadCfg==='function') _qcLoadCfg().then(function(){ try{ qcRefreshBtn(); }catch(_){} }); }catch(_){}
+    } else if (ok === null) {
+      alert('관리자 계정인지 확인하지 못했습니다. 인터넷 연결을 보고 새로고침해 주세요.');
     } else if (user) {
       alert('관리자 권한이 없는 계정입니다: ' + user.email);
       auth.signOut();

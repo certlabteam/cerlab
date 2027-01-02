@@ -384,7 +384,16 @@ tr:hover td{background:#FAFAFA}
 
 <script>
 const ADMIN_EMAIL = 'certlab.team@gmail.com';
-const ADMIN_EMAILS = ['certlab.team@gmail.com','makeshiness@gmail.com']; // 관리자 허용(소문자)
+// 관리자 확인 — 메일 목록 대신 서버 규칙에 맡긴다. 관리자만 읽을 수 있는 기록(mailLog) 하나가 읽히면 관리자다.
+// true 관리자 · false 아님 · null 연결 문제로 확인 못 함. 거절은 한 번 더 물어보고 정한다(잠깐의 거절로 관리자를 내보내지 않게)
+async function isAdminAccount(){
+  for(let i=0;i<2;i++){
+    try{ await db.collection('mailLog').limit(1).get({source:'server'}); return true; }
+    catch(e){ if(!e || e.code!=='permission-denied') return null; }
+    if(!i) await new Promise(r=>setTimeout(r,2000));
+  }
+  return false;
+}
 const firebaseConfig = {
   apiKey: "AIzaSyCSQlow8xzRsv0EMtIYJ6_WDRAFUECrw2Q",
   authDomain: "certlab-c3bcb.firebaseapp.com",
@@ -416,12 +425,16 @@ const statusLabel = s => s === 'auto_approved' ? '자동승인' : s === 'approve
 const certNameOf = p => p.certName || CERT_NAMES[p.certType] || p.certType || '생체2급';
 
 // ===== Auth =====
-auth.onAuthStateChanged(user => {
-  if (user && ADMIN_EMAILS.includes((user.email||'').toLowerCase())) {
+auth.onAuthStateChanged(async user => {
+  const ok = user ? await isAdminAccount() : false;
+  if (auth.currentUser !== user) return;
+  if (ok) {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminWrap').style.display = 'flex';
     document.getElementById('adminEmail').textContent = user.email;
     loadAll();
+  } else if (ok === null) {
+    alert('관리자 계정인지 확인하지 못했습니다. 인터넷 연결을 보고 새로고침해 주세요.');
   } else if (user) {
     auth.signOut();
     alert('관리자 계정만 접근 가능합니다.');
