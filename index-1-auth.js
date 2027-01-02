@@ -442,7 +442,13 @@ function blankEnt(){ const o={}; ALL_CERTS.forEach(c=>o[c]={plan:'GUEST',trialCo
 function blankGuest(){ const o={}; ALL_CERTS.forEach(c=>o[c]=0); return o; }
 let userEnt = blankEnt();
 let guestCounts = blankGuest();  // 비회원 시험별 푼 수
-function activeCertId(){ return (typeof activeCert!=='undefined' && activeCert) ? activeCert : 'bodybuilding'; }
+/* [2027-01-02] 홈·마이페이지에서는 activeCert 가 비어 있어, 보던 시험과 상관없이 스포츠지도사 이용권이 나왔다 — 마지막에 본 시험을 쓴다.
+ *   단추·결제 창·실제 결제가 모두 activeCertId() 를 쓰므로 여기 한 곳에서만 정한다. */
+function chosenCertId(){
+  if(typeof activeCert!=='undefined' && activeCert) return activeCert;
+  return (typeof getLastCert==='function' && getLastCert()) || _srvLastCert || null;
+}
+function activeCertId(){ return chosenCertId() || 'bodybuilding'; }
 function syncPlanMirror(){
   const e = userEnt[activeCertId()] || userEnt.bodybuilding;
   userPlan = e.plan; trialCount = e.trialCount || 0;

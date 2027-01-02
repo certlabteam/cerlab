@@ -352,25 +352,44 @@
     econ_marshall:'icons/story/econ_marshall.png', econ_cournot:'icons/story/econ_cournot.png', econ_smith:'icons/story/econ_smith.png', econ_hicks:'icons/story/econ_hicks.png', econ_kuznets:'icons/story/econ_kuznets.png', econ_fisher:'icons/story/econ_fisher.png', econ_keynes:'icons/story/econ_keynes.png', econ_friedman:'icons/story/econ_friedman.png', econ_cassel:'icons/story/econ_cassel.png', econ_leibniz:'icons/story/econ_leibniz.png' };
   /* 과목마다 그림이 있는 인물 — 그 밖의 사람(동생·은행원·변호사·중개사 등)은 동그라미 안 글자 */
   var PIC={ econ:{'甲':'baker','乙':'baker_eul'}, civil:{'甲':'civ_gap','乙':'civ_eul','丙':'civ_byeong','丁':'civ_mu','庚':'civ_jeong','辛':'civ_sin'}, acct:{'甲':'baker'}, real:{'甲':'civ_gap','乙':'real_eul'}, law:{'甲':'civ_gap','乙':'law_eul'} };   // 「과목+한자」로 그림 — 같은 乙이라도 과목마다 다른 사람(크리스 11-24 한자 차례 정리: 민법 丁=옛 戊 그림, 庚=옛 丁 그림(11-24 5화 己 새로 들어와 己→庚·庚→辛))   // baker_eul(옆 빵집 乙)은 그림이 오면 넣는다 — 파일이 없으면 글자로
-  function faceHTML(f, alt){ return (f && f.charAt(0)==='@' && FACE[f.slice(1)]) ? '<b class="pic" aria-hidden="true" data-alt="'+esc(alt||'')+'"><img src="'+FACE[f.slice(1)]+'" alt="" onerror="var b=this.parentNode;b.classList.remove(\'pic\');b.textContent=b.getAttribute(\'data-alt\')"></b>' : '<b aria-hidden="true">'+esc(f||'')+'</b>'; }
+  function faceHTML(f, alt){ return (f && f.charAt(0)==='@' && FACE[f.slice(1)]) ? '<b class="pic" aria-hidden="true" data-alt="'+esc(alt||'')+'"><img src="'+FACE[f.slice(1)]+'?v=0102" alt="" onerror="var b=this.parentNode;b.classList.remove(\'pic\');b.textContent=b.getAttribute(\'data-alt\')"></b>' : '<b aria-hidden="true">'+esc(f||'')+'</b>'; }
   var HJR={'甲':'갑','乙':'을','丙':'병','丁':'정','戊':'무','己':'기','庚':'경','辛':'신','壬':'임','癸':'계'};
-  function rubyAll(t){ return esc(t).replace(/[甲乙丙丁戊己庚辛壬癸]/g, function(c){ return '<ruby>'+c+'<rt>'+HJR[c]+'</rt></ruby>'; }); }
+  function rubyAll(t){ return esc(t).replace(/[甲乙丙丁戊己庚辛壬癸]/g, function(c){ return c+'<span class="bs-rd">('+HJR[c]+')</span>'; }); }
   /* 한자 읽기(크리스 「한자 위 작게」) — 그 화 본문에서 각 한자가 처음 나올 때 한 번만. 태그·그래프(svg) 안은 건드리지 않는다 */
   function rubyFirst(h){ var seen={};
     return h.split(/(<svg[\s\S]*?<\/svg>|<[^>]+>)/).map(function(part){ if(!part || part.charAt(0)==='<') return part;
-      return part.replace(/[甲乙丙丁戊己庚辛壬癸]/g, function(c){ if(seen[c]) return c; seen[c]=1; return '<ruby>'+c+'<rt>'+HJR[c]+'</rt></ruby>'; }); }).join(''); }
-  function storyHTML(c, learnLbl){ var names=[];
-    return rubyFirst(storyBody(c, learnLbl, names)).replace(/\u0001(\d+)\u0002/g, function(_m,i){ return names[+i]; });   // 말풍선 얼굴·이름표 — 이름표는 늘 루비, 동그라미 글자는 그대로
+      return part.replace(/[甲乙丙丁戊己庚辛壬癸]/g, function(c){ if(seen[c]) return c; seen[c]=1; return c+'<span class="bs-rd">('+HJR[c]+')</span>'; }); }).join(''); }
+  /* 말풍선 자리 — 한 사람은 그 화에서 한쪽에만, 바로 주고받는 두 사람은 되도록 마주 보게(크리스 01-01 「맨 처음 대화가 좌우로 있어야」). 같은 점수면 원고의 자리에 가까운 쪽 */
+  function sidesOf(scene){ var who=[], org={}, pair=[], last=null, gap=0;
+    scene.forEach(function(x){ if(!Array.isArray(x)){ gap=1; return; }
+      if(who.indexOf(x[0])<0){ who.push(x[0]); org[x[0]]=x[3]?1:0; }
+      if(last!==null && last!==x[0]) pair.push([who.indexOf(last), who.indexOf(x[0]), gap?1:10]);
+      last=x[0]; gap=0; });
+    var best=-1, pick=0, n=Math.min(who.length,10);
+    for(var m=0;m<(1<<n);m++){ var v=0;
+      pair.forEach(function(p){ if(((m>>p[0])&1)!==((m>>p[1])&1)) v+=p[2]; });
+      who.forEach(function(w,i){ if(((m>>i)&1)===org[w]) v+=w.charAt(0)==='甲'?0.5:0.01; });
+      if(v>best){ best=v; pick=m; } }
+    var out={}; who.forEach(function(w,i){ out[w]=(pick>>i)&1; }); return out; }
+  /* 줄이 바뀐 말풍선의 오른쪽 빈자리를 줄인다 */
+  function fitBubs(){ document.querySelectorAll('#mcqView .bs-bub').forEach(function(u){ u.style.width='';
+      var r=document.createRange(); r.selectNodeContents(u); var a=[].slice.call(r.getClientRects()); if(!a.length) return;
+      var c=getComputedStyle(u), h=u.offsetHeight, w=Math.max.apply(null,a.map(function(x){return x.right;}))-Math.min.apply(null,a.map(function(x){return x.left;}));
+      w=Math.ceil(w+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight))+1;
+      if(w<u.offsetWidth-3){ u.style.width=w+'px'; if(u.offsetHeight>h) u.style.width=''; } }); }
+  window.addEventListener('resize', fitBubs);
+  function storyHTML(c, learnLbl){ var names=[]; setTimeout(fitBubs,0); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(fitBubs,0); });
+    return rubyFirst(storyBody(c, learnLbl, names)).replace(/\u0001(\d+)\u0002/g, function(_m,i){ return names[+i]; });   // 말풍선 얼굴·이름표 — 이름표는 늘 읽는 법을 붙이고, 동그라미 글자는 그대로
   }
   /* 장면 글 속 표 — 「[tbl]머리;머리|값;값|…[/tbl]」 (| 가 줄, ; 가 칸, 첫 줄은 머리). 칸 글을 *…* 로 감싸면 강조 칸(크리스 12-18 「이런것도 표로 깔끔하게」) */
   function sceneTbl(s){
     var rows=s.slice(5,-6).split('|').map(function(r){ return r.split(';').map(function(v){ v=v.trim(); return /^\*.*\*$/.test(v)?{v:v.slice(1,-1)}:v; }); });
     return '<div class="bs-figwrap">'+tbl(rows[0].map(function(v){ return typeof v==='object'?v.v:v; }), rows.slice(1))+'</div>';
   }
-  function storyBody(c, learnLbl, names){
+  function storyBody(c, learnLbl, names){ var side=sidesOf(c.scene);
     return '<span class="bs-tag">'+esc(c.tag)+'</span><div class="ltitle bs-st">'+esc(c.t)+'</div>'
       +(c.prev?'<p class="bs-prev">지난 이야기: '+esc(c.prev)+'</p>':'')
-      +'<div class="bs-scene">'+c.scene.map(function(x){ return Array.isArray(x)?'<div class="bs-say'+(x[3]?' r':'')+'">\u0001'+(names.push('<span class="bs-face">'+faceHTML(x[2], x[0].charAt(0))+'<i>'+rubyAll(x[0])+'</i></span>')-1)+'\u0002<div><span class="bs-bub">'+esc(x[1])+'</span></div></div>':(/^\[tbl\][\s\S]*\[\/tbl\]$/.test(x)?sceneTbl(x):'<p>'+esc(x)+'</p>'); }).join('')+'</div>'
+      +'<div class="bs-scene">'+c.scene.map(function(x){ return Array.isArray(x)?'<div class="bs-say'+(side[x[0]]?' r':'')+'">\u0001'+(names.push('<span class="bs-face">'+faceHTML(x[2], x[0].charAt(0))+'</span><div><i class="bs-nm">'+rubyAll(x[0])+'</i>')-1)+'\u0002<span class="bs-bub">'+esc(x[1])+'</span></div></div>':(/^\[tbl\][\s\S]*\[\/tbl\]$/.test(x)?sceneTbl(x):'<p>'+esc(x)+'</p>'); }).join('')+'</div>'
       +(c.fig?'<div class="bs-figwrap">'+c.fig+'</div>':'')
       +(c.learn?'<div class="bs-learn"><strong>'+esc(learnLbl||'이번 화 개념')+' · '+esc(c.learn[0])+'</strong><br>'+esc(c.learn[1])+'</div>':'')
       +(c.mn&&c.mn.length?c.mn.map(function(m,i){ return '<div class="mn-box">'+(i===0?'<div class="mn-ti">암기코드</div>':'')+'<div class="mn-code">'+m.code+'</div>'+(m.desc?'<div class="mn-desc">'+m.desc+'</div>':'')+'</div>'; }).join(''):'')   // 암기코드 — 해설과 같은 모양(제목 한 번, 위아래로). 원고 글이라 그대로 넣는다(크리스 12-03 법규 10화 결격사유 여섯)

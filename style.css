@@ -2041,7 +2041,18 @@ html.bs-preview .header,html.bs-preview #mcqView .exam-sticky{top:28px}
 #mcqView .bs-face b.pic img{width:100%;height:100%;object-fit:cover;object-position:center}   /* 정사각 그림 전체를 동그라미에 */
 #mcqView .bs-face i{font-style:normal;font-size:12px;font-weight:700;color:#64748B;text-align:center;line-height:1.3}
 #mcqView .bs-say.r .bs-face b{background:#FFF3D6;color:#4B2000}
-#mcqView .bs-say .bs-bub{margin-top:6px}
+/* [2027-01-01] 말풍선 새 모양(크리스 ㅌ) — 이름은 말풍선 바로 위, 꼬리 없음, 얼굴 그림은 모두 왼쪽을 보게 그려 두고 왼쪽 사람만 뒤집는다 */
+#mcqView .bs-say{margin:14px 0}
+#mcqView .bs-say>div{max-width:78%}
+#mcqView .bs-say .bs-bub::before{display:none}
+#mcqView .bs-face{width:44px}
+#mcqView .bs-face b.pic,#mcqView .bs-say.r .bs-face b.pic{border:0;background:#FAF2E6}
+#mcqView .bs-say:not(.r) .bs-face b.pic img{transform:scaleX(-1)}
+#mcqView .bs-say .bs-bub{box-sizing:border-box;margin-top:0;padding:10px 14px;background:#F1F5F9;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+#mcqView .bs-say.r .bs-bub{background:#E6F1FB}
+#mcqView .bs-face b,#mcqView .bs-say.r .bs-face b{background:#FAF2E6;color:#4B2000}
+#mcqView .bs-rd{font-size:.86em;font-weight:500;color:#64748B}
+#mcqView .bs-nm{display:block;font-style:normal;font-size:12px;font-weight:700;color:#64748B;line-height:1.3;margin:0 2px 4px}
 /* [spike-basics] 기초학습 한 화 문제 — 시간·멈춤·선행학습 단추는 숨긴다 */
 #mcqRoot:has(.bs-quiz-mark) .etim,#mcqRoot:has(.bs-quiz-mark) .etim-pause,#mcqRoot:has(.bs-quiz-mark) .go-concept{display:none!important}
 /* [spike-basics] 기초학습 원고 그림 — 관계도(① ② … → 결과) · 표 · 흐름 상자 · 인구 상자 */

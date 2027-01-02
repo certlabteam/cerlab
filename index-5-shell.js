@@ -2036,7 +2036,7 @@ function mpShowEnts(){
   }
   /* [2026-10-15] 플레이 결제가 붙은 앱(TWA)에선 이 단추를 보인다 — 숨기면 앱 안에서 이용권 창을 열 길이 무료 한도뿐이다(크리스 「결제창이 안뜬다」) */
    var _payCls = ((typeof CL_IOS_APP!=='undefined' && CL_IOS_APP) || (typeof _playReady === 'function' && _playReady())) ? '' : ' class="web-pay-only"';
-   h += '<div'+_payCls+' style="margin:14px 16px 0"><div class="mp-buy-note">지금 보고 있는 시험의 이용권이에요.</div><button onclick="showPlanPopup()" '
+   if (chosenCertId()) h += '<div'+_payCls+' style="margin:14px 16px 0"><div class="mp-buy-note">지금 보고 있는 시험의 이용권이에요.</div><button onclick="showPlanPopup()" '
     +  'style="width:100%;padding:12px;background:#185FA5;color:#fff;'
     +  'border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer">'
     +  '<img src="icons/card.png" alt="" class="ic-img ic-in"> ' + cmEsc(certFull(activeCertId())||'') + ' 이용권 구매·연장</button>'
